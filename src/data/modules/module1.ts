@@ -16,7 +16,7 @@ export const MODULE_1: Module = {
       order: 1,
       title: 'O Segredo de 1 Minuto & As 5 Vogais',
       subtitle: 'Hiragana, Katakana, Kanji e os sons あ い う え お',
-      estimatedMinutes: 5,
+      estimatedMinutes: 7,
       xpReward: 50,
       unlockedKanaIds: ['h-a', 'h-i', 'h-u', 'h-e', 'h-o'],
       unlockedVocabIds: ['v-ai', 'v-ie', 'v-ao'],
@@ -29,14 +29,7 @@ export const MODULE_1: Module = {
           paragraphs: [
             'Se você nunca viu japonês na vida, respire fundo: você já tem uma vantagem enorme sendo brasileiro(a)! Os sons do japonês são limpos, abertos e muito parecidos com o português.',
             'No japonês existem 3 conjuntos de letras trabalhando juntos, cada um com um papel super claro:',
-            '1️⃣ Hiragana (あいう...): Letras redondinhas e suaves. É a base de tudo! Usado para palavras japonesas do dia a dia. Se você sabe Hiragana, consegue ler qualquer coisa para iniciantes.',
-            '2️⃣ Katakana (アイウ...): Letras retinhas e angulosas. Representam exatamente os MESMOS sons do Hiragana, mas servem como um "marca-texto" para palavras vindas de fora (como Café, Game, TV, Brasil e o seu nome!).',
-            '3️⃣ Kanji (日本...): Desenhos que guardam uma ideia inteira (como Sol ou Água). Não tenha pressa com eles agora: vamos começar dominando o Hiragana passo a passo!',
           ],
-          tipBox: {
-            title: 'Boa notícia para falantes de Português!',
-            text: 'No japonês também existem apenas 5 vogais (A, I, U, E, O), e cada letra tem SEMPRE o mesmo som — sem pegadinhas! O "E" é sempre fechado ("ê", como em "você") e o "O" é sempre fechado ("ô", como em "avô").',
-          },
         },
         {
           id: 'm1-l1-s2',
@@ -55,6 +48,21 @@ export const MODULE_1: Module = {
           vocabIds: ['v-ai', 'v-ie', 'v-ao'],
         },
         {
+          id: 'm1-l1-s1-parte2',
+          type: 'theory',
+          title: 'Continuando: Bem-vindo(a)! Japonês é mais simples do que parece',
+          subtitle: 'Segunda parte, depois de conhecer as palavras da lição',
+          paragraphs: [
+            '1️⃣ Hiragana (あいう...): Letras redondinhas e suaves. É a base de tudo! Usado para palavras japonesas do dia a dia. Se você sabe Hiragana, consegue ler qualquer coisa para iniciantes.',
+            '2️⃣ Katakana (アイウ...): Letras retinhas e angulosas. Representam exatamente os MESMOS sons do Hiragana, mas servem como um "marca-texto" para palavras vindas de fora (como Café, Game, TV, Brasil e o seu nome!).',
+            '3️⃣ Kanji (日本...): Desenhos que guardam uma ideia inteira (como Sol ou Água). Não tenha pressa com eles agora: vamos começar dominando o Hiragana passo a passo!',
+          ],
+          tipBox: {
+            title: 'Boa notícia para falantes de Português!',
+            text: 'No japonês também existem apenas 5 vogais (A, I, U, E, O), e cada letra tem SEMPRE o mesmo som — sem pegadinhas! O "E" é sempre fechado ("ê", como em "você") e o "O" é sempre fechado ("ô", como em "avô").',
+          },
+        },
+        {
           id: 'm1-l1-s4',
           type: 'exercise',
           title: 'Desafio Visual: Que letra é esta?',
@@ -64,7 +72,6 @@ export const MODULE_1: Module = {
             prompt: 'Lembre-se da Antena com um laço redondo embaixo! Qual é o som deste Hiragana?',
             highlightJp: 'あ',
             highlightRomaji: 'a',
-            audioText: 'あ',
             options: [
               {
                 id: 'opt-a',
@@ -101,7 +108,7 @@ export const MODULE_1: Module = {
             options: [
               {
                 id: 'opt-amor',
-                label: 'Amor (あい)',
+                label: 'Amor',
                 jp: 'あい',
                 romaji: 'ai',
                 isCorrect: true,
@@ -109,7 +116,7 @@ export const MODULE_1: Module = {
               },
               {
                 id: 'opt-azul',
-                label: 'Azul (あお)',
+                label: 'Azul',
                 jp: 'あお',
                 romaji: 'ao',
                 isCorrect: false,
@@ -117,7 +124,7 @@ export const MODULE_1: Module = {
               },
               {
                 id: 'opt-casa',
-                label: 'Casa (いえ)',
+                label: 'Casa',
                 jp: 'いえ',
                 romaji: 'ie',
                 isCorrect: false,
@@ -135,7 +142,7 @@ export const MODULE_1: Module = {
             id: 'ex-m1-l1-3',
             type: 'block-builder',
             promptPt: 'Casa',
-            contextTip: 'Junte as duas vogais na ordem certa para escrever "ie" (casa):',
+            contextTip: 'Junte as duas vogais na ordem certa:',
             availableBlocks: [
               { id: 'b-e', jp: 'え', romaji: 'e' },
               { id: 'b-i', jp: 'い', romaji: 'i' },
@@ -153,9 +160,9 @@ export const MODULE_1: Module = {
       id: 'm1-l2',
       moduleId: 'mod-1',
       order: 2,
-      title: 'A Família do K & Palavras de Viagem',
+      title: 'A Família do K & Palavras da Estação',
       subtitle: 'Aprenda か き く け こ com mnemônicos inesquecíveis',
-      estimatedMinutes: 6,
+      estimatedMinutes: 7,
       xpReward: 60,
       unlockedKanaIds: ['h-ka', 'h-ki', 'h-ku', 'h-ke', 'h-ko'],
       unlockedVocabIds: ['v-eki', 'v-koko'],
@@ -186,7 +193,7 @@ export const MODULE_1: Module = {
           id: 'm1-l2-s3',
           type: 'vocab-intro',
           title: 'Novas Palavras Desbloqueadas',
-          introText: 'Combinando as vogais com a família do K, veja duas palavras super úteis numa viagem ao Japão:',
+          introText: 'Combinando as vogais com a família do K, veja duas palavras que você vai usar todo dia na sua nova rotina em Osaka:',
           vocabIds: ['v-eki', 'v-koko'],
         },
         {
@@ -197,7 +204,6 @@ export const MODULE_1: Module = {
             id: 'ex-m1-l2-1',
             type: 'multiple-choice',
             prompt: 'Qual destes Hiraganas tem o formato de uma chave antiga e se lê "ki"?',
-            audioText: 'き',
             options: [
               {
                 id: 'opt-ki',
@@ -234,8 +240,8 @@ export const MODULE_1: Module = {
           exercise: {
             id: 'ex-m1-l2-2',
             type: 'block-builder',
-            promptPt: 'Estação de trem (eki)',
-            contextTip: 'Você verá essa palavra em todas as placas de metrô em Tóquio!',
+            promptPt: 'Estação de trem',
+            contextTip: 'Você verá essa palavra nas placas da estação que vai usar para ir à escola em Osaka!',
             availableBlocks: [
               { id: 'b-ki', jp: 'き', romaji: 'ki' },
               { id: 'b-e', jp: 'え', romaji: 'e' },
@@ -255,7 +261,7 @@ export const MODULE_1: Module = {
       order: 3,
       title: 'Primeiros Cumprimentos de Ouro',
       subtitle: 'Konnichiwa, Arigatou, Sumimasen, Hai e Iie na prática',
-      estimatedMinutes: 6,
+      estimatedMinutes: 8,
       xpReward: 70,
       unlockedKanaIds: ['h-ga'],
       unlockedVocabIds: ['v-konnichiwa', 'v-arigatou', 'v-sumimasen', 'v-hai', 'v-iie'],
@@ -311,7 +317,7 @@ export const MODULE_1: Module = {
           exercise: {
             id: 'ex-m1-l3-1',
             type: 'multiple-choice',
-            prompt: 'Você está em um restaurante no Japão e quer chamar o atendente educadamente ("Com licença!"). O que você diz?',
+            prompt: 'Você está no café perto da sua escola em Osaka e quer chamar o atendente educadamente ("Com licença!"). O que você diz?',
             options: [
               {
                 id: 'opt-sumi',
@@ -406,7 +412,7 @@ export const MODULE_1: Module = {
   miniDialogue: {
     id: 'diag-mod-1',
     title: 'Perto da Estação de Trem',
-    settingDescription: 'Você acabou de chegar ao Japão e quer confirmar com uma moradora local se ali é a estação de trem.',
+    settingDescription: 'Seu primeiro dia em Osaka: a caminho da escola de japonês, você quer confirmar com uma moradora local se ali é a estação de trem de onde vai pegar o trem todo dia.',
     exchanges: [
       {
         id: 'd1-e1',
@@ -432,6 +438,14 @@ export const MODULE_1: Module = {
             pt: 'Não, obrigado.',
             isCorrect: false,
             feedback: 'Ops! Dizer "Não, obrigado" não faz a pergunta. Use "Konnichiwa! Sumimasen. Eki?" apontando para o lugar.',
+          },
+          {
+            id: 'd1-e1-c3',
+            jp: 'ありがとう！えき？',
+            romaji: 'Arigatou! Eki?',
+            pt: 'Obrigado(a)! Estação?',
+            isCorrect: false,
+            feedback: 'Agradecer antes da ajuda é cedo demais — e faltaram o cumprimento e o すみません para chamar a atenção com educação.',
           },
         ],
       },
@@ -460,6 +474,14 @@ export const MODULE_1: Module = {
             isCorrect: false,
             feedback: 'Como ela acabou de te ajudar, o ideal é confirmar e agradecer com "Hai! Arigatou!".',
           },
+          {
+            id: 'd1-e2-c3',
+            jp: 'はい！すみません。',
+            romaji: 'Hai! Sumimasen.',
+            pt: 'Sim! Com licença / desculpe.',
+            isCorrect: false,
+            feedback: 'Você entendeu, mas すみません é para chamar ou pedir desculpa. Depois da ajuda, agradeça: ありがとう！',
+          },
         ],
       },
       {
@@ -469,7 +491,7 @@ export const MODULE_1: Module = {
         npcJp: 'いいえ！',
         npcRomaji: 'Iie!',
         npcPt: 'Imagina! (De nada!)',
-        promptPt: 'A Haruka respondeu "Iie" no sentido de "Imagina/De nada". Responda com um agradecimento simpático:',
+        promptPt: 'A Haruka respondeu "Iie" no sentido de "Imagina/De nada" e apontou a entrada da estação. Agradeça antes de seguir para a escola:',
         choices: [
           {
             id: 'd1-e3-c1',
@@ -477,7 +499,7 @@ export const MODULE_1: Module = {
             romaji: 'Arigatou!',
             pt: 'Obrigado(a)!',
             isCorrect: true,
-            feedback: 'Parabéns! Você concluiu sua primeira conversa real em japonês!',
+            feedback: 'Parabéns! Você confirmou a estação, agradeceu e já pode seguir para a escola: primeira conversa real em japonês concluída!',
           },
           {
             id: 'd1-e3-c2',
@@ -486,6 +508,14 @@ export const MODULE_1: Module = {
             pt: 'Casa!',
             isCorrect: false,
             feedback: 'Haha, cuidado: いえ (ie curto) significa "Casa"! Agradeça com "Arigatou!".',
+          },
+          {
+            id: 'd1-e3-c3',
+            jp: 'はい！',
+            romaji: 'Hai!',
+            pt: 'Sim!',
+            isCorrect: false,
+            feedback: 'Só confirmar deixa a Haruka no vácuo. Feche agradecendo: ありがとう！',
           },
         ],
       },

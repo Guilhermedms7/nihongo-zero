@@ -1,27 +1,13 @@
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
-import { RomajiMode, ThemeMode, UserProgress } from '../types';
+import { ReviewGrade, RomajiMode, ThemeMode, UserProgress } from '../types';
+import { computeNextStreak, isValidISODate, todayLocalISO } from '../lib/dates';
+import { reviewXp, sanitizeSrsCards, scheduleReview } from '../lib/srs';
 import { LESSON_BY_ID, MODULE_BY_ID } from '../data/modulesData';
 import { KANA_BY_ID } from '../data/kanaData';
+import { ADVANCED_KANA_LIST } from '../data/kanaAdvanced';
 import { VOCAB_BY_ID } from '../data/vocabularyData';
 
 const STORAGE_KEY = 'nihongo_zero_progress_v1';
-
-function getTodayLocalISO(): string {
-  const now = new Date();
-  const year = now.getFullYear();
-  const month = String(now.getMonth() + 1).padStart(2, '0');
-  const day = String(now.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
-}
-
-function getYesterdayLocalISO(): string {
-  const d = new Date();
-  d.setDate(d.getDate() - 1);
-  const year = d.getFullYear();
-  const month = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
-}
 
 function getDefaultTheme(): ThemeMode {
   if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches) {
@@ -30,9 +16,9 @@ function getDefaultTheme(): ThemeMode {
   return 'light';
 }
 
-function createDefaultProgress(): UserProgress {
+export function createDefaultProgress(): UserProgress {
   return {
-    version: 1,
+    version: 2,
     completedLessons: [],
     completedDialogues: [],
     masteredKana: [],
@@ -43,10 +29,13 @@ function createDefaultProgress(): UserProgress {
     romajiMode: 'always',
     theme: getDefaultTheme(),
     reviewedFlashcardsCount: 0,
+    srsCards: {},
+    dailyReviewGoal: 10,
+    reviewsToday: null,
   };
 }
 
-function sanitizeProgress(raw: unknown): UserProgress | null {
+export function sanitizeProgress(raw: unknown): UserProgress | null {
   if (!raw || typeof raw !== 'object') return null;
   const obj = raw as Record<string, unknown>;
 
@@ -58,7 +47,10 @@ function sanitizeProgress(raw: unknown): UserProgress | null {
   const dialogueIds = new Set(
     Object.values(MODULE_BY_ID).map((module) => module.miniDialogue.id)
   );
-  const kanaChars = new Set(Object.values(KANA_BY_ID).map((kana) => kana.char));
+  const kanaChars = new Set([
+    ...Object.values(KANA_BY_ID).map((kana) => kana.char),
+    ...ADVANCED_KANA_LIST.map((kana) => kana.char),
+  ]);
   const vocabIds = new Set(Object.keys(VOCAB_BY_ID));
   const stringArray = (value: unknown, knownIds: Set<string>): string[] =>
     Array.isArray(value)
@@ -69,14 +61,23 @@ function sanitizeProgress(raw: unknown): UserProgress | null {
     typeof value === 'number' && Number.isFinite(value) && Number.isInteger(value) && value >= 0
       ? value
       : 0;
-  const lastStudyDate =
-    typeof obj.lastStudyDate === 'string' &&
-    /^\d{4}-\d{2}-\d{2}$/.test(obj.lastStudyDate)
-      ? obj.lastStudyDate
+  const lastStudyDate = isValidISODate(obj.lastStudyDate) ? obj.lastStudyDate : null;
+
+  const reviewsTodayRaw = obj.reviewsToday as Record<string, unknown> | null;
+  const reviewsToday =
+    reviewsTodayRaw && isValidISODate(reviewsTodayRaw.date)
+      ? { date: reviewsTodayRaw.date, count: nonNegativeInteger(reviewsTodayRaw.count) }
       : null;
+  const dailyReviewGoal =
+    typeof obj.dailyReviewGoal === 'number' &&
+    Number.isInteger(obj.dailyReviewGoal) &&
+    obj.dailyReviewGoal >= 1 &&
+    obj.dailyReviewGoal <= 200
+      ? obj.dailyReviewGoal
+      : 10;
 
   return {
-    version: 1,
+    version: 2,
     completedLessons: stringArray(obj.completedLessons, lessonIds),
     completedDialogues: stringArray(obj.completedDialogues, dialogueIds),
     masteredKana: stringArray(obj.masteredKana, kanaChars),
@@ -87,22 +88,11 @@ function sanitizeProgress(raw: unknown): UserProgress | null {
     romajiMode: obj.romajiMode === 'smart' ? 'smart' : 'always',
     theme: obj.theme === 'dark' ? 'dark' : 'light',
     reviewedFlashcardsCount: nonNegativeInteger(obj.reviewedFlashcardsCount),
+    // Migração v1 -> v2: progresso antigo não tem SRS/meta; começa vazio.
+    srsCards: sanitizeSrsCards(obj.srsCards),
+    dailyReviewGoal,
+    reviewsToday,
   };
-}
-
-function computeNextStreak(currentStreak: number, lastStudyDate: string | null): {
-  streakDays: number;
-  lastStudyDate: string;
-} {
-  const today = getTodayLocalISO();
-  if (lastStudyDate === today) {
-    return { streakDays: Math.max(1, currentStreak), lastStudyDate: today };
-  }
-  const yesterday = getYesterdayLocalISO();
-  if (lastStudyDate === yesterday) {
-    return { streakDays: currentStreak + 1, lastStudyDate: today };
-  }
-  return { streakDays: 1, lastStudyDate: today };
 }
 
 interface ProgressContextValue {
@@ -113,7 +103,8 @@ interface ProgressContextValue {
   setRomajiMode: (mode: RomajiMode) => void;
   toggleRomajiMode: () => void;
   toggleTheme: () => void;
-  recordFlashcardReview: () => void;
+  recordFlashcardReview: (cardId?: string, grade?: ReviewGrade) => { xpGained: number };
+  setDailyReviewGoal: (goal: number) => void;
   exportBackupJson: () => string;
   importBackupJson: (jsonText: string) => { success: boolean; message: string };
   resetProgress: () => void;
@@ -240,17 +231,38 @@ export const ProgressProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     }));
   }, []);
 
-  const recordFlashcardReview = useCallback(() => {
-    setProgress((prev) => {
-      const streakInfo = computeNextStreak(prev.streakDays, prev.lastStudyDate);
-      return {
-        ...prev,
-        reviewedFlashcardsCount: prev.reviewedFlashcardsCount + 1,
-        xp: prev.xp + 2,
-        streakDays: streakInfo.streakDays,
-        lastStudyDate: streakInfo.lastStudyDate,
-      };
-    });
+  const recordFlashcardReview = useCallback(
+    (cardId?: string, grade: ReviewGrade = 'good') => {
+      const today = todayLocalISO();
+      const xpGained = cardId
+        ? reviewXp(progress.srsCards[cardId], grade, today)
+        : 2;
+      setProgress((prev) => {
+        const previousCard = cardId ? prev.srsCards[cardId] : undefined;
+        const streakInfo = computeNextStreak(prev.streakDays, prev.lastStudyDate, today);
+        return {
+          ...prev,
+          reviewedFlashcardsCount: prev.reviewedFlashcardsCount + 1,
+          xp: prev.xp + xpGained,
+          streakDays: streakInfo.streakDays,
+          lastStudyDate: streakInfo.lastStudyDate,
+          srsCards: cardId
+            ? { ...prev.srsCards, [cardId]: scheduleReview(previousCard, grade, today) }
+            : prev.srsCards,
+          reviewsToday:
+            prev.reviewsToday?.date === today
+              ? { date: today, count: prev.reviewsToday.count + 1 }
+              : { date: today, count: 1 },
+        };
+      });
+      return { xpGained };
+    },
+    [progress.srsCards]
+  );
+
+  const setDailyReviewGoal = useCallback((goal: number) => {
+    const clamped = Math.min(200, Math.max(1, Math.round(goal) || 10));
+    setProgress((prev) => ({ ...prev, dailyReviewGoal: clamped }));
   }, []);
 
   const exportBackupJson = useCallback(() => {
@@ -307,6 +319,7 @@ export const ProgressProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         toggleRomajiMode,
         toggleTheme,
         recordFlashcardReview,
+        setDailyReviewGoal,
         exportBackupJson,
         importBackupJson,
         resetProgress,

@@ -24,7 +24,7 @@ export interface VocabularyItem {
   jp: string;
   romaji: string;
   pt: string;
-  category: 'cumprimento' | 'pronome' | 'particula' | 'katakana' | 'numero' | 'verbo' | 'substantivo' | 'expressao' | 'lugar' | 'transporte' | 'adjetivo' | 'tempo' | 'posicao' | 'familia' | 'clima';
+  category: 'cumprimento' | 'pronome' | 'particula' | 'katakana' | 'numero' | 'verbo' | 'substantivo' | 'expressao' | 'lugar' | 'transporte' | 'adjetivo' | 'tempo' | 'posicao' | 'familia' | 'clima' | 'dinheiro' | 'trabalho';
   moduleId: string;
   lessonId: string;
   note?: string;
@@ -163,8 +163,8 @@ export interface Module {
   title: string;
   subtitle: string;
   description: string;
-  iconName: 'Sparkles' | 'Puzzle' | 'Coffee' | 'Compass' | 'MapPin' | 'Clock' | 'Home' | 'Hand' | 'Heart' | 'Sun' | 'HeartPulse' | 'ShoppingBag';
-  accentColor: 'sakura' | 'indigo' | 'amber' | 'emerald' | 'sky' | 'violet' | 'teal' | 'rose' | 'fuchsia' | 'orange' | 'red' | 'lime';
+  iconName: 'Sparkles' | 'Puzzle' | 'Coffee' | 'Compass' | 'MapPin' | 'Clock' | 'Home' | 'Hand' | 'Heart' | 'Sun' | 'HeartPulse' | 'ShoppingBag' | 'Coins' | 'Briefcase';
+  accentColor: 'sakura' | 'indigo' | 'amber' | 'emerald' | 'sky' | 'violet' | 'teal' | 'rose' | 'fuchsia' | 'orange' | 'red' | 'lime' | 'cyan' | 'blue';
   lessons: Lesson[];
   miniDialogue: MiniDialogue;
 }

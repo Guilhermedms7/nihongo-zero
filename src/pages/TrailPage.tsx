@@ -16,6 +16,8 @@ import {
   Sun,
   HeartPulse,
   ShoppingBag,
+  Coins,
+  Briefcase,
   Zap,
   BookOpen,
   Languages,
@@ -38,6 +40,8 @@ const MODULE_ICONS = {
   Sun,
   HeartPulse,
   ShoppingBag,
+  Coins,
+  Briefcase,
 };
 
 const ACCENT_STYLES: Record<
@@ -133,6 +137,20 @@ const ACCENT_STYLES: Record<
     headerBg: 'bg-gradient-to-r from-lime-50/90 to-green-50/30 dark:from-slate-900 dark:to-slate-900',
     iconBg: 'bg-lime-600 text-white',
     btn: 'bg-lime-600 hover:bg-lime-700 text-white',
+  },
+  cyan: {
+    badge: 'bg-cyan-100 text-cyan-800 dark:bg-cyan-950 dark:text-cyan-200 border border-cyan-200 dark:border-cyan-800',
+    border: 'border-slate-200 dark:border-slate-800',
+    headerBg: 'bg-gradient-to-r from-cyan-50/90 to-sky-50/30 dark:from-slate-900 dark:to-slate-900',
+    iconBg: 'bg-cyan-600 text-white',
+    btn: 'bg-cyan-600 hover:bg-cyan-700 text-white',
+  },
+  blue: {
+    badge: 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-200 border border-blue-200 dark:border-blue-800',
+    border: 'border-slate-200 dark:border-slate-800',
+    headerBg: 'bg-gradient-to-r from-blue-50/90 to-indigo-50/30 dark:from-slate-900 dark:to-slate-900',
+    iconBg: 'bg-blue-600 text-white',
+    btn: 'bg-blue-600 hover:bg-blue-700 text-white',
   },
 };
 

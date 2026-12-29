@@ -14,6 +14,7 @@ import {
   LESSON_BY_ID,
   MODULE_BY_ID,
   ALL_LESSONS,
+  moduleUnit,
   moduleUnitLabel,
 } from '../data/modulesData';
 import { KANA_BY_ID } from '../data/kanaData';
@@ -224,7 +225,7 @@ export const LessonPlayerPage: React.FC = () => {
           ) : null}
 
           <Link
-            to="/"
+            to={`/trilha/${moduleUnit(moduleObj)}`}
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm transition-colors"
           >
             <span>Voltar para a Trilha</span>
@@ -242,7 +243,7 @@ export const LessonPlayerPage: React.FC = () => {
       <div className="space-y-3">
         <div className="flex items-center justify-between gap-2">
           <Link
-            to="/"
+            to={`/trilha/${moduleUnit(moduleObj)}`}
             className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-sakura-600 dark:hover:text-sakura-400"
           >
             <ArrowLeft size={16} />

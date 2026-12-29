@@ -2,7 +2,7 @@ import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { ProgressProvider } from './context/ProgressContext';
 import { Layout } from './components/Layout';
-import { TrailPage } from './pages/TrailPage';
+import { TrailPage, UnitTrailPage } from './pages/TrailPage';
 
 // Páginas fora da trilha carregam sob demanda (code-splitting): o bundle
 // inicial fica só com a trilha e o progresso. Os dados do curso continuam
@@ -36,6 +36,7 @@ export const App: React.FC = () => {
           <Routes>
             <Route element={<Layout />}>
               <Route path="/" element={<TrailPage />} />
+              <Route path="/trilha/:unit" element={<UnitTrailPage />} />
               <Route path="/licao/:lessonId" element={<LessonPlayerPage />} />
               <Route path="/dialogo/:moduleId" element={<DialoguePage />} />
               <Route path="/kana" element={<KanaChartPage />} />

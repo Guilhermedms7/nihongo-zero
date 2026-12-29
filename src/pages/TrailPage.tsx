@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Sparkles,
@@ -39,11 +39,15 @@ import {
   BookOpen,
   Languages,
   ArrowRight,
+  ChevronDown,
+  Search,
 } from 'lucide-react';
 import {
   ALL_LESSONS,
+  MODULES_LIST,
   N4_MODULES_LIST,
   N5_MODULES_LIST,
+  moduleUnit,
   moduleUnitLabel,
 } from '../data/modulesData';
 import { useProgress } from '../context/ProgressContext';
@@ -246,18 +250,18 @@ export const TrailPage: React.FC = () => {
     progress.completedLessons.includes(l.id)
   ).length;
 
-  // Trilha agrupada por seção: N5 (33 módulos) e N4 (numeração recomeça
-  // do 1). Seção vazia (N4 antes da integração do conteúdo) não aparece.
+  // Trilha agrupada por unidade: N5 (33 módulos) e N4 (numeração recomeça
+  // do 1). Unidade vazia (N4 antes da integração do conteúdo) não aparece.
   const units = [
     {
       key: 'n5' as const,
-      label: 'Seção 1 · N5',
+      label: 'Unidade N5',
       subtitle: 'Do zero absoluto ao básico completo: kana, frases do dia a dia e os primeiros kanji.',
       modules: N5_MODULES_LIST,
     },
     {
       key: 'n4' as const,
-      label: 'Seção 2 · N4',
+      label: 'Unidade N4',
       subtitle: 'O próximo nível: gramática intermediária inicial, mais vocabulário e kanji.',
       modules: N4_MODULES_LIST,
     },
@@ -266,6 +270,50 @@ export const TrailPage: React.FC = () => {
 
   const nextLesson =
     ALL_LESSONS.find((l) => !progress.completedLessons.includes(l.id)) ?? ALL_LESSONS[0];
+  const currentModule =
+    MODULES_LIST.find((m) => m.lessons.some((l) => l.id === nextLesson.id)) ??
+    MODULES_LIST[0];
+  const currentUnitKey = moduleUnit(currentModule);
+
+  // Navegação da trilha: só a unidade/módulo atual abrem por padrão, para a
+  // página não virar uma rolagem infinita de 61 módulos.
+  const [openUnits, setOpenUnits] = useState<Record<string, boolean>>({
+    [currentUnitKey]: true,
+  });
+  const [openModules, setOpenModules] = useState<Record<string, boolean>>({
+    [currentModule.id]: true,
+  });
+  const [activeUnit, setActiveUnit] = useState<string>(currentUnitKey);
+  const [query, setQuery] = useState('');
+  const unitRefs = useRef<Record<string, HTMLElement | null>>({});
+
+  const normalize = (text: string) =>
+    text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const searchTerm = normalize(query.trim());
+  const moduleMatches = (mod: Module) =>
+    !searchTerm ||
+    normalize(
+      `${mod.number} ${mod.title} ${mod.description} ${mod.lessons
+        .map((l) => `${l.title} ${l.subtitle}`)
+        .join(' ')}`
+    ).includes(searchTerm);
+  const visibleUnits = useMemo(
+    () =>
+      units
+        .map((unit) => ({ ...unit, modules: unit.modules.filter(moduleMatches) }))
+        .filter((unit) => unit.modules.length > 0),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [searchTerm]
+  );
+  const searching = searchTerm.length > 0;
+
+  const goToUnit = (key: string) => {
+    setActiveUnit(key);
+    setOpenUnits((prev) => ({ ...prev, [key]: true }));
+    requestAnimationFrame(() =>
+      unitRefs.current[key]?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    );
+  };
 
   return (
     <div className="space-y-8">
@@ -436,18 +484,96 @@ export const TrailPage: React.FC = () => {
         );
       })()}
 
-      {/* Trilha visual agrupada por seção (N5, depois N4) */}
-      {units.map((unit) => {
-        const unitLessons = unit.modules.flatMap((m) => m.lessons);
+      {/* Navegação fixa da trilha: unidades, busca e continuar */}
+      <nav
+        aria-label="Navegação da trilha"
+        className="sticky top-16 z-20 -mx-1 px-1 py-2 bg-slate-50/90 dark:bg-slate-950/90 backdrop-blur-md"
+      >
+        <div className="flex flex-wrap items-center gap-2">
+          {units.map((unit) => {
+            const unitLessons = unit.modules.flatMap((m) => m.lessons);
+            const done = unitLessons.filter((l) =>
+              progress.completedLessons.includes(l.id)
+            ).length;
+            const pct = unitLessons.length
+              ? Math.round((done / unitLessons.length) * 100)
+              : 0;
+            return (
+              <button
+                key={unit.key}
+                type="button"
+                onClick={() => goToUnit(unit.key)}
+                aria-current={activeUnit === unit.key ? 'true' : undefined}
+                className={`px-4 py-2 rounded-full text-sm font-extrabold transition-colors ${
+                  activeUnit === unit.key
+                    ? unit.key === 'n4'
+                      ? 'bg-indigo-600 text-white'
+                      : 'bg-sakura-600 text-white'
+                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700'
+                }`}
+              >
+                {unit.key.toUpperCase()} · {pct}%
+              </button>
+            );
+          })}
+          <label className="relative flex-1 min-w-[160px]">
+            <Search
+              size={16}
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+              aria-hidden
+            />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Buscar módulo ou tema…"
+              aria-label="Buscar módulo ou tema"
+              className="w-full rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 py-2 pl-9 pr-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sakura-400"
+            />
+          </label>
+          <Link
+            to={`/licao/${nextLesson.id}`}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold transition-colors"
+          >
+            <Play size={15} className="fill-white" />
+            Continuar
+          </Link>
+        </div>
+        {searching && visibleUnits.length === 0 && (
+          <p className="pt-2 text-sm text-slate-500 dark:text-slate-400">
+            Nenhum módulo encontrado para “{query}”.
+          </p>
+        )}
+      </nav>
+
+      {/* Trilha visual agrupada por unidade (N5, depois N4) */}
+      {visibleUnits.map((unit) => {
+        const fullUnit = units.find((u) => u.key === unit.key) ?? unit;
+        const unitLessons = fullUnit.modules.flatMap((m) => m.lessons);
         const unitDone = unitLessons.filter((l) =>
           progress.completedLessons.includes(l.id)
         ).length;
         const unitPercent =
           unitLessons.length > 0 ? Math.round((unitDone / unitLessons.length) * 100) : 0;
+        const unitOpen = searching || (openUnits[unit.key] ?? false);
         return (
-          <section key={unit.key} className="space-y-8" aria-label={unit.label}>
-            {/* Cabeçalho da unidade */}
-            <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 shadow-sm">
+          <section
+            key={unit.key}
+            ref={(el) => {
+              unitRefs.current[unit.key] = el;
+            }}
+            className="space-y-4 scroll-mt-36"
+            aria-label={unit.label}
+          >
+            {/* Cabeçalho da unidade (recolhível) */}
+            <button
+              type="button"
+              aria-expanded={unitOpen}
+              onClick={() =>
+                setOpenUnits((prev) => ({ ...prev, [unit.key]: !unitOpen }))
+              }
+              className="w-full text-left rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 shadow-sm"
+            >
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
                   <span
@@ -466,36 +592,55 @@ export const TrailPage: React.FC = () => {
                     {unit.subtitle}
                   </p>
                 </div>
-                <div className="text-right">
-                  <div className="text-xs font-bold text-slate-500 dark:text-slate-400">
-                    {unit.modules.length} módulos • {unitDone}/{unitLessons.length} lições (
-                    {unitPercent}%)
+                <div className="flex items-center gap-3">
+                  <div className="text-right">
+                    <div className="text-xs font-bold text-slate-500 dark:text-slate-400">
+                      {fullUnit.modules.length} módulos • {unitDone}/{unitLessons.length} lições (
+                      {unitPercent}%)
+                    </div>
+                    <div className="mt-1.5 h-2.5 w-44 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-emerald-500 transition-all duration-500"
+                        style={{ width: `${unitPercent}%` }}
+                      />
+                    </div>
                   </div>
-                  <div className="mt-1.5 h-2.5 w-44 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-                    <div
-                      className="h-full rounded-full bg-emerald-500 transition-all duration-500"
-                      style={{ width: `${unitPercent}%` }}
-                    />
-                  </div>
+                  <ChevronDown
+                    size={22}
+                    aria-hidden
+                    className={`shrink-0 text-slate-400 transition-transform ${unitOpen ? 'rotate-180' : ''}`}
+                  />
                 </div>
               </div>
-            </div>
+            </button>
 
-            {unit.modules.map((mod, modIdx) => {
+            {unitOpen && (
+              <div className="space-y-4">
+
+            {unit.modules.map((mod) => {
           const Icon = MODULE_ICONS[mod.iconName];
           const styles = ACCENT_STYLES[mod.accentColor];
           const modCompletedCount = mod.lessons.filter((l) =>
             progress.completedLessons.includes(l.id)
           ).length;
           const dialogueDone = progress.completedDialogues.includes(mod.miniDialogue.id);
+          const modOpen = searching || (openModules[mod.id] ?? false);
+          const modDone = modCompletedCount === mod.lessons.length && dialogueDone;
 
           return (
             <div
               key={mod.id}
               className={`rounded-3xl bg-white dark:bg-slate-900 border ${styles.border} shadow-sm overflow-hidden`}
             >
-              {/* Cabeçalho do Módulo */}
-              <div className={`${styles.headerBg} p-5 sm:p-6 border-b border-slate-100 dark:border-slate-800`}>
+              {/* Cabeçalho do Módulo (recolhível) */}
+              <button
+                type="button"
+                aria-expanded={modOpen}
+                onClick={() =>
+                  setOpenModules((prev) => ({ ...prev, [mod.id]: !modOpen }))
+                }
+                className={`w-full text-left ${styles.headerBg} p-5 sm:p-6 ${modOpen ? 'border-b border-slate-100 dark:border-slate-800' : ''}`}
+              >
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div className="flex items-start gap-4">
                     <div
@@ -515,19 +660,37 @@ export const TrailPage: React.FC = () => {
                       </p>
                     </div>
                   </div>
+                  <span className="flex items-center gap-2 shrink-0">
+                    {modDone && (
+                      <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
+                        Concluído ✓
+                      </span>
+                    )}
+                    {mod.id === currentModule.id && !modDone && (
+                      <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-sakura-600 text-white">
+                        Você está aqui
+                      </span>
+                    )}
+                    <ChevronDown
+                      size={20}
+                      aria-hidden
+                      className={`text-slate-400 transition-transform ${modOpen ? 'rotate-180' : ''}`}
+                    />
+                  </span>
                 </div>
-              </div>
+              </button>
 
               {/* Lista Passo a Passo de Lições + Mini-Diálogo Final */}
+              {modOpen && (
               <div className="p-5 sm:p-6">
                 <div className="relative pl-6 sm:pl-8 space-y-4 before:content-[''] before:absolute before:left-2.5 sm:before:left-3.5 before:top-4 before:bottom-4 before:w-0.5 before:bg-slate-200 dark:before:bg-slate-800">
                   {mod.lessons.map((lesson, idx) => {
                     const isDone = progress.completedLessons.includes(lesson.id);
                     const isNext = nextLesson.id === lesson.id && !isDone;
-                    // Número da lição dentro da seção (N5: 1–99; N4 recomeça do 1).
+                    // Número da lição dentro da unidade (N5: 1–99; N4 recomeça do 1).
                     const unitLessonNumber =
-                      unit.modules
-                        .slice(0, modIdx)
+                      fullUnit.modules
+                        .slice(0, fullUnit.modules.findIndex((m) => m.id === mod.id))
                         .reduce((acc, m) => acc + m.lessons.length, 0) +
                       idx +
                       1;
@@ -659,9 +822,12 @@ export const TrailPage: React.FC = () => {
                   </div>
                 </div>
               </div>
+              )}
             </div>
               );
             })}
+              </div>
+            )}
           </section>
         );
       })}

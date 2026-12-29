@@ -420,9 +420,11 @@ export const FlashcardsPage: React.FC = () => {
                   <p className="font-jp text-3xl font-bold text-slate-900 dark:text-white">
                     {card.frontJp}
                   </p>
-                  <p className="text-xl font-extrabold text-sakura-600 dark:text-sakura-400">
-                    {card.romaji}
-                  </p>
+                  {progress.romajiMode !== 'never' && (
+                    <p className="text-xl font-extrabold text-sakura-600 dark:text-sakura-400">
+                      {card.romaji}
+                    </p>
+                  )}
                   <p className="text-base sm:text-lg font-semibold text-slate-800 dark:text-slate-100">
                     {card.meaningPt}
                   </p>

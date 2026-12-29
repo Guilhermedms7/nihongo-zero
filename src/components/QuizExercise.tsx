@@ -1,10 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { CheckCircle2, XCircle, Headphones } from 'lucide-react';
 import { ChoiceOption } from '../types';
 import { AudioButtons } from './AudioButtons';
 import { useProgress } from '../context/ProgressContext';
 import { shouldDisplayRomaji } from '../utils/romajiHelper';
 import { ttsService } from '../services/ttsService';
+import { createSessionSeed, seededShuffle } from '../lib/shuffle';
 
 interface QuizExerciseProps {
   exerciseId: string;
@@ -30,6 +31,13 @@ export const QuizExercise: React.FC<QuizExerciseProps> = ({
   onSolved,
 }) => {
   const { progress } = useProgress();
+  // Seed sorteada uma vez por entrada na lição: a ordem embaralhada fica
+  // estável ao errar/tentar de novo e muda numa próxima visita.
+  const [sessionSeed] = useState(createSessionSeed);
+  const displayOptions = useMemo(
+    () => seededShuffle(options, `${sessionSeed}:${exerciseId}`),
+    [options, sessionSeed, exerciseId]
+  );
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
   const [solved, setSolved] = useState(false);
 
@@ -77,6 +85,7 @@ export const QuizExercise: React.FC<QuizExerciseProps> = ({
             {highlightJp}
           </span>
           {highlightRomaji &&
+            progress.romajiMode !== 'never' &&
             shouldDisplayRomaji(highlightJp, progress.romajiMode, progress.masteredKana) &&
             solved && (
               <span className="text-sm font-semibold text-sakura-600 dark:text-sakura-400">
@@ -102,10 +111,10 @@ export const QuizExercise: React.FC<QuizExerciseProps> = ({
 
       {/* Opções de Múltipla Escolha */}
       <div className="grid grid-cols-1 gap-3">
-        {options.map((opt) => {
+        {displayOptions.map((opt) => {
           const isSelected = selectedOptionId === opt.id;
           const showRomaji =
-            opt.jp && opt.romaji
+            opt.jp && opt.romaji && progress.romajiMode !== 'never'
               ? shouldDisplayRomaji(opt.jp, progress.romajiMode, progress.masteredKana)
               : false;
 

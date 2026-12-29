@@ -26,12 +26,14 @@ export function createDefaultProgress(): UserProgress {
     xp: 0,
     streakDays: 0,
     lastStudyDate: null,
-    romajiMode: 'always',
+    // Novo usuário começa no Inteligente: romaji some conforme domina os kana.
+    romajiMode: 'smart',
     theme: getDefaultTheme(),
     reviewedFlashcardsCount: 0,
     srsCards: {},
     dailyReviewGoal: 10,
     reviewsToday: null,
+    newCardsToday: null,
   };
 }
 
@@ -68,6 +70,11 @@ export function sanitizeProgress(raw: unknown): UserProgress | null {
     reviewsTodayRaw && isValidISODate(reviewsTodayRaw.date)
       ? { date: reviewsTodayRaw.date, count: nonNegativeInteger(reviewsTodayRaw.count) }
       : null;
+  const newCardsTodayRaw = obj.newCardsToday as Record<string, unknown> | null;
+  const newCardsToday =
+    newCardsTodayRaw && isValidISODate(newCardsTodayRaw.date)
+      ? { date: newCardsTodayRaw.date, count: nonNegativeInteger(newCardsTodayRaw.count) }
+      : null;
   const dailyReviewGoal =
     typeof obj.dailyReviewGoal === 'number' &&
     Number.isInteger(obj.dailyReviewGoal) &&
@@ -85,13 +92,19 @@ export function sanitizeProgress(raw: unknown): UserProgress | null {
     xp: nonNegativeInteger(obj.xp),
     streakDays: nonNegativeInteger(obj.streakDays),
     lastStudyDate,
-    romajiMode: obj.romajiMode === 'smart' ? 'smart' : 'always',
+    // Preserva a preferência salva ('always' de quem já usava continua);
+    // valor ausente/inválido cai no novo padrão 'smart'.
+    romajiMode:
+      obj.romajiMode === 'always' || obj.romajiMode === 'never'
+        ? obj.romajiMode
+        : 'smart',
     theme: obj.theme === 'dark' ? 'dark' : 'light',
     reviewedFlashcardsCount: nonNegativeInteger(obj.reviewedFlashcardsCount),
     // Migração v1 -> v2: progresso antigo não tem SRS/meta; começa vazio.
     srsCards: sanitizeSrsCards(obj.srsCards),
     dailyReviewGoal,
     reviewsToday,
+    newCardsToday,
   };
 }
 
@@ -220,7 +233,13 @@ export const ProgressProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const toggleRomajiMode = useCallback(() => {
     setProgress((prev) => ({
       ...prev,
-      romajiMode: prev.romajiMode === 'always' ? 'smart' : 'always',
+      // Ciclo do botão do topo: Sempre -> Inteligente -> Nunca -> Sempre.
+      romajiMode:
+        prev.romajiMode === 'always'
+          ? 'smart'
+          : prev.romajiMode === 'smart'
+            ? 'never'
+            : 'always',
     }));
   }, []);
 
@@ -253,6 +272,13 @@ export const ProgressProvider: React.FC<{ children: React.ReactNode }> = ({ chil
             prev.reviewsToday?.date === today
               ? { date: today, count: prev.reviewsToday.count + 1 }
               : { date: today, count: 1 },
+          // Teto de cartões novos/dia: conta a primeira apresentação.
+          newCardsToday:
+            cardId && (!previousCard || previousCard.lastReviewedDate === null)
+              ? prev.newCardsToday?.date === today
+                ? { date: today, count: prev.newCardsToday.count + 1 }
+                : { date: today, count: 1 }
+              : prev.newCardsToday ?? null,
         };
       });
       return { xpGained };

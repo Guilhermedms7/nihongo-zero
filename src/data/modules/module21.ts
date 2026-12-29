@@ -6,7 +6,7 @@ export const MODULE_21: Module = {
   title: 'Desejos, Limites & Quantidades',
   subtitle: 'Quero uma câmera, só tenho um pouco, somos quatro',
   description:
-    'Depois da formatura, a trilha continua rumo ao N5 completo: querer uma coisa com 〜がほしいです (カメラ・とけい・めがね・けいたい), os limites de 〜だけ e 〜しか〜ない, as quantidades たくさん・すこし・あまり〜ない・ぜんぜん〜ない e os contadores de pessoas (ひとり・ふたり・なんにん), minutos (〜ふん・〜ぷん) e vezes (〜かい・なんかい).',
+    'Depois do marco de etapa, a trilha continua rumo ao N5 completo: querer uma coisa com 〜がほしいです (カメラ・とけい・めがね・けいたい), os limites de 〜だけ e 〜しか〜ない, as quantidades たくさん・すこし・あまり〜ない・ぜんぜん〜ない os contadores de pessoas (ひとり・ふたり・なんにん), minutos (〜ふん・〜ぷん) e vezes (〜かい・なんかい), e as aproximações ぐらい (cerca de) e ずつ (cada um).',
   iconName: 'Scale',
   accentColor: 'purple',
   lessons: [
@@ -16,7 +16,7 @@ export const MODULE_21: Module = {
       order: 1,
       title: 'Quero uma Coisa: 〜がほしいです',
       subtitle: 'A coisa desejada leva が — diferente do 〜たい, que é para verbos',
-      estimatedMinutes: 11,
+      estimatedMinutes: 13,
       xpReward: 150,
       unlockedKanaIds: [],
       unlockedVocabIds: ['v-hoshii', 'v-kamera', 'v-tokei', 'v-megane', 'v-keitai'],
@@ -29,7 +29,8 @@ export const MODULE_21: Module = {
           paragraphs: [
             'Você já sabe dizer o que quer FAZER com o 〜たい: かいたいです (kaitai desu = quero comprar), いきたいです (ikitai desu = quero ir). Mas e querer uma COISA, um objeto? A palavra é ほしい (hoshii = querer / desejado), e ela é um adjetivo い, igual a たかい e おおきい. A receita: [coisa] + が + ほしいです. カメラがほしいです (Kamera ga hoshii desu = Quero uma câmera). Repare no が: é o mesmo が do すきです (にほんごがすきです) — o alvo do sentimento leva が, não を!',
             'Os objetos novos da lição, todos prontinhos para a receita: カメラ (kamera = câmera, em katakana), とけい (tokei = relógio), めがね (megane = óculos) e けいたい (keitai = celular). Com o あたらしい reciclado: あたらしいけいたいがほしいです (Atarashii keitai ga hoshii desu = Quero um celular novo). おおきいとけいがほしいです (Ookii tokei ga hoshii desu = Quero um relógio grande). E a pergunta para descobrir o desejo de alguém recicla o なに: なにがほしいですか？ (Nani ga hoshii desu ka? = O que você quer?)',
-            'O contraste que não pode confundir: 〜たい cola em VERBO (かいたいです = quero comprar; カメラをかいたいです = quero comprar uma câmera, com を no objeto da ação), e 〜がほしいです fala da COISA (カメラがほしいです = quero uma câmera, com が). Nada de カメラをほしいです: com ほしい, o objeto desejado sempre leva が. E a negação, em lista fechada prontinha: ほしくない (hoshiku nai = não quero, forma simples) e ほしくありません (hoshiku arimasen = não quero, forma educada). めがねはほしくありません (Megane wa hoshiku arimasen = Não quero óculos). A forma simples ほしくない ainda recicla a opinião do módulo passado: ほしくないとおもいます (Hoshiku nai to omoimasu = Acho que não quero).',
+            'O contraste que não pode confundir: 〜たい cola em VERBO (かいたいです = quero comprar; カメラをかいたいです = quero comprar uma câmera, com を no objeto da ação), e 〜がほしいです fala da COISA (カメラがほしいです = quero uma câmera, com が). Nada de カメラをほしいです: com ほしい, o objeto desejado sempre leva が.',
+            'E a negação, em lista fechada prontinha: ほしくない (hoshiku nai = não quero, forma simples) e ほしくありません (hoshiku arimasen = não quero, forma educada). めがねはほしくありません (Megane wa hoshiku arimasen = Não quero óculos). A forma simples ほしくない ainda recicla a opinião do módulo passado: ほしくないとおもいます (Hoshiku nai to omoimasu = Acho que não quero).',
             'Na loja, reciclando compras e preços: このとけいはたかいです。でも、ほしいです。(Kono tokei wa takai desu. Demo, hoshii desu. = Este relógio é caro. Mas eu quero.) あたらしいカメラがほしいです。めがねはほしくありません。(Atarashii kamera ga hoshii desu. Megane wa hoshiku arimasen. = Quero uma câmera nova. Não quero óculos.) Desejo dito, desejo negado — tudo com が!',
           ],
           tipBox: {
@@ -70,13 +71,10 @@ export const MODULE_21: Module = {
             id: 'ex-m21-l1-1',
             type: 'multiple-choice',
             prompt: 'Como dizer "Quero uma câmera" usando ほしい?',
-            highlightJp: 'カメラ が ほしいです。',
-            highlightRomaji: 'Kamera ga hoshii desu.',
-            audioText: 'カメラがほしいです',
             options: [
               {
                 id: 'opt-kamera-ga-hoshii',
-                label: 'カメラがほしいです (Kamera ga hoshii desu)',
+                label: 'カメラがほしいです',
                 jp: 'カメラ が ほしいです',
                 romaji: 'kamera ga hoshii desu',
                 isCorrect: true,
@@ -84,7 +82,7 @@ export const MODULE_21: Module = {
               },
               {
                 id: 'opt-kamera-wo-hoshii',
-                label: 'カメラをほしいです (Kamera o hoshii desu)',
+                label: 'カメラをほしいです',
                 jp: 'カメラ を ほしいです',
                 romaji: 'kamera o hoshii desu',
                 isCorrect: false,
@@ -92,7 +90,7 @@ export const MODULE_21: Module = {
               },
               {
                 id: 'opt-kamera-wo-kaitai',
-                label: 'カメラをかいたいです (Kamera o kaitai desu)',
+                label: 'カメラをかいたいです',
                 jp: 'カメラ を かいたいです',
                 romaji: 'kamera o kaitai desu',
                 isCorrect: false,
@@ -115,7 +113,7 @@ export const MODULE_21: Module = {
             options: [
               {
                 id: 'opt-quer-celular',
-                label: 'Quero um celular novo (あたらしいけいたいがほしいです)',
+                label: 'Quero um celular novo',
                 jp: 'あたらしい けいたい が ほしいです',
                 romaji: 'atarashii keitai ga hoshii desu',
                 isCorrect: true,
@@ -123,7 +121,7 @@ export const MODULE_21: Module = {
               },
               {
                 id: 'opt-quer-relogio',
-                label: 'Quero um relógio novo (あたらしいとけいがほしいです)',
+                label: 'Quero um relógio novo',
                 jp: 'あたらしい とけい が ほしいです',
                 romaji: 'atarashii tokei ga hoshii desu',
                 isCorrect: false,
@@ -131,7 +129,7 @@ export const MODULE_21: Module = {
               },
               {
                 id: 'opt-nao-quer-oculos',
-                label: 'Não quero óculos (めがねはほしくありません)',
+                label: 'Não quero óculos',
                 jp: 'めがね は ほしくありません',
                 romaji: 'megane wa hoshiku arimasen',
                 isCorrect: false,
@@ -204,6 +202,22 @@ export const MODULE_21: Module = {
             explanation: 'ほしいです (quero) × ほしくない / ほしくありません (não quero) — a negação prontinha do adjetivo ほしい.',
           },
         },
+        {
+          id: 'm21-l1-s7',
+          type: 'exercise',
+          title: 'Digite: Quero uma Câmera',
+          exercise: {
+            id: 'ex-m21-l1-t1',
+            type: 'typing',
+            prompt: 'Como dizer «Quero uma câmera»? Digite a frase inteira em kana ou romaji.',
+            acceptedAnswers: ['カメラがほしいです', 'kameragahoshiidesu', 'kamera ga hoshii desu'],
+            answerJp: 'カメラがほしいです',
+            answerRomaji: 'kamera ga hoshii desu',
+            answerPt: 'Quero uma câmera',
+            hint: 'A coisa desejada leva が, não を.',
+            explanation: 'カメラがほしいです — ほしい é adjetivo い e a coisa querida entra com が.',
+          },
+        },
       ],
     },
     {
@@ -212,10 +226,10 @@ export const MODULE_21: Module = {
       order: 2,
       title: 'Limites e Quantidades: だけ・しか・たくさん',
       subtitle: 'Só isso, muito, um pouco, quase nada: a escala completa',
-      estimatedMinutes: 12,
+      estimatedMinutes: 15,
       xpReward: 155,
       unlockedKanaIds: [],
-      unlockedVocabIds: ['v-dake', 'v-shika', 'v-takusan', 'v-sukoshi', 'v-amari', 'v-zenzen'],
+      unlockedVocabIds: ['v-dake', 'v-shika', 'v-takusan', 'v-sukoshi', 'v-amari', 'v-zenzen', 'v-gurai', 'v-zutsu'],
       steps: [
         {
           id: 'm21-l2-s1',
@@ -225,8 +239,10 @@ export const MODULE_21: Module = {
           paragraphs: [
             'Para dizer "só/apenas", cole 〜だけ (dake) logo depois da palavra: みずだけのみます (Mizu dake nomimasu = Bebo só água). Com os contadores reciclados: ひとつだけあります (Hitotsu dake arimasu = Tem só um). Repare que o だけ dispensa o を e o が nessas frases: ele mesmo marca o limite. きょうだけやすみます (Kyou dake yasumimasu = Descanso só hoje) — o limite pode ser de coisa, de quantidade ou de tempo, sempre com frase afirmativa.',
             'O irmão do だけ é o 〜しか (shika), que também significa "só/apenas" — mas com uma regra de ferro: ele SEMPRE vem com verbo negativo. ひとつしかありません (Hitotsu shika arimasen = Só tem um / não tem mais que um). みずしかのみません (Mizu shika nomimasen = Bebo só água, literalmente "não bebo senão água"). Compare o par: ひとつだけあります (tem só um, afirmando) × ひとつしかありません (só tem um, com aquele tom de "é pouco, infelizmente"). O しか carrega esse lamento — e sem negação, ele não existe: nada de ひとつしかあります!',
-            'Na escala das quantidades, dois advérbios novos: たくさん (takusan = muito/muitos) e すこし (sukoshi = um pouco/poucos). Eles entram antes do verbo: たくさんたべます (Takusan tabemasu = Como muito), すこしたべます (Sukoshi tabemasu = Como um pouco). Com あります reciclado: ほんがたくさんあります (Hon ga takusan arimasu = Tem muitos livros). おかねがすこしあります (Okane ga sukoshi arimasu = Tenho um pouco de dinheiro). E os dois combinam com o limite: おかねはすこししかありません (Okane wa sukoshi shika arimasen = Só tenho um pouquinho de dinheiro) — すこし + しか + negação, o lamento completo!',
-            'Descendo a escala até o zero, mais dois advérbios que só vivem com negação, igual ao しか: あまり〜ない (amari = não muito) e ぜんぜん〜ない (zenzen = nada, de jeito nenhum). Com os negativos que você já domina: パンはあまりたべません (Pan wa amari tabemasen = Não como muito pão). コーヒーはぜんぜんのみません (Koohii wa zenzen nomimasen = Não bebo café de jeito nenhum). おかねがぜんぜんありません (Okane ga zenzen arimasen = Não tenho dinheiro nenhum). A escala completa: たくさん (muito) → すこし (um pouco) → あまり〜ません (não muito) → ぜんぜん〜ません (nada).',
+            'Na escala das quantidades, dois advérbios novos: たくさん (takusan = muito/muitos) e すこし (sukoshi = um pouco/poucos). Eles entram antes do verbo: たくさんたべます (Takusan tabemasu = Como muito), すこしたべます (Sukoshi tabemasu = Como um pouco).',
+            'Com あります reciclado: ほんがたくさんあります (Hon ga takusan arimasu = Tem muitos livros). おかねがすこしあります (Okane ga sukoshi arimasu = Tenho um pouco de dinheiro). E os dois combinam com o limite: おかねはすこししかありません (Okane wa sukoshi shika arimasen = Só tenho um pouquinho de dinheiro) — すこし + しか + negação, o lamento completo!',
+            'Descendo a escala até o zero, mais dois advérbios que só vivem com negação, igual ao しか: あまり〜ない (amari = não muito) e ぜんぜん〜ない (zenzen = nada, de jeito nenhum).',
+            'Com os negativos que você já domina: パンはあまりたべません (Pan wa amari tabemasen = Não como muito pão). コーヒーはぜんぜんのみません (Koohii wa zenzen nomimasen = Não bebo café de jeito nenhum). おかねがぜんぜんありません (Okane ga zenzen arimasen = Não tenho dinheiro nenhum). A escala completa: たくさん (muito) → すこし (um pouco) → あまり〜ません (não muito) → ぜんぜん〜ません (nada).',
           ],
           tipBox: {
             title: 'だけ afirma, しか・あまり・ぜんぜん negam',
@@ -252,6 +268,32 @@ export const MODULE_21: Module = {
           ],
         },
         {
+          id: 'm21-l2-s1b',
+          type: 'theory',
+          title: 'Cerca De e Cada Um: ぐらい・ずつ',
+          subtitle: 'Aproximar quantidade e repartir sem briga',
+          paragraphs: [
+            'Para quantidade aproximada, cole ぐらい (gurai = cerca de, mais ou menos) depois do número: ごまんえんぐらい (go-man-en gurai = cerca de cinquenta mil ienes). このカメラはごまんえんぐらいです (Kono kamera wa go-man-en gurai desu = Esta câmera custa cerca de cinquenta mil ienes) — com o この que você já conhece. Não confunda com o ごろ do Módulo 15: ごろ amolece hora do relógio (くじごろ = por volta das nove); ぐらい amolece quantidade e duração.',
+            'E para repartir igualzinho, entra o ずつ (zutsu = cada um, de cada vez): ひとつずつ (hitotsu zutsu = um para cada um), ふたつずつ (futatsu zutsu = dois para cada um). ひとつずつたべてください (Hitotsu zutsu tabete kudasai = Comam um cada um, por favor) — com o 〜てください reciclado. O ずつ cola no contador e transforma o número em porção por pessoa.',
+          ],
+          tipBox: {
+            title: 'ごろ × ぐらい × ずつ',
+            text: 'くじごろ = por volta das nove (hora). ごまんえんぐらい = cerca de cinquenta mil ienes (quantidade). ひとつずつ = um para cada um (repartição).',
+          },
+          examples: [
+            {
+              jp: 'この カメラ は ごまんえんぐらい です。',
+              romaji: 'Kono kamera wa go-man-en gurai desu.',
+              pt: 'Esta câmera custa cerca de cinquenta mil ienes.',
+            },
+            {
+              jp: 'ひとつずつ たべてください。',
+              romaji: 'Hitotsu zutsu tabete kudasai.',
+              pt: 'Comam um cada um, por favor.',
+            },
+          ],
+        },
+        {
           id: 'm21-l2-s2',
           type: 'vocab-intro',
           title: 'Palavras dos Limites',
@@ -266,13 +308,10 @@ export const MODULE_21: Module = {
             id: 'ex-m21-l2-1',
             type: 'multiple-choice',
             prompt: 'Como dizer "Só tem um (e é pouco!)" usando しか?',
-            highlightJp: 'ひとつ しか ありません。',
-            highlightRomaji: 'Hitotsu shika arimasen.',
-            audioText: 'ひとつしかありません',
             options: [
               {
                 id: 'opt-hitotsu-shika-arimasen',
-                label: 'ひとつしかありません (Hitotsu shika arimasen)',
+                label: 'ひとつしかありません',
                 jp: 'ひとつ しか ありません',
                 romaji: 'hitotsu shika arimasen',
                 isCorrect: true,
@@ -280,7 +319,7 @@ export const MODULE_21: Module = {
               },
               {
                 id: 'opt-hitotsu-shika-arimasu',
-                label: 'ひとつしかあります (Hitotsu shika arimasu)',
+                label: 'ひとつしかあります',
                 jp: 'ひとつ しか あります',
                 romaji: 'hitotsu shika arimasu',
                 isCorrect: false,
@@ -288,7 +327,7 @@ export const MODULE_21: Module = {
               },
               {
                 id: 'opt-hitotsu-dake-arimasen',
-                label: 'ひとつだけありません (Hitotsu dake arimasen)',
+                label: 'ひとつだけありません',
                 jp: 'ひとつ だけ ありません',
                 romaji: 'hitotsu dake arimasen',
                 isCorrect: false,
@@ -311,7 +350,7 @@ export const MODULE_21: Module = {
             options: [
               {
                 id: 'opt-muito-dinheiro',
-                label: 'Tenho muito dinheiro (おかねがたくさんあります)',
+                label: 'Tenho muito dinheiro',
                 jp: 'おかね が たくさん あります',
                 romaji: 'okane ga takusan arimasu',
                 isCorrect: true,
@@ -319,7 +358,7 @@ export const MODULE_21: Module = {
               },
               {
                 id: 'opt-pouco-dinheiro',
-                label: 'Tenho um pouco de dinheiro (おかねがすこしあります)',
+                label: 'Tenho um pouco de dinheiro',
                 jp: 'おかね が すこし あります',
                 romaji: 'okane ga sukoshi arimasu',
                 isCorrect: false,
@@ -327,7 +366,7 @@ export const MODULE_21: Module = {
               },
               {
                 id: 'opt-nenhum-dinheiro',
-                label: 'Não tenho dinheiro nenhum (おかねがぜんぜんありません)',
+                label: 'Não tenho dinheiro nenhum',
                 jp: 'おかね が ぜんぜん ありません',
                 romaji: 'okane ga zenzen arimasen',
                 isCorrect: false,
@@ -400,6 +439,22 @@ export const MODULE_21: Module = {
             explanation: 'たくさんたべます (como muito) → すこしたべます (um pouco) → あまりたべません (não muito) → ぜんぜんたべません (nada).',
           },
         },
+        {
+          id: 'm21-l2-s7',
+          type: 'exercise',
+          title: 'Digite: Cerca de Cinquenta Mil Ienes',
+          exercise: {
+            id: 'ex-m21-l2-t1',
+            type: 'typing',
+            prompt: 'Complete: 「このカメラはごまんえん＿です」(Esta câmera custa cerca de cinquenta mil ienes). Digite a palavra da aproximação.',
+            acceptedAnswers: ['ぐらい', 'gurai'],
+            answerJp: 'ぐらい',
+            answerRomaji: 'gurai',
+            answerPt: 'cerca de',
+            hint: 'Quantidade aproximada pede ぐらい; hora aproximada, ごろ.',
+            explanation: 'ごまんえんぐらいです — ぐらい amolece a quantidade: cerca de cinquenta mil ienes.',
+          },
+        },
       ],
     },
     {
@@ -408,7 +463,7 @@ export const MODULE_21: Module = {
       order: 3,
       title: 'Contadores: Pessoas, Minutos e Vezes',
       subtitle: 'ひとり・ふたり, 〜ふん・〜ぷん e 〜かい — três contadores do N5',
-      estimatedMinutes: 12,
+      estimatedMinutes: 18,
       xpReward: 160,
       unlockedKanaIds: [],
       unlockedVocabIds: ['v-hitori', 'v-futari', 'v-nannin', 'v-fun', 'v-nankai', 'v-ikkai'],
@@ -419,9 +474,8 @@ export const MODULE_21: Module = {
           title: 'Contar Gente, Tempo e Vezes',
           subtitle: 'Cada tipo de coisa tem seu contador — três listas fechadas prontinhas',
           paragraphs: [
-            'Você já conta objetos com ひとつ・ふたつ・みっつ・よっつ. Para PESSOAS, o contador é outro, e os dois primeiros são especiais: ひとり (hitori = uma pessoa) e ふたり (futari = duas pessoas) — nada de いちにん・ににん! Daí em diante, número + にん: さんにん (sannin = três), よにん (yonin = quatro, atenção: よにん, não よんにん!), ごにん (gonin = cinco), ろくにん (rokunin = seis), ななにん (nananin = sete), はちにん (hachinin = oito), きゅうにん (kyuunin = nove), じゅうにん (juunin = dez). A pergunta é なんにん (nannin = quantas pessoas?): かぞくはなんにんですか？ (Kazoku wa nannin desu ka? = Quantas pessoas tem na sua família?) かぞくはよにんです (Kazoku wa yonin desu = Minha família tem quatro pessoas). Com います reciclado: ともだちがふたりいます (Tomodachi ga futari imasu = Tenho dois amigos aqui / há dois amigos).',
-            'Para MINUTOS, o contador é 〜ふん (fun), com mudanças de som em lista fechada: いっぷん (ippun = 1 min), にふん (nifun = 2), さんぷん (sanpun = 3), よんぷん (yonpun = 4), ごふん (gofun = 5), ろっぷん (roppun = 6), ななふん (nanafun = 7), はっぷん (happun = 8), きゅうふん (kyuufun = 9), じゅっぷん (juppun = 10). O truque: 1, 3, 4, 6, 8 e 10 viram ぷん; os outros ficam ふん. A pergunta é なんぷん (nanpun = quantos minutos?): なんぷんやすみますか？ (Nanpun yasumimasu ka? = Quantos minutos você descansa?) じゅっぷんやすみます (Juppun yasumimasu = Descanso dez minutos).',
-            'Para VEZES, o contador é 〜かい (kai): いっかい (ikkai = uma vez), にかい (nikai = duas), さんかい (sankai = três), よんかい (yonkai = quatro), ごかい (gokai = cinco), ろっかい (rokkai = seis), ななかい (nanakai = sete), はっかい (hakkai = oito), きゅうかい (kyuukai = nove), じゅっかい (jukkai = dez). Repare que 1, 6, 8 e 10 dobram a consoante: いっ・ろっ・はっ・じゅっ. A pergunta é なんかい (nankai = quantas vezes?): えいがをさんかいみました (Eiga o sankai mimashita = Vi o filme três vezes). E reciclando a experiência: にほんへいったことがあります。にかいいきました。(Nihon e itta koto ga arimasu. Nikai ikimashita. = Já fui ao Japão. Fui duas vezes.)',
+            'Você já conta objetos com ひとつ・ふたつ・みっつ・よっつ. Para PESSOAS, o contador é outro, e os dois primeiros são especiais: ひとり (hitori = uma pessoa) e ふたり (futari = duas pessoas) — nada de いちにん・ににん! Daí em diante, número + にん: さんにん (sannin = três), よにん (yonin = quatro, atenção: よにん, não よんにん!), ごにん (gonin = cinco), ろくにん (rokunin = seis), ななにん (nananin = sete), はちにん (hachinin = oito), きゅうにん (kyuunin = nove), じゅうにん (juunin = dez).',
+            'A pergunta é なんにん (nannin = quantas pessoas?): かぞくはなんにんですか？ (Kazoku wa nannin desu ka? = Quantas pessoas tem na sua família?) かぞくはよにんです (Kazoku wa yonin desu = Minha família tem quatro pessoas). Com います reciclado: ともだちがふたりいます (Tomodachi ga futari imasu = Tenho dois amigos aqui / há dois amigos). Pratique pessoas primeiro; minutos e vezes chegam daqui a pouco, um contador de cada vez!',
             'Juntando os três contadores num passeio, com as quantidades da lição passada: かぞくはよにんです。いっしょにじゅっぷんあるきました。しゃしんをたくさんとりました。(Kazoku wa yonin desu. Issho ni juppun arukimashita. Shashin o takusan torimashita. = Minha família tem quatro pessoas. Caminhamos juntos por dez minutos. Tiramos muitas fotos.) Pessoas com にん, minutos com ふん・ぷん, vezes com かい — e as perguntas なんにん・なんぷん・なんかい para descobrir cada número!',
           ],
           tipBox: {
@@ -462,13 +516,10 @@ export const MODULE_21: Module = {
             id: 'ex-m21-l3-1',
             type: 'multiple-choice',
             prompt: 'Como perguntar "Quantas pessoas tem na sua família?"',
-            highlightJp: 'かぞく は なんにん ですか？',
-            highlightRomaji: 'Kazoku wa nannin desu ka?',
-            audioText: 'かぞくはなんにんですか',
             options: [
               {
                 id: 'opt-kazoku-nannin',
-                label: 'かぞくはなんにんですか？ (Kazoku wa nannin desu ka?)',
+                label: 'かぞくはなんにんですか？',
                 jp: 'かぞく は なんにん ですか',
                 romaji: 'kazoku wa nannin desu ka',
                 isCorrect: true,
@@ -476,7 +527,7 @@ export const MODULE_21: Module = {
               },
               {
                 id: 'opt-kazoku-nankai',
-                label: 'かぞくはなんかいですか？ (Kazoku wa nankai desu ka?)',
+                label: 'かぞくはなんかいですか？',
                 jp: 'かぞく は なんかい ですか',
                 romaji: 'kazoku wa nankai desu ka',
                 isCorrect: false,
@@ -484,7 +535,7 @@ export const MODULE_21: Module = {
               },
               {
                 id: 'opt-kazoku-nanpun',
-                label: 'かぞくはなんぷんですか？ (Kazoku wa nanpun desu ka?)',
+                label: 'かぞくはなんぷんですか？',
                 jp: 'かぞく は なんぷん ですか',
                 romaji: 'kazoku wa nanpun desu ka',
                 isCorrect: false,
@@ -507,7 +558,7 @@ export const MODULE_21: Module = {
             options: [
               {
                 id: 'opt-dois-amigos',
-                label: 'Há dois amigos (ともだちがふたりいます)',
+                label: 'Há dois amigos',
                 jp: 'ともだち が ふたり います',
                 romaji: 'tomodachi ga futari imasu',
                 isCorrect: true,
@@ -515,7 +566,7 @@ export const MODULE_21: Module = {
               },
               {
                 id: 'opt-um-amigo',
-                label: 'Há um amigo (ともだちがひとりいます)',
+                label: 'Há um amigo',
                 jp: 'ともだち が ひとり います',
                 romaji: 'tomodachi ga hitori imasu',
                 isCorrect: false,
@@ -523,7 +574,7 @@ export const MODULE_21: Module = {
               },
               {
                 id: 'opt-tres-amigos',
-                label: 'Há três amigos (ともだちがさんにんいます)',
+                label: 'Há três amigos',
                 jp: 'ともだち が さんにん います',
                 romaji: 'tomodachi ga sannin imasu',
                 isCorrect: false,
@@ -532,6 +583,35 @@ export const MODULE_21: Module = {
             ],
             explanation: 'ひとり (1 pessoa) e ふたり (2 pessoas) são especiais; de três em diante, número + にん: さんにん・よにん・ごにん...',
           },
+        },
+        {
+          id: 'm21-l3-s4b',
+          type: 'theory',
+          title: 'Agora Minutos e Vezes',
+          subtitle: 'Dois contadores novos, um de cada vez — e a duração com ぐらい',
+          paragraphs: [
+            'Para MINUTOS, o contador é 〜ふん (fun), com mudanças de som em lista fechada: いっぷん (ippun = 1 min), にふん (nifun = 2), さんぷん (sanpun = 3), よんぷん (yonpun = 4), ごふん (gofun = 5), ろっぷん (roppun = 6), ななふん (nanafun = 7), はっぷん (happun = 8), きゅうふん (kyuufun = 9), じゅっぷん (juppun = 10).',
+            'O truque: 1, 3, 4, 6, 8 e 10 viram ぷん; os outros ficam ふん. A pergunta é なんぷん (nanpun = quantos minutos?): なんぷんやすみますか？ (Nanpun yasumimasu ka? = Quantos minutos você descansa?) じゅっぷんやすみます (Juppun yasumimasu = Descanso dez minutos).',
+            'Para VEZES, o contador é 〜かい (kai): いっかい (ikkai = uma vez), にかい (nikai = duas), さんかい (sankai = três), よんかい (yonkai = quatro), ごかい (gokai = cinco), ろっかい (rokkai = seis), ななかい (nanakai = sete), はっかい (hakkai = oito), きゅうかい (kyuukai = nove), じゅっかい (jukkai = dez). Repare que 1, 6, 8 e 10 dobram a consoante: いっ・ろっ・はっ・じゅっ.',
+            'A pergunta é なんかい (nankai = quantas vezes?): えいがをさんかいみました (Eiga o sankai mimashita = Vi o filme três vezes). E reciclando a experiência da sua viagem: とうきょうへいったことがあります。にかいいきました。(Toukyou e itta koto ga arimasu. Nikai ikimashita. = Já fui a Tóquio. Fui duas vezes.)',
+            'E a duração aproximada junta o ぐらい da lição passada: じゅっぷんぐらいあるきました (Juppun gurai arukimashita = Caminhei por cerca de dez minutos). Minutos com ふん・ぷん, vezes com かい, aproximação com ぐらい — agora pratique os três contadores digitando, sem opções para colar!',
+          ],
+          tipBox: {
+            title: 'Minutos e vezes sem tropeçar',
+            text: 'Minutos: いっぷん・にふん・さんぷん・よんぷん・ごふん・ろっぷん・ななふん・はっぷん・きゅうふん・じゅっぷん. Vezes: いっかい・にかい・さんかい・よんかい・ごかい・ろっかい・ななかい・はっかい・きゅうかい・じゅっかい.',
+          },
+          examples: [
+            {
+              jp: 'じゅっぷんぐらい あるきました。',
+              romaji: 'Juppun gurai arukimashita.',
+              pt: 'Caminhei por cerca de dez minutos.',
+            },
+            {
+              jp: 'えいが を さんかい みました。',
+              romaji: 'Eiga o sankai mimashita.',
+              pt: 'Vi o filme três vezes.',
+            },
+          ],
         },
         {
           id: 'm21-l3-s5',
@@ -564,13 +644,10 @@ export const MODULE_21: Module = {
             id: 'ex-m21-l3-4',
             type: 'multiple-choice',
             prompt: 'Como dizer "cinco minutos"?',
-            highlightJp: 'ごふん やすみます。',
-            highlightRomaji: 'Gofun yasumimasu.',
-            audioText: 'ごふんやすみます',
             options: [
               {
                 id: 'opt-gofun',
-                label: 'ごふん (gofun)',
+                label: 'ごふん',
                 jp: 'ごふん',
                 romaji: 'gofun',
                 isCorrect: true,
@@ -578,7 +655,7 @@ export const MODULE_21: Module = {
               },
               {
                 id: 'opt-gopun',
-                label: 'ごぷん (gopun)',
+                label: 'ごぷん',
                 jp: 'ごぷん',
                 romaji: 'gopun',
                 isCorrect: false,
@@ -586,7 +663,7 @@ export const MODULE_21: Module = {
               },
               {
                 id: 'opt-gokai',
-                label: 'ごかい (gokai)',
+                label: 'ごかい',
                 jp: 'ごかい',
                 romaji: 'gokai',
                 isCorrect: false,
@@ -594,6 +671,54 @@ export const MODULE_21: Module = {
               },
             ],
             explanation: 'Minutos: いっぷん・にふん・さんぷん・よんぷん・ごふん・ろっぷん・ななふん・はっぷん・きゅうふん・じゅっぷん — 1, 3, 4, 6, 8 e 10 com ぷん.',
+          },
+        },
+        {
+          id: 'm21-l3-s7',
+          type: 'exercise',
+          title: 'Digite: Duas Pessoas',
+          exercise: {
+            id: 'ex-m21-l3-t1',
+            type: 'typing',
+            prompt: 'Complete: 「ともだちが＿います」(Há dois amigos). Digite o contador de pessoas, em kana ou romaji.',
+            acceptedAnswers: ['ふたり', 'futari'],
+            answerJp: 'ふたり',
+            answerRomaji: 'futari',
+            answerPt: 'duas pessoas',
+            hint: 'Uma pessoa é ひとり; duas é a outra exceção.',
+            explanation: 'ともだちがふたりいます — ひとり・ふたり são as exceções; de três em diante, número + にん.',
+          },
+        },
+        {
+          id: 'm21-l3-s8',
+          type: 'exercise',
+          title: 'Digite: Três Minutos',
+          exercise: {
+            id: 'ex-m21-l3-t2',
+            type: 'typing',
+            prompt: 'Como dizer «três minutos»? Digite em kana ou romaji.',
+            acceptedAnswers: ['さんぷん', 'sanpun'],
+            answerJp: 'さんぷん',
+            answerRomaji: 'sanpun',
+            answerPt: 'três minutos',
+            hint: 'O 3 está no grupo que vira ぷん.',
+            explanation: 'さんぷん — 1, 3, 4, 6, 8 e 10 viram ぷん; os outros ficam ふん.',
+          },
+        },
+        {
+          id: 'm21-l3-s9',
+          type: 'exercise',
+          title: 'Digite: Duas Vezes',
+          exercise: {
+            id: 'ex-m21-l3-t3',
+            type: 'typing',
+            prompt: 'Complete: 「えいがを＿みました」(Vi o filme duas vezes). Digite o contador de vezes.',
+            acceptedAnswers: ['にかい', 'nikai'],
+            answerJp: 'にかい',
+            answerRomaji: 'nikai',
+            answerPt: 'duas vezes',
+            hint: 'Vezes usa かい, sem dobrar a consoante no 2.',
+            explanation: 'えいがをにかいみました — vezes com 〜かい: いっかい・にかい・さんかい...',
           },
         },
       ],
@@ -630,6 +755,14 @@ export const MODULE_21: Module = {
             isCorrect: false,
             feedback: 'Com ほしい não vai を! O alvo do desejo leva が, igual ao すきです: カメラがほしいです.',
           },
+          {
+            id: 'd21-e1-c3',
+            jp: 'あたらしい めがね が ほしいです。',
+            romaji: 'Atarashii megane ga hoshii desu.',
+            pt: 'Quero óculos novos.',
+            isCorrect: false,
+            feedback: 'Óculos você já disse que não quer! O desejo de hoje é a câmera nova: あたらしいカメラがほしいです.',
+          },
         ],
       },
       {
@@ -657,6 +790,14 @@ export const MODULE_21: Module = {
             isCorrect: false,
             feedback: 'O しか não vive sem negação! É すこししかありません — ou, afirmando, すこしだけあります.',
           },
+          {
+            id: 'd21-e2-c3',
+            jp: 'はい、おかね が たくさん あります。',
+            romaji: 'Hai, okane ga takusan arimasu.',
+            pt: 'Sim, tenho muito dinheiro.',
+            isCorrect: false,
+            feedback: 'Quem dera! Você só tem um pouquinho: すこししかありません — com o lamento do しか.',
+          },
         ],
       },
       {
@@ -666,23 +807,66 @@ export const MODULE_21: Module = {
         npcJp: 'かぞく は なんにん ですか？',
         npcRomaji: 'Kazoku wa nannin desu ka?',
         npcPt: 'Quantas pessoas tem na sua família?',
-        promptPt: 'Sua família tem quatro pessoas — e vocês já foram ao Japão duas vezes. Conte:',
+        promptPt: 'Sua família tem quatro pessoas — e você já foi a Tóquio duas vezes. Conte:',
         choices: [
           {
             id: 'd21-e3-c1',
-            jp: 'よにん です。にほん へ にかい いきました。',
-            romaji: 'Yonin desu. Nihon e nikai ikimashita.',
-            pt: 'Tem quatro pessoas. Fomos ao Japão duas vezes.',
+            jp: 'よにん です。とうきょう へ にかい いきました。',
+            romaji: 'Yonin desu. Toukyou e nikai ikimashita.',
+            pt: 'Tem quatro pessoas. Fui a Tóquio duas vezes.',
             isCorrect: true,
-            feedback: 'Brilhante! よにん para as pessoas e にかい para as vezes — dois contadores numa resposta só!',
+            feedback: 'Perfeito! よにん (quatro pessoas, sem よん) e にかい (duas vezes) — dois contadores na mesma resposta!',
           },
           {
             id: 'd21-e3-c2',
-            jp: 'よんにん です。にほん へ ふたり いきました。',
-            romaji: 'Yonnin desu. Nihon e futari ikimashita.',
-            pt: 'Tem quatro pessoas. Fomos ao Japão duas pessoas (leituras trocadas).',
+            jp: 'よんかい です。とうきょう へ ふたり いきました。',
+            romaji: 'Yonkai desu. Toukyou e futari ikimashita.',
+            pt: 'Tem quatro vezes. Fui a Tóquio duas pessoas (leituras trocadas).',
             isCorrect: false,
             feedback: 'Quatro pessoas é よにん, não よんにん — e duas VEZES é にかい. ふたり conta pessoas, não viagens!',
+          },
+          {
+            id: 'd21-e3-c3',
+            jp: 'かぞく は よんにん です。',
+            romaji: 'Kazoku wa yonnin desu.',
+            pt: 'Minha família tem quatro pessoas (com よん).',
+            isCorrect: false,
+            feedback: 'Quase! Quatro pessoas é よにん, sem o ん: かぞくはよにんです.',
+          },
+        ],
+      },
+      {
+        id: 'd21-e4',
+        speakerName: 'Yumi',
+        speakerAvatar: '👩🏻‍🎓',
+        npcJp: 'カメラ は たかいですね。きょう かいますか？',
+        npcRomaji: 'Kamera wa takai desu ne. Kyou kaimasu ka?',
+        npcPt: 'A câmera é cara, né? Você compra hoje?',
+        promptPt: 'Decida: hoje não, porque o dinheiro é pouco — mas você quer a câmera:',
+        choices: [
+          {
+            id: 'd21-e4-c1',
+            jp: 'きょう は かいません。おかね が すこししか ありません。でも、カメラ が ほしいです。',
+            romaji: 'Kyou wa kaimasen. Okane ga sukoshi shika arimasen. Demo, kamera ga hoshii desu.',
+            pt: 'Hoje não compro. Só tenho um pouquinho de dinheiro. Mas quero a câmera.',
+            isCorrect: true,
+            feedback: 'Perfeito! Decisão tomada com しか (só um pouquinho, que pena) e desejo mantido com ほしいです. A câmera espera o próximo アルバイト!',
+          },
+          {
+            id: 'd21-e4-c2',
+            jp: 'はい、きょう カメラ を かいます。',
+            romaji: 'Hai, kyou kamera o kaimasu.',
+            pt: 'Sim, hoje compro a câmera.',
+            isCorrect: false,
+            feedback: 'Com que dinheiro? Você só tem um pouquinho: すこししかありません. Hoje, não — mas o desejo fica!',
+          },
+          {
+            id: 'd21-e4-c3',
+            jp: 'いいえ、カメラ は ほしくありません。',
+            romaji: 'Iie, kamera wa hoshiku arimasen.',
+            pt: 'Não, não quero a câmera.',
+            isCorrect: false,
+            feedback: 'Você quer, sim — só não dá hoje! Mantenha o ほしいです e adie a compra.',
           },
         ],
       },

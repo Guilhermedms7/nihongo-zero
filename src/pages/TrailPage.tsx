@@ -1,5 +1,5 @@
-import React, { useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useMemo, useState } from 'react';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import {
   Sparkles,
   Puzzle,
@@ -41,6 +41,8 @@ import {
   ArrowRight,
   ChevronDown,
   Search,
+  ArrowLeft,
+  CheckCircle2 as CheckCircleIcon,
 } from 'lucide-react';
 import {
   ALL_LESSONS,
@@ -241,82 +243,91 @@ const ACCENT_STYLES: Record<
   },
 };
 
-export const TrailPage: React.FC = () => {
-  const { progress, setRomajiMode } = useProgress();
 
+type UnitKey = 'n5' | 'n4';
+
+interface UnitDef {
+  key: UnitKey;
+  label: string;
+  sectionLabel: string;
+  subtitle: string;
+  modules: Module[];
+}
+
+// Unidades do curso, cada uma com página própria (/trilha/n5, /trilha/n4).
+// Unidade vazia (conteúdo ainda não integrado) não aparece.
+const UNITS: UnitDef[] = [
+  {
+    key: 'n5' as const,
+    label: 'Unidade N5',
+    sectionLabel: 'Seção 1 · N5',
+    subtitle:
+      'Do zero absoluto ao básico completo: kana, frases do dia a dia e os primeiros kanji.',
+    modules: N5_MODULES_LIST,
+  },
+  {
+    key: 'n4' as const,
+    label: 'Unidade N4',
+    sectionLabel: 'Seção 2 · N4',
+    subtitle:
+      'O próximo nível: gramática intermediária inicial, mais vocabulário e kanji.',
+    modules: N4_MODULES_LIST,
+  },
+].filter((unit) => unit.modules.length > 0);
+
+const normalizeText = (text: string) =>
+  text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+function useTrailState() {
+  const { progress, setRomajiMode } = useProgress();
   const totalLessons = ALL_LESSONS.length;
-  // Só ids existentes na trilha (progresso salvo antigo segue válido).
   const completedCount = ALL_LESSONS.filter((l) =>
     progress.completedLessons.includes(l.id)
   ).length;
-
-  // Trilha agrupada por unidade: N5 (36 módulos) e N4 (numeração recomeça
-  // do 1). Unidade vazia (N4 antes da integração do conteúdo) não aparece.
-  const units = [
-    {
-      key: 'n5' as const,
-      label: 'Unidade N5',
-      subtitle: 'Do zero absoluto ao básico completo: kana, frases do dia a dia e os primeiros kanji.',
-      modules: N5_MODULES_LIST,
-    },
-    {
-      key: 'n4' as const,
-      label: 'Unidade N4',
-      subtitle: 'O próximo nível: gramática intermediária inicial, mais vocabulário e kanji.',
-      modules: N4_MODULES_LIST,
-    },
-  ].filter((unit) => unit.modules.length > 0);
-  const overallPercent = Math.round((completedCount / totalLessons) * 100);
-
   const nextLesson =
-    ALL_LESSONS.find((l) => !progress.completedLessons.includes(l.id)) ?? ALL_LESSONS[0];
+    ALL_LESSONS.find((l) => !progress.completedLessons.includes(l.id)) ??
+    ALL_LESSONS[0];
   const currentModule =
     MODULES_LIST.find((m) => m.lessons.some((l) => l.id === nextLesson.id)) ??
     MODULES_LIST[0];
-  const currentUnitKey = moduleUnit(currentModule);
-
-  // Navegação da trilha: só a unidade/módulo atual abrem por padrão, para a
-  // página não virar uma rolagem infinita de 61 módulos.
-  const [openUnits, setOpenUnits] = useState<Record<string, boolean>>({
-    [currentUnitKey]: true,
-  });
-  const [openModules, setOpenModules] = useState<Record<string, boolean>>({
-    [currentModule.id]: true,
-  });
-  const [activeUnit, setActiveUnit] = useState<string>(currentUnitKey);
-  const [query, setQuery] = useState('');
-  const unitRefs = useRef<Record<string, HTMLElement | null>>({});
-
-  const normalize = (text: string) =>
-    text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-  const searchTerm = normalize(query.trim());
-  const moduleMatches = (mod: Module) =>
-    !searchTerm ||
-    normalize(
-      `${mod.number} ${mod.title} ${mod.description} ${mod.lessons
-        .map((l) => `${l.title} ${l.subtitle}`)
-        .join(' ')}`
-    ).includes(searchTerm);
-  const visibleUnits = useMemo(
-    () =>
-      units
-        .map((unit) => ({ ...unit, modules: unit.modules.filter(moduleMatches) }))
-        .filter((unit) => unit.modules.length > 0),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [searchTerm]
-  );
-  const searching = searchTerm.length > 0;
-
-  const goToUnit = (key: string) => {
-    setActiveUnit(key);
-    setOpenUnits((prev) => ({ ...prev, [key]: true }));
-    requestAnimationFrame(() =>
-      unitRefs.current[key]?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    );
+  const currentUnitKey = moduleUnit(currentModule) as UnitKey;
+  const unitStats = (unit: UnitDef) => {
+    const lessons = unit.modules.flatMap((m) => m.lessons);
+    const done = lessons.filter((l) =>
+      progress.completedLessons.includes(l.id)
+    ).length;
+    const modulesDone = unit.modules.filter(
+      (m) =>
+        m.lessons.every((l) => progress.completedLessons.includes(l.id)) &&
+        progress.completedDialogues.includes(m.miniDialogue.id)
+    ).length;
+    return {
+      lessons,
+      done,
+      modulesDone,
+      percent: lessons.length ? Math.round((done / lessons.length) * 100) : 0,
+      completed: lessons.length > 0 && done === lessons.length,
+    };
   };
+  return {
+    progress,
+    setRomajiMode,
+    totalLessons,
+    completedCount,
+    overallPercent: Math.round((completedCount / totalLessons) * 100),
+    nextLesson,
+    currentModule,
+    currentUnitKey,
+    unitStats,
+  };
+}
 
+type TrailState = ReturnType<typeof useTrailState>;
+
+const TrailHero: React.FC<{ state: TrailState }> = ({ state }) => {
+  const { progress, totalLessons, completedCount, overallPercent, nextLesson } = state;
   return (
-    <div className="space-y-8">
+    <>
       {/* Hero de Boas-vindas & Progresso Geral */}
       <section className="rounded-3xl bg-gradient-to-br from-sakura-600 via-rose-600 to-indigo-700 text-white p-6 sm:p-8 shadow-lg relative overflow-hidden">
         <div className="absolute -right-6 -bottom-8 font-jp text-[150px] font-extrabold text-white/10 select-none pointer-events-none leading-none">
@@ -391,6 +402,14 @@ export const TrailPage: React.FC = () => {
         </div>
       </section>
 
+    </>
+  );
+};
+
+const RomajiSelector: React.FC<{ state: TrailState }> = ({ state }) => {
+  const { progress, setRomajiMode } = state;
+  return (
+    <>
       {/* Seletor Rápido do Apoio de Romaji */}
       <section className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
         <div className="flex items-start gap-3">
@@ -444,6 +463,14 @@ export const TrailPage: React.FC = () => {
         </div>
       </section>
 
+    </>
+  );
+};
+
+const Achievements: React.FC<{ state: TrailState }> = ({ state }) => {
+  const { progress } = state;
+  return (
+    <>
       {/* Marcos e conquistas visíveis na trilha (próximo marco + recentes) */}
       {(() => {
         const achievements = computeAchievements(progress);
@@ -484,38 +511,490 @@ export const TrailPage: React.FC = () => {
         );
       })()}
 
-      {/* Navegação fixa da trilha: unidades, busca e continuar */}
+    </>
+  );
+};
+
+interface ModuleCardProps {
+  mod: Module;
+  unitModules: Module[];
+  completedLessons: string[];
+  completedDialogues: string[];
+  nextLessonId: string;
+  currentModuleId: string;
+  open: boolean;
+  onToggle: () => void;
+}
+
+const ModuleCard: React.FC<ModuleCardProps> = ({
+  mod,
+  unitModules: fullUnitModules,
+  completedLessons,
+  completedDialogues,
+  nextLessonId,
+  currentModuleId,
+  open,
+  onToggle,
+}) => {
+  const progress = { completedLessons, completedDialogues };
+  const nextLesson = { id: nextLessonId };
+  const currentModule = { id: currentModuleId };
+  const fullUnit = { modules: fullUnitModules };
+  const Icon = MODULE_ICONS[mod.iconName];
+  const styles = ACCENT_STYLES[mod.accentColor];
+  const modCompletedCount = mod.lessons.filter((l) =>
+    progress.completedLessons.includes(l.id)
+  ).length;
+  const dialogueDone = progress.completedDialogues.includes(mod.miniDialogue.id);
+  const modOpen = open;
+  const modDone = modCompletedCount === mod.lessons.length && dialogueDone;
+
+  return (
+    <div
+      key={mod.id}
+      className={`rounded-3xl bg-white dark:bg-slate-900 border ${styles.border} shadow-sm overflow-hidden`}
+    >
+      {/* Cabeçalho do Módulo (recolhível) */}
+      <button
+        type="button"
+        aria-expanded={modOpen}
+onClick={onToggle}
+        className={`w-full text-left ${styles.headerBg} p-5 sm:p-6 ${modOpen ? 'border-b border-slate-100 dark:border-slate-800' : ''}`}
+      >
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="flex items-start gap-4">
+            <div
+              className={`w-12 h-12 rounded-2xl ${styles.iconBg} flex items-center justify-center shrink-0 shadow-sm`}
+            >
+              <Icon size={24} />
+            </div>
+            <div>
+              <span className={`inline-block text-xs font-extrabold px-2.5 py-0.5 rounded-full ${styles.badge} mb-1.5`}>
+                {moduleUnitLabel(mod)} • Módulo {mod.number} • {modCompletedCount}/{mod.lessons.length} lições
+              </span>
+              <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+                {mod.title}
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-2xl">
+                {mod.description}
+              </p>
+            </div>
+          </div>
+          <span className="flex items-center gap-2 shrink-0">
+            {modDone && (
+              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
+                Concluído ✓
+              </span>
+            )}
+            {mod.id === currentModule.id && !modDone && (
+              <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-sakura-600 text-white">
+                Você está aqui
+              </span>
+            )}
+            <ChevronDown
+              size={20}
+              aria-hidden
+              className={`text-slate-400 transition-transform ${modOpen ? 'rotate-180' : ''}`}
+            />
+          </span>
+        </div>
+      </button>
+
+      {/* Lista Passo a Passo de Lições + Mini-Diálogo Final */}
+      {modOpen && (
+      <div className="p-5 sm:p-6">
+        <div className="relative pl-6 sm:pl-8 space-y-4 before:content-[''] before:absolute before:left-2.5 sm:before:left-3.5 before:top-4 before:bottom-4 before:w-0.5 before:bg-slate-200 dark:before:bg-slate-800">
+          {mod.lessons.map((lesson, idx) => {
+            const isDone = progress.completedLessons.includes(lesson.id);
+            const isNext = nextLesson.id === lesson.id && !isDone;
+            // Número da lição dentro da unidade (N5: 1–108; N4 recomeça do 1).
+            const unitLessonNumber =
+              fullUnit.modules
+                .slice(0, fullUnit.modules.findIndex((m) => m.id === mod.id))
+                .reduce((acc, m) => acc + m.lessons.length, 0) +
+              idx +
+              1;
+
+            return (
+              <div key={lesson.id} className="relative">
+                {/* Bolinha na linha da trilha */}
+                <div
+                  className={`absolute -left-6 sm:-left-8 top-4 w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center border-2 ${
+                    isDone
+                      ? 'bg-emerald-500 border-emerald-500 text-white'
+                      : isNext
+                        ? 'bg-sakura-600 border-sakura-600 text-white ring-4 ring-sakura-500/20'
+                        : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-400'
+                  }`}
+                >
+                  {isDone ? (
+                    <CheckCircle2 size={14} />
+                  ) : (
+                    <span className="text-[10px] font-extrabold">{unitLessonNumber}</span>
+                  )}
+                </div>
+
+                {/* Card da Lição */}
+                <Link
+                  to={`/licao/${lesson.id}`}
+                  className={`block rounded-2xl border p-4 sm:p-5 transition-all hover:shadow-md ${
+                    isNext
+                      ? 'border-sakura-400 dark:border-sakura-500 bg-sakura-50/30 dark:bg-slate-800/80 ring-1 ring-sakura-400/40'
+                      : isDone
+                        ? 'border-emerald-200/80 dark:border-emerald-900/50 bg-emerald-50/20 dark:bg-emerald-950/10'
+                        : 'border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-900/60 hover:border-slate-300 dark:hover:border-slate-700'
+                  }`}
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="space-y-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
+                          Lição {unitLessonNumber}
+                        </span>
+                        {isNext && (
+                          <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-sakura-600 text-white">
+                            Próximo passo
+                          </span>
+                        )}
+                        {isDone && (
+                          <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
+                            Concluída ✓
+                          </span>
+                        )}
+                      </div>
+                      <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                        {lesson.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                        {lesson.subtitle}
+                      </p>
+                    </div>
+
+                    <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-200/60 dark:border-slate-800">
+                      <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+                        <span className="inline-flex items-center gap-1">
+                          <Clock size={13} /> {lesson.estimatedMinutes} min
+                        </span>
+                        <span className="inline-flex items-center gap-1 font-semibold text-amber-600 dark:text-amber-400">
+                          <Zap size={13} /> +{lesson.xpReward} XP
+                        </span>
+                      </div>
+
+                      <span
+                        className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold ${
+                          isDone
+                            ? 'bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200'
+                            : styles.btn
+                        }`}
+                      >
+                        <Play size={13} />
+                        <span>{isDone ? 'Revisar' : 'Iniciar'}</span>
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              </div>
+            );
+          })}
+
+          {/* Mini-Diálogo Interativo de Fechamento do Módulo */}
+          <div className="relative pt-1">
+            <div
+              className={`absolute -left-6 sm:-left-8 top-5 w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center border-2 ${
+                dialogueDone
+                  ? 'bg-emerald-500 border-emerald-500 text-white'
+                  : 'bg-indigo-600 border-indigo-600 text-white'
+              }`}
+            >
+              <MessageCircle size={13} />
+            </div>
+
+            <Link
+              to={`/dialogo/${mod.id}`}
+              className="block rounded-2xl border-2 border-dashed border-indigo-300 dark:border-indigo-800/80 bg-gradient-to-r from-indigo-50/60 to-purple-50/50 dark:from-indigo-950/30 dark:to-slate-900 p-4 sm:p-5 hover:border-indigo-400 transition-all"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                      💬 Mini-Diálogo Interativo • {moduleUnitLabel(mod)} • Módulo {mod.number}
+                    </span>
+                    {dialogueDone && (
+                      <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
+                        Concluído ✓
+                      </span>
+                    )}
+                  </div>
+                  <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                    {mod.miniDialogue.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                    {mod.miniDialogue.settingDescription}
+                  </p>
+                </div>
+
+                <span className="inline-flex items-center self-start sm:self-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shrink-0 shadow-sm">
+                  <MessageCircle size={14} />
+                  <span>{dialogueDone ? 'Praticar Novamente' : 'Praticar Conversa'}</span>
+                </span>
+              </div>
+            </Link>
+          </div>
+        </div>
+      </div>
+      )}
+    </div>
+      );
+};
+
+/**
+ * Página inicial da trilha: tela de seções. Cada unidade (N5, N4) tem um
+ * card grande com progresso e botão principal, e abre em página própria
+ * (/trilha/n5, /trilha/n4) — nada de N5 e N4 empilhados na mesma página.
+ */
+export const TrailPage: React.FC = () => {
+  const state = useTrailState();
+  const { currentUnitKey, nextLesson, unitStats } = state;
+
+  return (
+    <div className="space-y-8">
+      <TrailHero state={state} />
+      <RomajiSelector state={state} />
+      <Achievements state={state} />
+
+      <section aria-label="Seções do curso" className="space-y-4">
+        <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+          Seções do curso
+        </h2>
+        {UNITS.map((unit) => {
+          const stats = unitStats(unit);
+          const isCurrent = unit.key === currentUnitKey && !stats.completed;
+          const status = stats.completed
+            ? 'Concluído!'
+            : isCurrent
+              ? 'Você está aqui'
+              : stats.done > 0
+                ? 'Em andamento'
+                : 'Não iniciado';
+          return (
+            <article
+              key={unit.key}
+              className={`relative rounded-3xl border bg-white dark:bg-slate-900 p-5 sm:p-7 shadow-sm transition-shadow hover:shadow-md ${
+                isCurrent
+                  ? 'border-sakura-300 dark:border-sakura-700 ring-1 ring-sakura-300/50'
+                  : 'border-slate-200 dark:border-slate-800'
+              }`}
+            >
+              <div className="flex flex-wrap items-start justify-between gap-4">
+                <div className="min-w-0">
+                  <span
+                    className={`inline-block text-xs font-extrabold px-2.5 py-0.5 rounded-full mb-2 ${
+                      unit.key === 'n4'
+                        ? 'bg-indigo-600 text-white'
+                        : 'bg-sakura-600 text-white'
+                    }`}
+                  >
+                    {unit.sectionLabel}
+                  </span>
+                  <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+                    <Link
+                      to={`/trilha/${unit.key}`}
+                      className="after:absolute after:inset-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-sakura-400 rounded-3xl"
+                      aria-label={`Abrir ${unit.label}`}
+                    >
+                      {unit.label}
+                    </Link>
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-2xl">
+                    {unit.subtitle}
+                  </p>
+                </div>
+                <span
+                  className={`inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1.5 rounded-full ${
+                    stats.completed
+                      ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300'
+                      : isCurrent
+                        ? 'bg-sakura-600 text-white'
+                        : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                  }`}
+                >
+                  {stats.completed && <CheckCircleIcon size={14} aria-hidden />}
+                  {status}
+                </span>
+              </div>
+
+              <div className="mt-5 space-y-1.5">
+                <div className="flex flex-wrap justify-between gap-2 text-xs font-bold text-slate-500 dark:text-slate-400">
+                  <span>
+                    {stats.modulesDone}/{unit.modules.length} módulos concluídos
+                  </span>
+                  <span>
+                    {stats.done}/{stats.lessons.length} lições ({stats.percent}%)
+                  </span>
+                </div>
+                <div
+                  className="h-3 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"
+                  role="progressbar"
+                  aria-valuenow={stats.percent}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-label={`Progresso da ${unit.label}`}
+                >
+                  <div
+                    className="h-full rounded-full bg-emerald-500 transition-all duration-500"
+                    style={{ width: `${stats.percent}%` }}
+                  />
+                </div>
+              </div>
+
+              <div className="relative z-10 mt-5 flex flex-wrap gap-3">
+                {isCurrent ? (
+                  <Link
+                    to={`/licao/${nextLesson.id}`}
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-sm transition-colors"
+                  >
+                    <Play size={16} className="fill-white" aria-hidden />
+                    Continuar
+                  </Link>
+                ) : (
+                  <Link
+                    to={`/trilha/${unit.key}`}
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-extrabold text-sm shadow-sm transition-opacity hover:opacity-90"
+                  >
+                    {stats.completed ? 'Revisar' : 'Abrir'}
+                    <ArrowRight size={16} aria-hidden />
+                  </Link>
+                )}
+                {isCurrent && (
+                  <Link
+                    to={`/trilha/${unit.key}`}
+                    className="inline-flex items-center gap-2 px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-bold text-sm transition-colors hover:bg-slate-50 dark:hover:bg-slate-800"
+                  >
+                    Ver módulos
+                  </Link>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </section>
+    </div>
+  );
+};
+
+/**
+ * Página de uma unidade (/trilha/n5 ou /trilha/n4): só os módulos daquela
+ * unidade, com busca, Continuar e módulos recolhíveis.
+ */
+export const UnitTrailPage: React.FC = () => {
+  const { unit: unitParam } = useParams();
+  const state = useTrailState();
+  const { progress, nextLesson, currentModule, unitStats } = state;
+  const unit = UNITS.find((u) => u.key === unitParam);
+
+  const firstOpenModule = useMemo(() => {
+    if (!unit) return undefined;
+    return (
+      unit.modules.find((m) =>
+        m.lessons.some((l) => !progress.completedLessons.includes(l.id))
+      ) ?? unit.modules[0]
+    );
+    // Só o módulo inicial importa; progresso muda durante a visita sem
+    // fechar o que o aluno abriu.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [unit?.key]);
+  const [openModules, setOpenModules] = useState<Record<string, boolean>>({});
+  const [query, setQuery] = useState('');
+
+  if (!unit) return <Navigate to="/" replace />;
+
+  const stats = unitStats(unit);
+  const otherUnit = UNITS.find((u) => u.key !== unit.key);
+  const searchTerm = normalizeText(query.trim());
+  const searching = searchTerm.length > 0;
+  const visibleModules = unit.modules.filter(
+    (mod) =>
+      !searchTerm ||
+      normalizeText(
+        `${mod.number} ${mod.title} ${mod.description} ${mod.lessons
+          .map((l) => `${l.title} ${l.subtitle}`)
+          .join(' ')}`
+      ).includes(searchTerm)
+  );
+  const isModuleOpen = (mod: Module) =>
+    searching || (openModules[mod.id] ?? mod.id === firstOpenModule?.id);
+
+  return (
+    <div className="space-y-6">
+      <Link
+        to="/"
+        className="inline-flex items-center gap-1.5 text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-sakura-600 dark:hover:text-sakura-400"
+      >
+        <ArrowLeft size={16} aria-hidden />
+        Voltar para as seções
+      </Link>
+
+      <header className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-7 shadow-sm">
+        <span
+          className={`inline-block text-xs font-extrabold px-2.5 py-0.5 rounded-full mb-2 ${
+            unit.key === 'n4' ? 'bg-indigo-600 text-white' : 'bg-sakura-600 text-white'
+          }`}
+        >
+          {unit.sectionLabel}
+        </span>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+              {unit.label}
+            </h1>
+            <p className="text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-2xl">
+              {unit.subtitle}
+            </p>
+          </div>
+          <div className="text-right">
+            <div className="text-xs font-bold text-slate-500 dark:text-slate-400">
+              {stats.modulesDone}/{unit.modules.length} módulos • {stats.done}/
+              {stats.lessons.length} lições ({stats.percent}%)
+            </div>
+            <div
+              className="mt-1.5 h-2.5 w-48 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"
+              role="progressbar"
+              aria-valuenow={stats.percent}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label={`Progresso da ${unit.label}`}
+            >
+              <div
+                className="h-full rounded-full bg-emerald-500 transition-all duration-500"
+                style={{ width: `${stats.percent}%` }}
+              />
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Barra fixa da unidade: busca, outra unidade e continuar */}
       <nav
-        aria-label="Navegação da trilha"
+        aria-label={`Navegação da ${unit.label}`}
         className="sticky top-16 z-20 -mx-1 px-1 py-2 bg-slate-50/90 dark:bg-slate-950/90 backdrop-blur-md"
       >
         <div className="flex flex-wrap items-center gap-2">
-          {units.map((unit) => {
-            const unitLessons = unit.modules.flatMap((m) => m.lessons);
-            const done = unitLessons.filter((l) =>
-              progress.completedLessons.includes(l.id)
-            ).length;
-            const pct = unitLessons.length
-              ? Math.round((done / unitLessons.length) * 100)
-              : 0;
-            return (
-              <button
-                key={unit.key}
-                type="button"
-                onClick={() => goToUnit(unit.key)}
-                aria-current={activeUnit === unit.key ? 'true' : undefined}
-                className={`px-4 py-2 rounded-full text-sm font-extrabold transition-colors ${
-                  activeUnit === unit.key
-                    ? unit.key === 'n4'
-                      ? 'bg-indigo-600 text-white'
-                      : 'bg-sakura-600 text-white'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700'
-                }`}
-              >
-                {unit.key.toUpperCase()} · {pct}%
-              </button>
-            );
-          })}
+          <span
+            aria-current="page"
+            className={`px-4 py-2 rounded-full text-sm font-extrabold text-white ${
+              unit.key === 'n4' ? 'bg-indigo-600' : 'bg-sakura-600'
+            }`}
+          >
+            {unit.key.toUpperCase()} · {stats.percent}%
+          </span>
+          {otherUnit && (
+            <Link
+              to={`/trilha/${otherUnit.key}`}
+              className="px-4 py-2 rounded-full text-sm font-extrabold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700"
+            >
+              {otherUnit.key.toUpperCase()} · {unitStats(otherUnit).percent}%
+            </Link>
+          )}
           <label className="relative flex-1 min-w-[160px]">
             <Search
               size={16}
@@ -535,302 +1014,34 @@ export const TrailPage: React.FC = () => {
             to={`/licao/${nextLesson.id}`}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold transition-colors"
           >
-            <Play size={15} className="fill-white" />
+            <Play size={15} className="fill-white" aria-hidden />
             Continuar
           </Link>
         </div>
-        {searching && visibleUnits.length === 0 && (
+        {searching && visibleModules.length === 0 && (
           <p className="pt-2 text-sm text-slate-500 dark:text-slate-400">
-            Nenhum módulo encontrado para “{query}”.
+            Nenhum módulo encontrado para “{query}” na {unit.label}.
           </p>
         )}
       </nav>
 
-      {/* Trilha visual agrupada por unidade (N5, depois N4) */}
-      {visibleUnits.map((unit) => {
-        const fullUnit = units.find((u) => u.key === unit.key) ?? unit;
-        const unitLessons = fullUnit.modules.flatMap((m) => m.lessons);
-        const unitDone = unitLessons.filter((l) =>
-          progress.completedLessons.includes(l.id)
-        ).length;
-        const unitPercent =
-          unitLessons.length > 0 ? Math.round((unitDone / unitLessons.length) * 100) : 0;
-        const unitOpen = searching || (openUnits[unit.key] ?? false);
-        return (
-          <section
-            key={unit.key}
-            ref={(el) => {
-              unitRefs.current[unit.key] = el;
-            }}
-            className="space-y-4 scroll-mt-36"
-            aria-label={unit.label}
-          >
-            {/* Cabeçalho da unidade (recolhível) */}
-            <button
-              type="button"
-              aria-expanded={unitOpen}
-              onClick={() =>
-                setOpenUnits((prev) => ({ ...prev, [unit.key]: !unitOpen }))
-              }
-              className="w-full text-left rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 shadow-sm"
-            >
-              <div className="flex flex-wrap items-end justify-between gap-3">
-                <div>
-                  <span
-                    className={`inline-block text-xs font-extrabold px-2.5 py-0.5 rounded-full mb-1.5 ${
-                      unit.key === 'n4'
-                        ? 'bg-indigo-600 text-white'
-                        : 'bg-sakura-600 text-white'
-                    }`}
-                  >
-                    {unit.key.toUpperCase()}
-                  </span>
-                  <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
-                    {unit.label}
-                  </h2>
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-2xl">
-                    {unit.subtitle}
-                  </p>
-                </div>
-                <div className="flex items-center gap-3">
-                  <div className="text-right">
-                    <div className="text-xs font-bold text-slate-500 dark:text-slate-400">
-                      {fullUnit.modules.length} módulos • {unitDone}/{unitLessons.length} lições (
-                      {unitPercent}%)
-                    </div>
-                    <div className="mt-1.5 h-2.5 w-44 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-                      <div
-                        className="h-full rounded-full bg-emerald-500 transition-all duration-500"
-                        style={{ width: `${unitPercent}%` }}
-                      />
-                    </div>
-                  </div>
-                  <ChevronDown
-                    size={22}
-                    aria-hidden
-                    className={`shrink-0 text-slate-400 transition-transform ${unitOpen ? 'rotate-180' : ''}`}
-                  />
-                </div>
-              </div>
-            </button>
-
-            {unitOpen && (
-              <div className="space-y-4">
-
-            {unit.modules.map((mod) => {
-          const Icon = MODULE_ICONS[mod.iconName];
-          const styles = ACCENT_STYLES[mod.accentColor];
-          const modCompletedCount = mod.lessons.filter((l) =>
-            progress.completedLessons.includes(l.id)
-          ).length;
-          const dialogueDone = progress.completedDialogues.includes(mod.miniDialogue.id);
-          const modOpen = searching || (openModules[mod.id] ?? false);
-          const modDone = modCompletedCount === mod.lessons.length && dialogueDone;
-
-          return (
-            <div
-              key={mod.id}
-              className={`rounded-3xl bg-white dark:bg-slate-900 border ${styles.border} shadow-sm overflow-hidden`}
-            >
-              {/* Cabeçalho do Módulo (recolhível) */}
-              <button
-                type="button"
-                aria-expanded={modOpen}
-                onClick={() =>
-                  setOpenModules((prev) => ({ ...prev, [mod.id]: !modOpen }))
-                }
-                className={`w-full text-left ${styles.headerBg} p-5 sm:p-6 ${modOpen ? 'border-b border-slate-100 dark:border-slate-800' : ''}`}
-              >
-                <div className="flex flex-wrap items-start justify-between gap-4">
-                  <div className="flex items-start gap-4">
-                    <div
-                      className={`w-12 h-12 rounded-2xl ${styles.iconBg} flex items-center justify-center shrink-0 shadow-sm`}
-                    >
-                      <Icon size={24} />
-                    </div>
-                    <div>
-                      <span className={`inline-block text-xs font-extrabold px-2.5 py-0.5 rounded-full ${styles.badge} mb-1.5`}>
-                        {moduleUnitLabel(mod)} • Módulo {mod.number} • {modCompletedCount}/{mod.lessons.length} lições
-                      </span>
-                      <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
-                        {mod.title}
-                      </h2>
-                      <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-2xl">
-                        {mod.description}
-                      </p>
-                    </div>
-                  </div>
-                  <span className="flex items-center gap-2 shrink-0">
-                    {modDone && (
-                      <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
-                        Concluído ✓
-                      </span>
-                    )}
-                    {mod.id === currentModule.id && !modDone && (
-                      <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-sakura-600 text-white">
-                        Você está aqui
-                      </span>
-                    )}
-                    <ChevronDown
-                      size={20}
-                      aria-hidden
-                      className={`text-slate-400 transition-transform ${modOpen ? 'rotate-180' : ''}`}
-                    />
-                  </span>
-                </div>
-              </button>
-
-              {/* Lista Passo a Passo de Lições + Mini-Diálogo Final */}
-              {modOpen && (
-              <div className="p-5 sm:p-6">
-                <div className="relative pl-6 sm:pl-8 space-y-4 before:content-[''] before:absolute before:left-2.5 sm:before:left-3.5 before:top-4 before:bottom-4 before:w-0.5 before:bg-slate-200 dark:before:bg-slate-800">
-                  {mod.lessons.map((lesson, idx) => {
-                    const isDone = progress.completedLessons.includes(lesson.id);
-                    const isNext = nextLesson.id === lesson.id && !isDone;
-                    // Número da lição dentro da unidade (N5: 1–108; N4 recomeça do 1).
-                    const unitLessonNumber =
-                      fullUnit.modules
-                        .slice(0, fullUnit.modules.findIndex((m) => m.id === mod.id))
-                        .reduce((acc, m) => acc + m.lessons.length, 0) +
-                      idx +
-                      1;
-
-                    return (
-                      <div key={lesson.id} className="relative">
-                        {/* Bolinha na linha da trilha */}
-                        <div
-                          className={`absolute -left-6 sm:-left-8 top-4 w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center border-2 ${
-                            isDone
-                              ? 'bg-emerald-500 border-emerald-500 text-white'
-                              : isNext
-                                ? 'bg-sakura-600 border-sakura-600 text-white ring-4 ring-sakura-500/20'
-                                : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-400'
-                          }`}
-                        >
-                          {isDone ? (
-                            <CheckCircle2 size={14} />
-                          ) : (
-                            <span className="text-[10px] font-extrabold">{unitLessonNumber}</span>
-                          )}
-                        </div>
-
-                        {/* Card da Lição */}
-                        <Link
-                          to={`/licao/${lesson.id}`}
-                          className={`block rounded-2xl border p-4 sm:p-5 transition-all hover:shadow-md ${
-                            isNext
-                              ? 'border-sakura-400 dark:border-sakura-500 bg-sakura-50/30 dark:bg-slate-800/80 ring-1 ring-sakura-400/40'
-                              : isDone
-                                ? 'border-emerald-200/80 dark:border-emerald-900/50 bg-emerald-50/20 dark:bg-emerald-950/10'
-                                : 'border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-900/60 hover:border-slate-300 dark:hover:border-slate-700'
-                          }`}
-                        >
-                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <div className="space-y-1">
-                              <div className="flex flex-wrap items-center gap-2">
-                                <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
-                                  Lição {unitLessonNumber}
-                                </span>
-                                {isNext && (
-                                  <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-sakura-600 text-white">
-                                    Próximo passo
-                                  </span>
-                                )}
-                                {isDone && (
-                                  <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
-                                    Concluída ✓
-                                  </span>
-                                )}
-                              </div>
-                              <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
-                                {lesson.title}
-                              </h3>
-                              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-                                {lesson.subtitle}
-                              </p>
-                            </div>
-
-                            <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-200/60 dark:border-slate-800">
-                              <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
-                                <span className="inline-flex items-center gap-1">
-                                  <Clock size={13} /> {lesson.estimatedMinutes} min
-                                </span>
-                                <span className="inline-flex items-center gap-1 font-semibold text-amber-600 dark:text-amber-400">
-                                  <Zap size={13} /> +{lesson.xpReward} XP
-                                </span>
-                              </div>
-
-                              <span
-                                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold ${
-                                  isDone
-                                    ? 'bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200'
-                                    : styles.btn
-                                }`}
-                              >
-                                <Play size={13} />
-                                <span>{isDone ? 'Revisar' : 'Iniciar'}</span>
-                              </span>
-                            </div>
-                          </div>
-                        </Link>
-                      </div>
-                    );
-                  })}
-
-                  {/* Mini-Diálogo Interativo de Fechamento do Módulo */}
-                  <div className="relative pt-1">
-                    <div
-                      className={`absolute -left-6 sm:-left-8 top-5 w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center border-2 ${
-                        dialogueDone
-                          ? 'bg-emerald-500 border-emerald-500 text-white'
-                          : 'bg-indigo-600 border-indigo-600 text-white'
-                      }`}
-                    >
-                      <MessageCircle size={13} />
-                    </div>
-
-                    <Link
-                      to={`/dialogo/${mod.id}`}
-                      className="block rounded-2xl border-2 border-dashed border-indigo-300 dark:border-indigo-800/80 bg-gradient-to-r from-indigo-50/60 to-purple-50/50 dark:from-indigo-950/30 dark:to-slate-900 p-4 sm:p-5 hover:border-indigo-400 transition-all"
-                    >
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div>
-                          <div className="flex items-center gap-2 mb-1">
-                            <span className="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-                              💬 Mini-Diálogo Interativo • {moduleUnitLabel(mod)} • Módulo {mod.number}
-                            </span>
-                            {dialogueDone && (
-                              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
-                                Concluído ✓
-                              </span>
-                            )}
-                          </div>
-                          <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
-                            {mod.miniDialogue.title}
-                          </h3>
-                          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-                            {mod.miniDialogue.settingDescription}
-                          </p>
-                        </div>
-
-                        <span className="inline-flex items-center self-start sm:self-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shrink-0 shadow-sm">
-                          <MessageCircle size={14} />
-                          <span>{dialogueDone ? 'Praticar Novamente' : 'Praticar Conversa'}</span>
-                        </span>
-                      </div>
-                    </Link>
-                  </div>
-                </div>
-              </div>
-              )}
-            </div>
-              );
-            })}
-              </div>
-            )}
-          </section>
-        );
-      })}
+      <section aria-label={`Módulos da ${unit.label}`} className="space-y-4">
+        {visibleModules.map((mod) => (
+          <ModuleCard
+            key={mod.id}
+            mod={mod}
+            unitModules={unit.modules}
+            completedLessons={progress.completedLessons}
+            completedDialogues={progress.completedDialogues}
+            nextLessonId={nextLesson.id}
+            currentModuleId={currentModule.id}
+            open={isModuleOpen(mod)}
+            onToggle={() =>
+              setOpenModules((prev) => ({ ...prev, [mod.id]: !isModuleOpen(mod) }))
+            }
+          />
+        ))}
+      </section>
     </div>
   );
 };

@@ -16,7 +16,7 @@ export const MODULE_14: Module = {
       order: 1,
       title: 'Trabalho & Estudos: しごと・かいしゃ・べんきょう',
       subtitle: 'Sua ocupação, onde você trabalha e o estudo de japonês',
-      estimatedMinutes: 10,
+      estimatedMinutes: 12,
       xpReward: 140,
       unlockedKanaIds: [],
       unlockedVocabIds: ['v-shigoto', 'v-kaisha', 'v-kaishain', 'v-arubaito', 'v-hatarakimasu', 'v-benkyou'],
@@ -29,13 +29,7 @@ export const MODULE_14: Module = {
           paragraphs: [
             'As palavras da vida adulta: しごと (shigoto = trabalho), かいしゃ (kaisha = empresa), かいしゃいん (kaishain = funcionário de empresa) e アルバイト (arubaito = trabalho de meio período, o famoso "bico", muito comum entre estudantes no Japão). Para dizer sua ocupação, recicle o 〜です da apresentação: わたしはかいしゃいんです (Watashi wa kaishain desu = Eu sou funcionário de empresa). Junto com o que você já sabe — がくせい (estudante), せんせい (professor), ブラジルじん (brasileiro) — sua apresentação ficou completa!',
             'Trabalhar é はたらきます (hatarakimasu). E onde se trabalha? Com o で de local da ação que você já conhece: かいしゃではたらきます (Kaisha de hatarakimasu = Trabalho numa empresa). A pergunta recicla o どこ: どこではたらきますか？ (Doko de hatarakimasu ka? = Onde você trabalha?) Para quem faz bico: わたしのしごとはアルバイトです (Watashi no shigoto wa arubaito desu = Meu trabalho é um bico / trabalho de meio período).',
-            'Estudo é べんきょう (benkyou) — nesta lição, só como substantivo (o verbo "estudar" vem na próxima!). Ele combina com o の e com o 〜がすき que você já domina: にほんごのべんきょうがすきです (Nihongo no benkyou ga suki desu = Eu gosto de estudar japonês, literalmente "gosto do estudo de japonês"). E com o できます: わたしはにほんごができます (Watashi wa nihongo ga dekimasu = Eu sei / consigo japonês).',
-            'Juntando tudo, uma apresentação de gente grande: わたしはブラジルじんです。かいしゃいんです。かいしゃではたらきます。にほんごのべんきょうがすきです。(Watashi wa Burajiru-jin desu. Kaishain desu. Kaisha de hatarakimasu. Nihongo no benkyou ga suki desu. = Sou brasileiro. Sou funcionário de empresa. Trabalho numa empresa. Gosto de estudar japonês.) Quatro frases, quase tudo reciclado!',
           ],
-          tipBox: {
-            title: 'Ocupação com です, local com で',
-            text: 'かいしゃいんです (sou funcionário de empresa), がくせいです (sou estudante) — ocupação fecha com です. Já o local do trabalho leva で: かいしゃではたらきます (trabalho na empresa), どこではたらきますか？ (onde você trabalha?).',
-          },
           examples: [
             {
               jp: 'わたし は かいしゃいん です。',
@@ -48,11 +42,6 @@ export const MODULE_14: Module = {
               romaji: 'Doko de hatarakimasu ka?',
               pt: 'Onde você trabalha?',
             },
-            {
-              jp: 'にほんご の べんきょう が すきです。',
-              romaji: 'Nihongo no benkyou ga suki desu.',
-              pt: 'Eu gosto de estudar japonês.',
-            },
           ],
         },
         {
@@ -63,6 +52,27 @@ export const MODULE_14: Module = {
           vocabIds: ['v-shigoto', 'v-kaisha', 'v-kaishain', 'v-arubaito', 'v-hatarakimasu', 'v-benkyou'],
         },
         {
+          id: 'm14-l1-s1-parte2',
+          type: 'theory',
+          title: 'Continuando: Quem É Você no Trabalho?',
+          subtitle: 'Segunda parte, depois de conhecer as palavras da lição',
+          paragraphs: [
+            'Estudo é べんきょう (benkyou) — nesta lição, só como substantivo (o verbo "estudar" vem na próxima!). Ele combina com o の e com o 〜がすき que você já domina: にほんごのべんきょうがすきです (Nihongo no benkyou ga suki desu = Eu gosto de estudar japonês, literalmente "gosto do estudo de japonês"). E com o できます: わたしはにほんごができます (Watashi wa nihongo ga dekimasu = Eu sei / consigo japonês).',
+            'Juntando tudo, uma apresentação de gente grande: わたしはブラジルじんです。かいしゃいんです。かいしゃではたらきます。にほんごのべんきょうがすきです。(Watashi wa Burajiru-jin desu. Kaishain desu. Kaisha de hatarakimasu. Nihongo no benkyou ga suki desu. = Sou brasileiro. Sou funcionário de empresa. Trabalho numa empresa. Gosto de estudar japonês.) Quatro frases, quase tudo reciclado!',
+          ],
+          tipBox: {
+            title: 'Ocupação com です, local com で',
+            text: 'かいしゃいんです (sou funcionário de empresa), がくせいです (sou estudante) — ocupação fecha com です. Já o local do trabalho leva で: かいしゃではたらきます (trabalho na empresa), どこではたらきますか？ (onde você trabalha?).',
+          },
+          examples: [
+            {
+              jp: 'にほんご の べんきょう が すきです。',
+              romaji: 'Nihongo no benkyou ga suki desu.',
+              pt: 'Eu gosto de estudar japonês.',
+            },
+          ],
+        },
+        {
           id: 'm14-l1-s3',
           type: 'exercise',
           title: 'Qual é a Ocupação?',
@@ -70,13 +80,10 @@ export const MODULE_14: Module = {
             id: 'ex-m14-l1-1',
             type: 'multiple-choice',
             prompt: 'Qual palavra significa "funcionário de empresa"?',
-            highlightJp: 'かいしゃいん',
-            highlightRomaji: 'kaishain',
-            audioText: 'かいしゃいん',
             options: [
               {
                 id: 'opt-kaishain',
-                label: 'かいしゃいん (kaishain)',
+                label: 'かいしゃいん',
                 jp: 'かいしゃいん',
                 romaji: 'kaishain',
                 isCorrect: true,
@@ -84,7 +91,7 @@ export const MODULE_14: Module = {
               },
               {
                 id: 'opt-kaisha',
-                label: 'かいしゃ (kaisha)',
+                label: 'かいしゃ',
                 jp: 'かいしゃ',
                 romaji: 'kaisha',
                 isCorrect: false,
@@ -92,7 +99,7 @@ export const MODULE_14: Module = {
               },
               {
                 id: 'opt-shigoto',
-                label: 'しごと (shigoto)',
+                label: 'しごと',
                 jp: 'しごと',
                 romaji: 'shigoto',
                 isCorrect: false,
@@ -115,7 +122,7 @@ export const MODULE_14: Module = {
             options: [
               {
                 id: 'opt-trabalha-empresa',
-                label: 'Numa empresa (かいしゃではたらきます)',
+                label: 'Numa empresa',
                 jp: 'かいしゃ で はたらきます',
                 romaji: 'kaisha de hatarakimasu',
                 isCorrect: true,
@@ -123,7 +130,7 @@ export const MODULE_14: Module = {
               },
               {
                 id: 'opt-trabalha-escola',
-                label: 'Numa escola (がっこうではたらきます)',
+                label: 'Numa escola',
                 jp: 'がっこう で はたらきます',
                 romaji: 'gakkou de hatarakimasu',
                 isCorrect: false,
@@ -131,7 +138,7 @@ export const MODULE_14: Module = {
               },
               {
                 id: 'opt-estuda-japones',
-                label: 'Ele gosta de estudar japonês (にほんごのべんきょうがすきです)',
+                label: 'Ele gosta de estudar japonês',
                 jp: 'にほんご の べんきょう が すきです',
                 romaji: 'nihongo no benkyou ga suki desu',
                 isCorrect: false,
@@ -144,23 +151,23 @@ export const MODULE_14: Module = {
         {
           id: 'm14-l1-s5',
           type: 'exercise',
-          title: 'Construtor: Sou Funcionário de Empresa',
+          title: 'Construtor: Sou Estudante',
           exercise: {
             id: 'ex-m14-l1-3',
             type: 'block-builder',
-            promptPt: 'Eu sou funcionário de empresa.',
-            contextTip: 'Recicle a apresentação: [eu + は] + [funcionário de empresa + です]:',
+            promptPt: 'Eu sou estudante.',
+            contextTip: 'Recicle a apresentação: [eu + は] + [estudante + です]:',
             availableBlocks: [
-              { id: 'b-kaishain-desu', jp: 'かいしゃいん です。', romaji: 'kaishain desu.', ptHint: 'sou funcionário de empresa' },
+              { id: 'b-kaishain-desu', jp: 'がくせい です。', romaji: 'gakusei desu.', ptHint: 'sou estudante' },
               { id: 'b-watashi-wa', jp: 'わたし は', romaji: 'watashi wa', ptHint: 'eu (tema)' },
               { id: 'b-kaisha-desu', jp: 'かいしゃ です。', romaji: 'kaisha desu.', ptHint: 'sou uma empresa' },
-              { id: 'b-gakusei-desu', jp: 'がくせい です。', romaji: 'gakusei desu.', ptHint: 'sou estudante' },
+              { id: 'b-gakusei-desu', jp: 'かいしゃいん です。', romaji: 'kaishain desu.', ptHint: 'sou funcionário de empresa' },
             ],
             correctOrderIds: ['b-watashi-wa', 'b-kaishain-desu'],
-            fullJp: 'わたし は かいしゃいん です。',
-            fullRomaji: 'Watashi wa kaishain desu.',
+            fullJp: 'わたし は がくせい です。',
+            fullRomaji: 'Watashi wa gakusei desu.',
             explanation:
-              'わたしはかいしゃいんです — a mesma estrutura de わたしはがくせいです, agora com a ocupação nova. Cuidado para não virar a empresa (かいしゃです)!',
+              'わたしはがくせいです — sua apresentação de sempre, agora ao lado das ocupações novas. Para outra pessoa: かいしゃいんです (é funcionário de empresa). Cuidado para não virar a empresa (かいしゃです)!',
           },
         },
         {
@@ -170,37 +177,34 @@ export const MODULE_14: Module = {
           exercise: {
             id: 'ex-m14-l1-4',
             type: 'multiple-choice',
-            prompt: 'Como perguntar "Onde você trabalha?"',
-            highlightJp: 'どこ で はたらきますか？',
-            highlightRomaji: 'Doko de hatarakimasu ka?',
-            audioText: 'どこではたらきますか',
+            prompt: 'Como perguntar "Onde a Yumi trabalha?"',
             options: [
               {
                 id: 'opt-doko-de',
-                label: 'どこではたらきますか？ (Doko de hatarakimasu ka?)',
-                jp: 'どこ で はたらきますか',
-                romaji: 'doko de hatarakimasu ka',
+                label: 'ゆみさんはどこではたらきますか？',
+                jp: 'ゆみさん は どこ で はたらきますか',
+                romaji: 'Yumi-san wa doko de hatarakimasu ka',
                 isCorrect: true,
-                feedback: 'Isso! どこ (onde) + で (local da ação) + はたらきますか (trabalha?). Pergunta pronta para qualquer conversa!',
+                feedback: 'Isso! ゆみさんは (a Yumi) + どこ (onde) + で (local da ação) + はたらきますか (trabalha?).',
               },
               {
                 id: 'opt-doko-e',
-                label: 'どこへはたらきますか？ (Doko e hatarakimasu ka?)',
-                jp: 'どこ へ はたらきますか',
-                romaji: 'doko e hatarakimasu ka',
+                label: 'ゆみさんはどこへはたらきますか？',
+                jp: 'ゆみさん は どこ へ はたらきますか',
+                romaji: 'Yumi-san wa doko e hatarakimasu ka',
                 isCorrect: false,
                 feedback: 'へ marca destino de movimento (いきます・きます). Trabalhar acontece num local: で.',
               },
               {
                 id: 'opt-doko-ni',
-                label: 'どこにはたらきますか？ (Doko ni hatarakimasu ka?)',
-                jp: 'どこ に はたらきますか',
-                romaji: 'doko ni hatarakimasu ka',
+                label: 'ゆみさんはどこにはたらきますか？',
+                jp: 'ゆみさん は どこ に はたらきますか',
+                romaji: 'Yumi-san wa doko ni hatarakimasu ka',
                 isCorrect: false,
-                feedback: 'に marca existência/destino pontual. Para o local onde a ação de trabalhar acontece, é で: どこではたらきますか？',
+                feedback: 'に marca existência/destino pontual. Para o local onde a ação de trabalhar acontece, é で: ゆみさんはどこではたらきますか？',
               },
             ],
-            explanation: 'Local da ação leva で: かいしゃではたらきます (trabalho na empresa), どこではたらきますか？ (onde você trabalha?)',
+            explanation: 'Local da ação leva で: みせではたらきます (trabalho na loja), ゆみさんはどこではたらきますか？ (onde a Yumi trabalha?)',
           },
         },
       ],
@@ -211,7 +215,7 @@ export const MODULE_14: Module = {
       order: 2,
       title: 'Agora Mesmo: 〜ています',
       subtitle: 'O que você está fazendo, onde mora e o que conhece',
-      estimatedMinutes: 11,
+      estimatedMinutes: 12,
       xpReward: 145,
       unlockedKanaIds: [],
       unlockedVocabIds: ['v-benkyou-shimasu', 'v-te-imasu', 'v-sunde-imasu', 'v-shitte-imasu'],
@@ -224,13 +228,7 @@ export const MODULE_14: Module = {
           paragraphs: [
             'Primeiro, o verbo que faltava: べんきょうします (benkyou shimasu = estudar) — é o substantivo べんきょう colado no します (fazer). Com objeto e local reciclados: がっこうでにほんごをべんきょうします (Gakkou de nihongo o benkyou shimasu = Estudo japonês na escola). Essa frase fala do hábito, da rotina. Para o que está acontecendo agora mesmo, entra a estrela da lição: 〜ています.',
             'A receita: [forma て do verbo] + います = "estar fazendo". Você já conhece a forma て dos pedidos (まって、みせて) — aqui vão as dos verbos desta lição, apresentadas prontinhas para você não precisar adivinhar: たべます → たべて (tabete), のみます → のんで (nonde), みます → みて (mite), はたらきます → はたらいて (hataraite), べんきょうします → べんきょうして (benkyou shite) e します → して (shite). Cole o います e pronto: たべています (estou comendo), はたらいています (estou trabalhando), べんきょうしています (estou estudando).',
-            'A pergunta mais útil do dia a dia recicla o いま (agora) e o なに (o quê): いまなにをしていますか？ (Ima nani o shite imasu ka? = O que você está fazendo agora?) E as respostas: いま、べんきょうしています (Ima, benkyou shite imasu = Agora estou estudando). ゆみさんはたべています (Yumi-san wa tabete imasu = A Yumi está comendo). Repare: sem 〜ています, たべます é hábito ou futuro; com 〜ています, é o agora, acontecendo na sua frente.',
-            'O 〜ています também guarda estados que continuam valendo, e dois deles são blocos fixos para decorar: すんでいます (sunde imasu = morar) e しっています (shitte imasu = saber/conhecer). Com o に de existência reciclado: わたしはブラジルにすんでいます (Watashi wa Burajiru ni sunde imasu = Eu moro no Brasil). どこにすんでいますか？ (Doko ni sunde imasu ka? = Onde você mora?) E conhecendo pessoas e coisas: ゆみさんをしっています (Yumi-san o shitte imasu = Conheço a Yumi). Atenção à negação: para "não sei / não conheço", o japonês usa o bloco しりません (shirimasen) — decore assim, prontinho.',
           ],
-          tipBox: {
-            title: '〜ています: agora ou estado',
-            text: 'たべています (estou comendo — agora) e すんでいます (moro — estado que continua) usam a mesma receita: forma て + います. As formas て desta lição: たべて・のんで・みて・はたらいて・べんきょうして・して.',
-          },
           examples: [
             {
               jp: 'いま なに を していますか？',
@@ -243,11 +241,6 @@ export const MODULE_14: Module = {
               romaji: 'Ima, nihongo o benkyou shite imasu.',
               pt: 'Agora estou estudando japonês.',
             },
-            {
-              jp: 'わたし は ブラジル に すんでいます。',
-              romaji: 'Watashi wa Burajiru ni sunde imasu.',
-              pt: 'Eu moro no Brasil.',
-            },
           ],
         },
         {
@@ -256,6 +249,27 @@ export const MODULE_14: Module = {
           title: 'Palavras do Agora e dos Estados',
           introText: 'Toque em cada palavra: estudar, estar fazendo, morar e saber/conhecer:',
           vocabIds: ['v-benkyou-shimasu', 'v-te-imasu', 'v-sunde-imasu', 'v-shitte-imasu'],
+        },
+        {
+          id: 'm14-l2-s1-parte2',
+          type: 'theory',
+          title: 'Continuando: Estudando, Trabalhando, Morando: 〜ています',
+          subtitle: 'Segunda parte, depois de conhecer as palavras da lição',
+          paragraphs: [
+            'A pergunta mais útil do dia a dia recicla o いま (agora) e o なに (o quê): いまなにをしていますか？ (Ima nani o shite imasu ka? = O que você está fazendo agora?) E as respostas: いま、べんきょうしています (Ima, benkyou shite imasu = Agora estou estudando). ゆみさんはたべています (Yumi-san wa tabete imasu = A Yumi está comendo). Repare: sem 〜ています, たべます é hábito ou futuro; com 〜ています, é o agora, acontecendo na sua frente.',
+            'O 〜ています também guarda estados que continuam valendo, e dois deles são blocos fixos para decorar: すんでいます (sunde imasu = morar) e しっています (shitte imasu = saber/conhecer). Com o に de existência reciclado: わたしはにほんにすんでいます (Watashi wa Nihon ni sunde imasu = Eu moro no Japão — como você, que já mora em Osaka!). どこにすんでいますか？ (Doko ni sunde imasu ka? = Onde você mora?) E conhecendo pessoas e coisas: ゆみさんをしっています (Yumi-san o shitte imasu = Conheço a Yumi). Atenção à negação: para "não sei / não conheço", o japonês usa o bloco しりません (shirimasen) — decore assim, prontinho.',
+          ],
+          tipBox: {
+            title: '〜ています: agora ou estado',
+            text: 'たべています (estou comendo — agora) e すんでいます (moro — estado que continua) usam a mesma receita: forma て + います. As formas て desta lição: たべて・のんで・みて・はたらいて・べんきょうして・して.',
+          },
+          examples: [
+            {
+              jp: 'わたし は にほん に すんでいます。',
+              romaji: 'Watashi wa Nihon ni sunde imasu.',
+              pt: 'Eu moro no Japão.',
+            },
+          ],
         },
         {
           id: 'm14-l2-s3',
@@ -310,7 +324,7 @@ export const MODULE_14: Module = {
             options: [
               {
                 id: 'opt-yumi-comendo',
-                label: 'Ela está comendo (たべています)',
+                label: 'Ela está comendo',
                 jp: 'たべています',
                 romaji: 'tabete imasu',
                 isCorrect: true,
@@ -318,7 +332,7 @@ export const MODULE_14: Module = {
               },
               {
                 id: 'opt-yumi-bebendo',
-                label: 'Ela está bebendo (のんでいます)',
+                label: 'Ela está bebendo',
                 jp: 'のんでいます',
                 romaji: 'nonde imasu',
                 isCorrect: false,
@@ -326,9 +340,9 @@ export const MODULE_14: Module = {
               },
               {
                 id: 'opt-yumi-morando',
-                label: 'Ela mora no Brasil (ブラジルにすんでいます)',
-                jp: 'ブラジル に すんでいます',
-                romaji: 'Burajiru ni sunde imasu',
+                label: 'Ela mora no Japão',
+                jp: 'にほん に すんでいます',
+                romaji: 'Nihon ni sunde imasu',
                 isCorrect: false,
                 feedback: 'Morar é o estado すんでいます. O áudio falou de uma ação de agora: たべています (está comendo).',
               },
@@ -339,24 +353,24 @@ export const MODULE_14: Module = {
         {
           id: 'm14-l2-s5',
           type: 'exercise',
-          title: 'Construtor: Eu Moro no Brasil',
+          title: 'Construtor: A Yumi Mora no Japão',
           exercise: {
             id: 'ex-m14-l2-3',
             type: 'block-builder',
-            promptPt: 'Eu moro no Brasil.',
-            contextTip: 'Monte: [eu + は] + [Brasil + に] + [moro]:',
+            promptPt: 'A Yumi mora no Japão.',
+            contextTip: 'Monte: [Yumi + は] + [Japão + に] + [mora]:',
             availableBlocks: [
-              { id: 'b-sunde-imasu', jp: 'すんでいます。', romaji: 'sunde imasu.', ptHint: 'moro (estado)' },
-              { id: 'b-watashi-wa', jp: 'わたし は', romaji: 'watashi wa', ptHint: 'eu (tema)' },
-              { id: 'b-burajiru-ni', jp: 'ブラジル に', romaji: 'Burajiru ni', ptHint: 'no Brasil (onde mora)' },
-              { id: 'b-burajiru-de', jp: 'ブラジル で', romaji: 'Burajiru de', ptHint: 'no Brasil (local da ação)' },
+              { id: 'b-sunde-imasu', jp: 'すんでいます。', romaji: 'sunde imasu.', ptHint: 'mora (estado)' },
+              { id: 'b-watashi-wa', jp: 'ゆみさん は', romaji: 'Yumi-san wa', ptHint: 'a Yumi (tema)' },
+              { id: 'b-burajiru-ni', jp: 'にほん に', romaji: 'Nihon ni', ptHint: 'no Japão (onde mora)' },
+              { id: 'b-burajiru-de', jp: 'にほん で', romaji: 'Nihon de', ptHint: 'no Japão (local da ação)' },
               { id: 'b-shitte-imasu', jp: 'しっています。', romaji: 'shitte imasu.', ptHint: 'sei/conheço' },
             ],
             correctOrderIds: ['b-watashi-wa', 'b-burajiru-ni', 'b-sunde-imasu'],
-            fullJp: 'わたし は ブラジル に すんでいます。',
-            fullRomaji: 'Watashi wa Burajiru ni sunde imasu.',
+            fullJp: 'ゆみさん は にほん に すんでいます。',
+            fullRomaji: 'Yumi-san wa Nihon ni sunde imasu.',
             explanation:
-              'Morar é estado, e o lugar leva に (como na existência): ブラジルにすんでいます. O で fica para o local da ação, como かいしゃではたらきます.',
+              'Morar é estado, e o lugar leva に (como na existência): にほんにすんでいます. O で fica para o local da ação, como みせではたらきます.',
           },
         },
         {
@@ -366,34 +380,31 @@ export const MODULE_14: Module = {
           exercise: {
             id: 'ex-m14-l2-4',
             type: 'multiple-choice',
-            prompt: 'Como dizer "Não conheço a Yumi" / "Não sei"?',
-            highlightJp: 'ゆみさん を しりません。',
-            highlightRomaji: 'Yumi-san o shirimasen.',
-            audioText: 'ゆみさんをしりません',
+            prompt: 'Como dizer "Não conheço o Kenji" / "Não sei"?',
             options: [
               {
                 id: 'opt-shirimasen',
-                label: 'ゆみさんをしりません (Yumi-san o shirimasen)',
-                jp: 'ゆみさん を しりません',
-                romaji: 'Yumi-san o shirimasen',
+                label: 'けんじさんをしりません',
+                jp: 'けんじさん を しりません',
+                romaji: 'Kenji-san o shirimasen',
                 isCorrect: true,
                 feedback: 'Isso! しりません é o bloco pronto para "não sei / não conheço" — decore assim, do jeitinho que é.',
               },
               {
                 id: 'opt-shitte-imasen',
-                label: 'ゆみさんをしっていません (Yumi-san o shitte imasen)',
-                jp: 'ゆみさん を しっていません',
-                romaji: 'Yumi-san o shitte imasen',
+                label: 'けんじさんをしっていません',
+                jp: 'けんじさん を しっていません',
+                romaji: 'Kenji-san o shitte imasen',
                 isCorrect: false,
                 feedback: 'Parece lógico, mas o japonês não usa essa forma para "não conheço". O bloco certo é しりません.',
               },
               {
                 id: 'opt-shitte-imasu',
-                label: 'ゆみさんをしっています (Yumi-san o shitte imasu)',
-                jp: 'ゆみさん を しっています',
-                romaji: 'Yumi-san o shitte imasu',
+                label: 'けんじさんをしっています',
+                jp: 'けんじさん を しっています',
+                romaji: 'Kenji-san o shitte imasu',
                 isCorrect: false,
-                feedback: 'Essa é a afirmativa: "conheço a Yumi". Para negar, troque pelo bloco しりません.',
+                feedback: 'Essa é a afirmativa: "conheço o Kenji". Para negar, troque pelo bloco しりません.',
               },
             ],
             explanation: 'Par para decorar: しっています (sei/conheço) × しりません (não sei/não conheço).',
@@ -407,7 +418,7 @@ export const MODULE_14: Module = {
       order: 3,
       title: 'Planos & Agenda: つもり・いそがしい・ひま',
       subtitle: 'A forma do dicionário, suas intenções e se você está livre ou ocupado',
-      estimatedMinutes: 12,
+      estimatedMinutes: 13,
       xpReward: 150,
       unlockedKanaIds: [],
       unlockedVocabIds: ['v-tsumori', 'v-isogashii', 'v-hima', 'v-yasumi'],
@@ -420,13 +431,7 @@ export const MODULE_14: Module = {
           paragraphs: [
             'Para falar de planos, o japonês usa uma forma nova do verbo: a forma do dicionário — é assim que o verbo aparece no dicionário, sem o ます. Nada de regra complicada por enquanto: aqui estão as formas do dicionário dos verbos que você já conhece, apresentadas prontinhas: いきます → いく (iku = ir), かえります → かえる (kaeru = voltar), たべます → たべる (taberu = comer), みます → みる (miru = ver), かいます → かう (kau = comprar), はたらきます → はたらく (hataraku = trabalhar) e べんきょうします → べんきょうする (benkyou suru = estudar). Só esses, por agora — os outros verbos ganham a forma do dicionário aos poucos, nos próximos módulos.',
             'A receita do plano: [forma do dicionário] + つもりです (tsumori desu = pretendo / tenho a intenção de). あしたがっこうへいくつもりです (Ashita gakkou e iku tsumori desu = Amanhã pretendo ir à escola). らいしゅうえいがをみるつもりです (Raishuu eiga o miru tsumori desu = Semana que vem pretendo ver um filme). E a pergunta, reciclando o なに: あしたなにをするつもりですか？ (Ashita nani o suru tsumori desu ka? = O que você pretende fazer amanhã?) — repare no する, forma do dicionário do します.',
-            'Plano também depende da agenda: いそがしい (isogashii = ocupado), ひま (hima = livre, sem compromisso) e やすみ (yasumi = folga/férias/descanso). あしたはやすみです (Ashita wa yasumi desu = Amanhã é minha folga). しゅうまつはひまですか？ (Shuumatsu wa hima desu ka? = Você está livre no fim de semana?) E com o から de motivo reciclado: いそがしいから、いきません (Isogashii kara, ikimasen = Como estou ocupado, não vou). ひまですから、いきます (Hima desu kara, ikimasu = Como estou livre, vou).',
-            'E o convite fecha o ciclo, reciclando o 〜ませんか: しゅうまつ、ひまですか。いっしょにえいがをみませんか？ (Shuumatsu, hima desu ka. Issho ni eiga o mimasen ka? = Você está livre no fim de semana? Quer ver um filme junto?) A resposta com plano: はい、みるつもりです (Hai, miru tsumori desu = Sim, pretendo ver). Agenda, convite e plano — conversa completa!',
           ],
-          tipBox: {
-            title: 'Plano = forma do dicionário + つもりです',
-            text: 'いくつもりです (pretendo ir), みるつもりです (pretendo ver), はたらくつもりです (pretendo trabalhar). Nunca com ます: nada de いきますつもり! A forma do dicionário vem antes do つもり.',
-          },
           examples: [
             {
               jp: 'あした がっこう へ いく つもりです。',
@@ -439,11 +444,6 @@ export const MODULE_14: Module = {
               romaji: 'Shuumatsu wa hima desu ka?',
               pt: 'Você está livre no fim de semana?',
             },
-            {
-              jp: 'いそがしいから、いきません。',
-              romaji: 'Isogashii kara, ikimasen.',
-              pt: 'Como estou ocupado, não vou.',
-            },
           ],
         },
         {
@@ -454,6 +454,27 @@ export const MODULE_14: Module = {
           vocabIds: ['v-tsumori', 'v-isogashii', 'v-hima', 'v-yasumi'],
         },
         {
+          id: 'm14-l3-s1-parte2',
+          type: 'theory',
+          title: 'Continuando: Meus Planos: 〜つもりです',
+          subtitle: 'Segunda parte, depois de conhecer as palavras da lição',
+          paragraphs: [
+            'Plano também depende da agenda: いそがしい (isogashii = ocupado), ひま (hima = livre, sem compromisso) e やすみ (yasumi = folga/férias/descanso). あしたはやすみです (Ashita wa yasumi desu = Amanhã é minha folga). しゅうまつはひまですか？ (Shuumatsu wa hima desu ka? = Você está livre no fim de semana?) E com o から de motivo reciclado: いそがしいから、いきません (Isogashii kara, ikimasen = Como estou ocupado, não vou). ひまですから、いきます (Hima desu kara, ikimasu = Como estou livre, vou).',
+            'E o convite fecha o ciclo, reciclando o 〜ませんか: しゅうまつ、ひまですか。いっしょにえいがをみませんか？ (Shuumatsu, hima desu ka. Issho ni eiga o mimasen ka? = Você está livre no fim de semana? Quer ver um filme junto?) A resposta com plano: はい、みるつもりです (Hai, miru tsumori desu = Sim, pretendo ver). Agenda, convite e plano — conversa completa!',
+          ],
+          tipBox: {
+            title: 'Plano = forma do dicionário + つもりです',
+            text: 'いくつもりです (pretendo ir), みるつもりです (pretendo ver), はたらくつもりです (pretendo trabalhar). Nunca com ます: nada de いきますつもり! A forma do dicionário vem antes do つもり.',
+          },
+          examples: [
+            {
+              jp: 'いそがしいから、いきません。',
+              romaji: 'Isogashii kara, ikimasen.',
+              pt: 'Como estou ocupado, não vou.',
+            },
+          ],
+        },
+        {
           id: 'm14-l3-s3',
           type: 'exercise',
           title: 'Forma do Dicionário',
@@ -461,13 +482,10 @@ export const MODULE_14: Module = {
             id: 'ex-m14-l3-1',
             type: 'multiple-choice',
             prompt: 'Qual é a forma do dicionário de はたらきます (trabalhar)?',
-            highlightJp: 'はたらく',
-            highlightRomaji: 'hataraku',
-            audioText: 'はたらく',
             options: [
               {
                 id: 'opt-hataraku',
-                label: 'はたらく (hataraku)',
+                label: 'はたらく',
                 jp: 'はたらく',
                 romaji: 'hataraku',
                 isCorrect: true,
@@ -475,7 +493,7 @@ export const MODULE_14: Module = {
               },
               {
                 id: 'opt-hataraite',
-                label: 'はたらいて (hataraite)',
+                label: 'はたらいて',
                 jp: 'はたらいて',
                 romaji: 'hataraite',
                 isCorrect: false,
@@ -483,7 +501,7 @@ export const MODULE_14: Module = {
               },
               {
                 id: 'opt-hatarakimasu',
-                label: 'はたらきます (hatarakimasu)',
+                label: 'はたらきます',
                 jp: 'はたらきます',
                 romaji: 'hatarakimasu',
                 isCorrect: false,
@@ -506,7 +524,7 @@ export const MODULE_14: Module = {
             options: [
               {
                 id: 'opt-plano-filme',
-                label: 'Pretende ver um filme (えいがをみるつもりです)',
+                label: 'Pretende ver um filme',
                 jp: 'えいが を みる つもりです',
                 romaji: 'eiga o miru tsumori desu',
                 isCorrect: true,
@@ -514,7 +532,7 @@ export const MODULE_14: Module = {
               },
               {
                 id: 'opt-plano-escola',
-                label: 'Pretende ir à escola (がっこうへいくつもりです)',
+                label: 'Pretende ir à escola',
                 jp: 'がっこう へ いく つもりです',
                 romaji: 'gakkou e iku tsumori desu',
                 isCorrect: false,
@@ -522,7 +540,7 @@ export const MODULE_14: Module = {
               },
               {
                 id: 'opt-vendo-agora',
-                label: 'Está vendo um filme agora (えいがをみています)',
+                label: 'Está vendo um filme agora',
                 jp: 'えいが を みています',
                 romaji: 'eiga o mite imasu',
                 isCorrect: false,
@@ -562,34 +580,31 @@ export const MODULE_14: Module = {
           exercise: {
             id: 'ex-m14-l3-4',
             type: 'multiple-choice',
-            prompt: 'Você está ocupado e não pode ir. Como explicar o motivo?',
-            highlightJp: 'いそがしいから、いきません。',
-            highlightRomaji: 'Isogashii kara, ikimasen.',
-            audioText: 'いそがしいからいきません',
+            prompt: 'Amanhã é sua folga e você vai ver um filme. Como explicar o motivo?',
             options: [
               {
                 id: 'opt-isogashii-kara',
-                label: 'いそがしいから、いきません (Como estou ocupado, não vou)',
-                jp: 'いそがしいから、いきません',
-                romaji: 'isogashii kara, ikimasen',
+                label: 'あしたはやすみですから、えいがをみます',
+                jp: 'あした は やすみですから、えいが を みます',
+                romaji: 'ashita wa yasumi desu kara, eiga o mimasu',
                 isCorrect: true,
-                feedback: 'Isso! いそがしい (ocupado) + から (porque) + いきません (não vou). Motivo primeiro, decisão depois!',
+                feedback: 'Isso! やすみ (folga) pede ですから, e a decisão é えいがをみます (vejo um filme). Motivo primeiro, plano depois!',
               },
               {
                 id: 'opt-hima-kara',
-                label: 'ひまですから、いきません (Como estou livre, não vou)',
-                jp: 'ひまですから、いきません',
-                romaji: 'hima desu kara, ikimasen',
+                label: 'あしたはやすみから、えいがをみます',
+                jp: 'あした は やすみから、えいが を みます',
+                romaji: 'ashita wa yasumi kara, eiga o mimasu',
                 isCorrect: false,
-                feedback: 'ひま é estar livre — quem está livre vai! Para recusar por agenda cheia: いそがしいから.',
+                feedback: 'Quase! やすみ é substantivo, então pede a ponte です: やすみですから.',
               },
               {
                 id: 'opt-yasumi-kara',
-                label: 'やすみですから、いきません (Como é folga, não vou)',
-                jp: 'やすみですから、いきません',
-                romaji: 'yasumi desu kara, ikimasen',
+                label: 'いそがしいから、えいがをみます',
+                jp: 'いそがしいから、えいが を みます',
+                romaji: 'isogashii kara, eiga o mimasu',
                 isCorrect: false,
-                feedback: 'Folga (やすみ) é dia de aproveitar, não de recusar! O motivo de não ir é estar ocupado: いそがしいから.',
+                feedback: 'いそがしい é estar ocupado — motivo para não ir, não para ver filme! O motivo aqui é a folga: やすみですから.',
               },
             ],
             explanation: 'Agenda: いそがしい (ocupado), ひま (livre), やすみ (folga). Com から, você explica qualquer decisão!',
@@ -602,7 +617,7 @@ export const MODULE_14: Module = {
     id: 'diag-mod-14',
     title: 'Trabalho e Planos com a Yumi',
     settingDescription:
-      'Você encontrou a Yumi depois da aula de japonês e ela quer saber da sua vida: onde você trabalha, o que está fazendo e os planos do fim de semana.',
+      'Você encontrou a Yumi depois da aula de japonês e ela quer saber da sua vida em Osaka: o trabalho de meio período, o que você está fazendo e os planos do fim de semana.',
     exchanges: [
       {
         id: 'd14-e1',
@@ -611,23 +626,31 @@ export const MODULE_14: Module = {
         npcJp: 'どこ で はたらきますか？',
         npcRomaji: 'Doko de hatarakimasu ka?',
         npcPt: 'Onde você trabalha?',
-        promptPt: 'Você trabalha numa empresa. Responda:',
+        promptPt: 'Você é estudante e faz um trabalho de meio período numa loja. Responda:',
         choices: [
           {
             id: 'd14-e1-c1',
-            jp: 'かいしゃ で はたらきます。',
-            romaji: 'Kaisha de hatarakimasu.',
-            pt: 'Trabalho numa empresa.',
+            jp: 'がくせいです。みせ で アルバイト を しています。',
+            romaji: 'Gakusei desu. Mise de arubaito o shite imasu.',
+            pt: 'Sou estudante. Faço um trabalho de meio período numa loja.',
             isCorrect: true,
-            feedback: 'Perfeito! かいしゃ (empresa) + で (local da ação) + はたらきます. A Yumi já sabe sua rotina!',
+            feedback: 'Perfeito! がくせいです (sou estudante) + みせで (na loja) + アルバイトをしています (faço trabalho de meio período). Vida de estudante em Osaka, contada em japonês!',
           },
           {
             id: 'd14-e1-c2',
-            jp: 'かいしゃ へ はたらきます。',
-            romaji: 'Kaisha e hatarakimasu.',
-            pt: 'Trabalho para a empresa.',
+            jp: 'みせ へ はたらきます。',
+            romaji: 'Mise e hatarakimasu.',
+            pt: 'Trabalho para a loja.',
             isCorrect: false,
-            feedback: 'へ é destino de movimento. O local onde o trabalho acontece leva で: かいしゃではたらきます.',
+            feedback: 'へ é destino de movimento. O local onde o trabalho acontece leva で: みせではたらきます — ou, contando o bico, みせでアルバイトをしています.',
+          },
+          {
+            id: 'd14-e1-c3',
+            jp: 'かいしゃではたらきます。',
+            romaji: 'Kaisha de hatarakimasu.',
+            pt: 'Trabalho numa empresa.',
+            isCorrect: false,
+            feedback: 'Essa é a vida do funcionário de empresa. A sua, em Osaka, é estudante com bico: みせでアルバイトをしています.',
           },
         ],
       },
@@ -656,6 +679,14 @@ export const MODULE_14: Module = {
             isCorrect: false,
             feedback: 'Frase certa para o hábito, mas a Yumi perguntou do agora (いま). Para o momento: べんきょうしています.',
           },
+          {
+            id: 'd14-e2-c3',
+            jp: 'いま、えいがをみています。',
+            romaji: 'Ima, eiga o mite imasu.',
+            pt: 'Agora estou vendo um filme.',
+            isCorrect: false,
+            feedback: 'Filme é o plano do fim de semana! Agora você está estudando: にほんごをべんきょうしています.',
+          },
         ],
       },
       {
@@ -682,6 +713,14 @@ export const MODULE_14: Module = {
             pt: 'Como estou ocupado, não vou.',
             isCorrect: false,
             feedback: 'Essa é a recusa de quem está ocupado — mas você está livre e quer ir! Aceite com ひまです e o plano みるつもりです.',
+          },
+          {
+            id: 'd14-e3-c3',
+            jp: 'はい、ひまです。がっこうへいくつもりです。',
+            romaji: 'Hai, hima desu. Gakkou e iku tsumori desu.',
+            pt: 'Sim, estou livre. Pretendo ir à escola.',
+            isCorrect: false,
+            feedback: 'A estrutura está perfeita, mas o plano combinado é o filme: えいがをみるつもりです.',
           },
         ],
       },

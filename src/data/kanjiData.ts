@@ -1,3 +1,5 @@
+import { KANJI_N4_1 } from './kanjiN4Data1';
+
 export interface KanjiCharacter {
   id: string; // ex: 'kanji-ichi', 'kanji-yama'
   char: string; // ex: '一', '山'
@@ -29,8 +31,9 @@ export interface KanjiCharacter {
 
 // Primeiros kanji: números (一 a 万 e o 円 do dinheiro), os sete da semana/natureza
 // (日月火水木金土), 人・山・川, a dupla 本・語 (de 日本語), posições e direções e
-// o restante da lista padrão do JLPT N5: 126 no total, sendo os 103 kanji
-// do N5 e 23 extras úteis fora
+// o restante da lista padrão do JLPT N5 — mais as duas levas do JLPT N4
+// (level: 'n4', no fim da lista): 297 no total, sendo os 103 kanji do N5,
+// 171 do N4 (quase os ~300 acumulados do N5 + N4) e 23 extras úteis fora
 // dessas listas (level: 'extra'), como 兄・姉・春・海・黒.
 //
 // IDs: números pelo som mais comum ao contar (yon, nana, kyuu) e os demais pelo
@@ -1452,6 +1455,8 @@ export const KANJI_LIST: KanjiCharacter[] = [
     category: 'posicao',
     level: 'n5',
   },
+  // ---- JLPT N4 (arquivos kanjiN4Data*.ts) ----
+  ...KANJI_N4_1,
 ];
 
 export const KANJI_BY_ID: Record<string, KanjiCharacter> = Object.fromEntries(

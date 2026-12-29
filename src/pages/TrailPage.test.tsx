@@ -3,7 +3,12 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { TrailPage, UnitTrailPage } from './TrailPage';
 import { ProgressProvider } from '../context/ProgressContext';
-import { ALL_LESSONS, N4_MODULES_LIST, N5_MODULES_LIST } from '../data/modulesData';
+import {
+  ALL_LESSONS,
+  MODULES_LIST,
+  N4_MODULES_LIST,
+  N5_MODULES_LIST,
+} from '../data/modulesData';
 
 afterEach(cleanup);
 beforeEach(() => {
@@ -99,6 +104,32 @@ describe('Tela de seções (página inicial da trilha)', () => {
     for (const link of links) {
       expect(link).toHaveAttribute('href', `/dialogo/${N5_MODULES_LIST[0].id}`);
     }
+  });
+
+  it('curso inteiro concluído mostra estado de conclusão coerente no hero', () => {
+    const done = ALL_LESSONS.map((l) => l.id);
+    const dialogues = MODULES_LIST.map((m) => m.miniDialogue.id);
+    renderApp('/', done, dialogues);
+    // Hero anuncia a conclusão e a revisão desde o início — sem rotular a
+    // primeira lição com o último módulo (Seção 2 · N4 · Módulo 25).
+    expect(screen.getByText('Curso concluído')).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        new RegExp(
+          `Revisão a partir da Seção 1 · N5 · Módulo 1 — ${ALL_LESSONS[0].title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`
+        )
+      )
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/Seção 2 · N4 · Módulo 25/)).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Revisar curso/ })).toHaveAttribute(
+      'href',
+      `/licao/${ALL_LESSONS[0].id}`
+    );
+    // Cards de seção: as duas concluídas, nenhum "Você está aqui"/Continuar.
+    expect(screen.getAllByText('Concluído!')).toHaveLength(2);
+    expect(screen.queryByText('Você está aqui')).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /^Continuar/ })).not.toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: /^Revisar$/ })).toHaveLength(2);
   });
 });
 

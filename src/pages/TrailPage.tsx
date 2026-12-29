@@ -119,8 +119,12 @@ function useTrailState() {
     completedCount +
     MODULES_LIST.filter((m) => completedDialogues.includes(m.miniDialogue.id)).length;
   const nextStep = nextStepIn(MODULES_LIST, completedLessons, completedDialogues);
+  // Sem próximo passo = curso inteiro concluído (lições + diálogos). Nesse
+  // estado a revisão recomeça do início, então módulo/lição de referência
+  // são os primeiros — nunca o último módulo rotulando a primeira lição.
+  const courseCompleted = totalSteps > 0 && !nextStep;
   const nextLesson = nextStep?.kind === 'lesson' ? nextStep.lesson : ALL_LESSONS[0];
-  const currentModule = nextStep?.module ?? MODULES_LIST[MODULES_LIST.length - 1];
+  const currentModule = nextStep?.module ?? MODULES_LIST[0];
   const currentUnitKey = moduleUnit(currentModule) as UnitKey;
   const unitStats = (unit: UnitDef) => {
     const lessons = unit.modules.flatMap((m) => m.lessons);
@@ -157,6 +161,7 @@ function useTrailState() {
     totalSteps,
     completedSteps,
     overallPercent: totalSteps ? Math.round((completedSteps / totalSteps) * 100) : 0,
+    courseCompleted,
     nextStep,
     nextLesson,
     currentModule,
@@ -355,6 +360,7 @@ const TrailHero: React.FC<{ state: TrailState }> = ({ state }) => {
     totalSteps,
     completedSteps,
     overallPercent,
+    courseCompleted,
     nextStep,
     nextLesson,
     currentModule,
@@ -419,17 +425,25 @@ const TrailHero: React.FC<{ state: TrailState }> = ({ state }) => {
             <Play size={16} className="fill-white" aria-hidden />
             {completedSteps === 0
               ? 'Começar lição'
-              : !nextStep
-                ? 'Revisar lição'
-                : nextStep.kind === 'dialogue'
+              : courseCompleted
+                ? 'Revisar curso'
+                : nextStep?.kind === 'dialogue'
                   ? 'Continuar diálogo'
                   : 'Continuar lição'}
           </Link>
           <div className="leading-tight">
             <div className="text-[11px] font-bold uppercase tracking-wider nz-text-2">
-              {moduleUnitLabel(currentModule)} · Módulo {currentModule.number}
+              {courseCompleted
+                ? 'Curso concluído'
+                : `${moduleUnitLabel(currentModule)} · Módulo ${currentModule.number}`}
             </div>
-            <div className="text-sm font-bold">{nextStep ? stepTitle(nextStep) : nextLesson.title}</div>
+            <div className="text-sm font-bold">
+              {courseCompleted
+                ? `Revisão a partir da ${moduleUnitLabel(currentModule)} · Módulo ${currentModule.number} — ${nextLesson.title}`
+                : nextStep
+                  ? stepTitle(nextStep)
+                  : nextLesson.title}
+            </div>
           </div>
         </div>
       </div>

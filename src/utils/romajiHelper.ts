@@ -42,6 +42,7 @@ export function shouldDisplayRomaji(
   masteredKana: string[]
 ): boolean {
   if (mode === 'always') return true;
+  if (mode === 'never') return false;
 
   const masteredSet = new Set(masteredKana);
   const relevantChars = Array.from(jpText).filter(

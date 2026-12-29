@@ -1,6 +1,12 @@
 export type KanaSystem = 'hiragana' | 'katakana';
 
-export type RomajiMode = 'always' | 'smart';
+/**
+ * - 'always': romaji sempre visível.
+ * - 'smart' (padrão para novos usuários): romaji some quando todos os kana
+ *   do trecho já foram dominados; clique em "ver romaji" revela.
+ * - 'never': romaji nunca aparece automaticamente; só pelo "ver romaji".
+ */
+export type RomajiMode = 'always' | 'smart' | 'never';
 
 export type ThemeMode = 'light' | 'dark';
 
@@ -75,6 +81,46 @@ export type Exercise =
       correctOrderIds: string[]; // Sequência exata de IDs dos blocos
       fullJp: string;
       fullRomaji: string;
+      explanation: string;
+    }
+  | {
+      /**
+       * Exercício de PRODUÇÃO por digitação: o aluno escreve a resposta
+       * (em kana ou romaji) em vez de escolher entre opções.
+       *
+       * Exemplo para quem escreve conteúdo:
+       * {
+       *   id: 'ex-digitar-obrigado',
+       *   type: 'typing',
+       *   prompt: 'Como se diz "obrigado(a)" em japonês? Digite em kana ou romaji.',
+       *   acceptedAnswers: ['ありがとう', 'arigatou'],
+       *   answerJp: 'ありがとう',
+       *   answerRomaji: 'arigatou',
+       *   answerPt: 'obrigado(a)',
+       *   hint: 'Começa com あ (a) e termina com o som longo "tou".',
+       *   explanation: 'ありがとう (arigatou) é o "obrigado" do dia a dia...',
+       * }
+       *
+       * Correção (src/lib/typing.ts): ignora maiúsculas, espaços, pontuação,
+       * macrons, katakana↔hiragana e variantes de IME (shi/si, chi/ti...).
+       * Vogal longa errada NÃO é perdoada (arigato ≠ arigatou): se quiser
+       * aceitar outra forma, liste-a explicitamente em acceptedAnswers.
+       * XP/progresso: iguais aos demais exercícios (onSolved libera o passo).
+       */
+      id: string;
+      type: 'typing';
+      prompt: string; // Enunciado em PT-BR
+      /** Estímulo opcional em japonês (ex.: completar/diálogo). Não entregue a resposta aqui. */
+      promptJp?: string;
+      promptRomaji?: string;
+      /** Todas as formas aceitas, em kana e/ou romaji. Inclua pelo menos a forma em kana e a em romaji. */
+      acceptedAnswers: string[];
+      /** Forma canônica mostrada no feedback de acerto/revelação. */
+      answerJp: string;
+      answerRomaji: string;
+      answerPt?: string;
+      /** Dica opcional, revelável por botão (não aparece de cara). */
+      hint?: string;
       explanation: string;
     };
 
@@ -201,4 +247,9 @@ export interface UserProgress {
   dailyReviewGoal: number;
   /** Revisões feitas hoje (para a meta diária). */
   reviewsToday: { date: string; count: number } | null;
+  /**
+   * Cartões NOVOS apresentados hoje (para o teto diário de cartões novos).
+   * Opcional para não quebrar progresso salvo antes deste campo existir.
+   */
+  newCardsToday?: { date: string; count: number } | null;
 }

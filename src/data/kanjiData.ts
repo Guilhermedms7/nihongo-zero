@@ -11,11 +11,25 @@ export interface KanjiCharacter {
     pt: string;
   };
   mnemonic: string; // Dica visual criativa em português
-  category: 'numero' | 'tempo' | 'natureza' | 'pessoa' | 'lingua' | 'acao' | 'lugar' | 'qualidade';
+  category:
+    | 'numero'
+    | 'tempo'
+    | 'natureza'
+    | 'pessoa'
+    | 'lingua'
+    | 'acao'
+    | 'lugar'
+    | 'qualidade'
+    | 'posicao';
+  // 'n5': está na lista padrão de kanji do JLPT N5. 'extra': fora dessa lista,
+  // mas vocabulário útil de iniciante (família, estações, cores...), mantido de propósito.
+  level: 'n5' | 'extra';
 }
 
-// Primeiros kanji: números de 1 a 10, os sete da semana/natureza (日月火水木金土),
-// 人・山・川 e a dupla 本・語 (de 日本語) — 103 no total.
+// Primeiros kanji: números (一 a 万 e o 円 do dinheiro), os sete da semana/natureza
+// (日月火水木金土), 人・山・川, a dupla 本・語 (de 日本語), posições e direções e
+// o restante da lista padrão do JLPT N5 — 126 no total: os 103 kanji do N5 mais
+// 23 extras úteis fora dessa lista (level: 'extra'), como 兄・姉・春・海・黒.
 //
 // IDs: números pelo som mais comum ao contar (yon, nana, kyuu) e os demais pelo
 // kunyomi, que é a palavra quando o kanji aparece sozinho (yama, kawa, hito).
@@ -31,6 +45,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '一つ', kana: 'ひとつ', romaji: 'hitotsu', pt: 'Um (coisa)' },
     mnemonic: 'Um traço só, deitado: é o número UM na sua forma mais simples.',
     category: 'numero',
+    level: 'n5',
   },
   {
     id: 'kanji-ni',
@@ -41,6 +56,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '二つ', kana: 'ふたつ', romaji: 'futatsu', pt: 'Dois (coisas)' },
     mnemonic: 'Dois traços deitados, um sobre o outro: conte, são DOIS.',
     category: 'numero',
+    level: 'n5',
   },
   {
     id: 'kanji-san',
@@ -51,6 +67,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '三つ', kana: 'みっつ', romaji: 'mittsu', pt: 'Três (coisas)' },
     mnemonic: 'Três traços empilhados: um, dois, TRÊS. É só contar as linhas!',
     category: 'numero',
+    level: 'n5',
   },
   {
     id: 'kanji-yon',
@@ -61,6 +78,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '四つ', kana: 'よっつ', romaji: 'yottsu', pt: 'Quatro (coisas)' },
     mnemonic: 'Uma caixinha de QUATRO lados com algo guardado dentro. Na hora de contar, prefira yon: shi também é o som de "morte".',
     category: 'numero',
+    level: 'n5',
   },
   {
     id: 'kanji-go',
@@ -71,6 +89,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '五つ', kana: 'いつつ', romaji: 'itsutsu', pt: 'Cinco (coisas)' },
     mnemonic: 'Um zigue-zague preso entre dois traços, como os CINCO dedos dobrando para fechar a mão.',
     category: 'numero',
+    level: 'n5',
   },
   {
     id: 'kanji-roku',
@@ -81,6 +100,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '六つ', kana: 'むっつ', romaji: 'muttsu', pt: 'Seis (coisas)' },
     mnemonic: 'Um telhadinho com duas pernas embaixo: SEIS pessoas se abrigando da chuva.',
     category: 'numero',
+    level: 'n5',
   },
   {
     id: 'kanji-nana',
@@ -91,6 +111,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '七つ', kana: 'ななつ', romaji: 'nanatsu', pt: 'Sete (coisas)' },
     mnemonic: 'Quase um 7 virado no espelho, com a perninha cruzando: SETE. Ao contar, nana é o som mais usado.',
     category: 'numero',
+    level: 'n5',
   },
   {
     id: 'kanji-hachi',
@@ -101,6 +122,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '八つ', kana: 'やっつ', romaji: 'yattsu', pt: 'Oito (coisas)' },
     mnemonic: 'Duas pernas se abrindo para dar OITO passos largos, como um compasso.',
     category: 'numero',
+    level: 'n5',
   },
   {
     id: 'kanji-kyuu',
@@ -111,6 +133,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '九つ', kana: 'ここのつ', romaji: 'kokonotsu', pt: 'Nove (coisas)' },
     mnemonic: 'Um gancho com a perna dobrada, quase fechando o círculo do NOVE: falta um para o dez!',
     category: 'numero',
+    level: 'n5',
   },
   {
     id: 'kanji-juu',
@@ -121,6 +144,53 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '十日', kana: 'とおか', romaji: 'tooka', pt: 'Dia 10 / dez dias' },
     mnemonic: 'Um sinal de mais bem no meio: somando tudo, chegamos ao DEZ completo.',
     category: 'numero',
+    level: 'n5',
+  },
+
+  // Números grandes e dinheiro (o módulo de compras usa ひゃく・せん・まん・えん)
+  {
+    id: 'kanji-hyaku',
+    char: '百',
+    meaningPt: 'Cem (100)',
+    onyomi: 'ヒャク (hyaku)',
+    kunyomi: '— (sem kunyomi comum)',
+    exampleWord: { jp: '百円', kana: 'ひゃくえん', romaji: 'hyakuen', pt: 'Cem ienes' },
+    mnemonic: 'Um traço (一) coroando o branco (白): cem folhinhas brancas empilhadas. Atenção à mudança de som: 三百 (trezentos) lê-se sanbyaku, com byaku.',
+    category: 'numero',
+    level: 'n5',
+  },
+  {
+    id: 'kanji-sen',
+    char: '千',
+    meaningPt: 'Mil (1.000)',
+    onyomi: 'セン (sen)',
+    kunyomi: 'ち (chi, leitura antiga)',
+    exampleWord: { jp: '千円', kana: 'せんえん', romaji: 'senen', pt: 'Mil ienes' },
+    mnemonic: 'É o dez (十) com um traço a mais atravessando, como quem risca a conta para multiplicar: dez centenas viram MIL.',
+    category: 'numero',
+    level: 'n5',
+  },
+  {
+    id: 'kanji-man',
+    char: '万',
+    meaningPt: 'Dez mil (10.000)',
+    onyomi: 'マン・バン (man, ban)',
+    kunyomi: '— (sem kunyomi comum)',
+    exampleWord: { jp: '一万円', kana: 'いちまんえん', romaji: 'ichimanen', pt: 'Dez mil ienes' },
+    mnemonic: 'Um gancho bem aberto tentando segurar uma quantidade enorme: DEZ MIL. No Japão conta-se de dez em dez mil, então a nota de 一万円 é a maior do bolso. E 万歳 (banzai) é o grito de "viva!" — literalmente, dez mil anos.',
+    category: 'numero',
+    level: 'n5',
+  },
+  {
+    id: 'kanji-en',
+    char: '円',
+    meaningPt: 'Iene (moeda) / círculo',
+    onyomi: 'エン (en)',
+    kunyomi: 'まる・い (marui)',
+    exampleWord: { jp: '五百円', kana: 'ごひゃくえん', romaji: 'gohyakuen', pt: 'Quinhentos ienes' },
+    mnemonic: 'A moeda de 500 ienes é redondinha — e marui, o kunyomi, quer dizer justamente redondo. Depois de qualquer preço, o 円 (en) fecha a conta: é o iene.',
+    category: 'numero',
+    level: 'n5',
   },
 
   // Tempo e natureza: os kanji dos dias da semana (日月火水木金土)
@@ -133,6 +203,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '日本', kana: 'にほん', romaji: 'nihon', pt: 'Japão (origem do sol)' },
     mnemonic: 'Um sol quadradinho com um traço no meio, nascendo todo DIA. Domingo é o dia do sol: 日曜日 (nichiyoubi).',
     category: 'tempo',
+    level: 'n5',
   },
   {
     id: 'kanji-tsuki',
@@ -143,6 +214,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '月曜日', kana: 'げつようび', romaji: 'getsuyoubi', pt: 'Segunda-feira (dia da lua)' },
     mnemonic: 'Uma lua crescente com dois traços de luz dentro. A lua marca o MÊS e a segunda-feira.',
     category: 'tempo',
+    level: 'n5',
   },
   {
     id: 'kanji-ka',
@@ -153,6 +225,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '火曜日', kana: 'かようび', romaji: 'kayoubi', pt: 'Terça-feira (dia do fogo)' },
     mnemonic: 'Uma pessoa de braços abertos com faíscas voando dos lados: é FOGO! (O hi de fogo é xará do hi de sol.)',
     category: 'natureza',
+    level: 'n5',
   },
   {
     id: 'kanji-mizu',
@@ -163,6 +236,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '水', kana: 'みず', romaji: 'mizu', pt: 'Água' },
     mnemonic: 'Um rio descendo pelo meio com respingos dos dois lados: ÁGUA corrente. Quarta é o dia da água: 水曜日 (suiyoubi).',
     category: 'natureza',
+    level: 'n5',
   },
   {
     id: 'kanji-ki',
@@ -173,6 +247,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '木', kana: 'き', romaji: 'ki', pt: 'Árvore' },
     mnemonic: 'Tronco no meio, galhos para cima e raízes para baixo: uma ÁRVORE inteirinha. Quinta é o dia da árvore: 木曜日 (mokuyoubi).',
     category: 'natureza',
+    level: 'n5',
   },
   {
     id: 'kanji-kin',
@@ -183,6 +258,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: 'お金', kana: 'おかね', romaji: 'okane', pt: 'Dinheiro' },
     mnemonic: 'Um telhado sobre a terra com pepitinhas escondidas embaixo: OURO enterrado. Sexta é o dia do ouro: 金曜日 (kinyoubi).',
     category: 'natureza',
+    level: 'n5',
   },
   {
     id: 'kanji-tsuchi',
@@ -193,6 +269,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '土曜日', kana: 'どようび', romaji: 'doyoubi', pt: 'Sábado (dia da terra)' },
     mnemonic: 'Um montinho de TERRA plantado sobre o chão, com um brotinho saindo do topo.',
     category: 'natureza',
+    level: 'n5',
   },
 
   // Pessoa e paisagem
@@ -205,6 +282,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '日本人', kana: 'にほんじん', romaji: 'nihonjin', pt: 'Pessoa japonesa' },
     mnemonic: 'Duas pernas caminhando, uma apoiando a outra: uma PESSOA andando pela vida.',
     category: 'pessoa',
+    level: 'n5',
   },
   {
     id: 'kanji-yama',
@@ -215,6 +293,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '富士山', kana: 'ふじさん', romaji: 'fujisan', pt: 'Monte Fuji' },
     mnemonic: 'Três picos lado a lado, o do meio mais alto: uma cordilheira de MONTANHAS.',
     category: 'natureza',
+    level: 'n5',
   },
   {
     id: 'kanji-kawa',
@@ -225,6 +304,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '川', kana: 'かわ', romaji: 'kawa', pt: 'Rio' },
     mnemonic: 'Três linhas de água descendo em paralelo: a correnteza de um RIO.',
     category: 'natureza',
+    level: 'n5',
   },
   // Língua e livros (a dupla de 日本語)
   {
@@ -236,6 +316,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '本', kana: 'ほん', romaji: 'hon', pt: 'Livro' },
     mnemonic: 'Uma árvore (木) com um traço marcando a raiz: a ORIGEM. Do papel da árvore nasce o LIVRO — e 日本 (nihon) é a origem do sol!',
     category: 'lingua',
+    level: 'n5',
   },
   {
     id: 'kanji-kotoba',
@@ -246,7 +327,31 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '日本語', kana: 'にほんご', romaji: 'nihongo', pt: 'Língua japonesa' },
     mnemonic: 'À esquerda, o radical de falar; à direita, cinco bocas contando histórias: é a LÍNGUA, a palavra falada. 日本語 = língua da origem do sol!',
     category: 'lingua',
+    level: 'n5',
   },
+  {
+    id: 'kanji-nani',
+    char: '何',
+    meaningPt: 'O quê / qual',
+    onyomi: 'カ (ka)',
+    kunyomi: 'なに・なん (nani, nan)',
+    exampleWord: { jp: '何時', kana: 'なんじ', romaji: 'nanji', pt: 'Que horas?' },
+    mnemonic: 'Uma pessoa (亻) carregando algo nas costas e perguntando: "o QUE é isso?". Sozinho ou antes de partícula é nani (何ですか, o que é?); antes de contadores e horas vira nan: 何時 (nanji, que horas), 何歳 (nansai, quantos anos).',
+    category: 'lingua',
+    level: 'n5',
+  },
+  {
+    id: 'kanji-iu',
+    char: '言',
+    meaningPt: 'Dizer / palavra',
+    onyomi: 'ゲン・ゴン (gen, gon)',
+    kunyomi: 'い・う、こと (iu, koto)',
+    exampleWord: { jp: '言います', kana: 'いいます', romaji: 'iimasu', pt: 'Dizer (forma polida)' },
+    mnemonic: 'Linhas de som saindo de uma boca (口) bem aberta: é DIZER. É o radical de falar que aparece em 話 (falar), 読 (ler) e 語 (língua) — e em 言葉 (kotoba), a palavra.',
+    category: 'lingua',
+    level: 'n5',
+  },
+
 // Escola e estudo
   {
     id: 'kanji-gaku',
@@ -257,6 +362,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '学生', kana: 'がくせい', romaji: 'gakusei', pt: 'Estudante' },
     mnemonic: 'Embaixo há uma criança (子) sob um telhado cheio de traços, como uma sala cheia de livros: é a criança APRENDENDO na escola.',
     category: 'lingua',
+    level: 'n5',
   },
   {
     id: 'kanji-kou',
@@ -267,6 +373,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '学校', kana: 'がっこう', romaji: 'gakkou', pt: 'Escola' },
     mnemonic: 'Uma árvore (木) à esquerda e caminhos se cruzando à direita: o lugar onde os caminhos de todos os alunos se cruzam entre as árvores é a ESCOLA.',
     category: 'lugar',
+    level: 'n5',
   },
   {
     id: 'kanji-saki',
@@ -277,6 +384,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '先生', kana: 'せんせい', romaji: 'sensei', pt: 'Professor(a)' },
     mnemonic: 'Uma pessoa com o pé bem à FRENTE da fila, chegando ANTES de todo mundo. O professor (先生) é quem nasceu antes e vai à frente da turma.',
     category: 'tempo',
+    level: 'n5',
   },
   {
     id: 'kanji-sei',
@@ -287,6 +395,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '誕生日', kana: 'たんじょうび', romaji: 'tanjoubi', pt: 'Aniversário' },
     mnemonic: 'Um brotinho saindo da terra e crescendo para a luz: é a VIDA NASCENDO. Por isso ele aparece em 学生 (estudante), 先生 (professor) e 誕生日 (aniversário).',
     category: 'acao',
+    level: 'n5',
   },
 
   // Pessoas e família
@@ -299,6 +408,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '友達', kana: 'ともだち', romaji: 'tomodachi', pt: 'Amigo(a)' },
     mnemonic: 'Duas mãos se alcançando e se cumprimentando no meio do desenho: é o aperto de mão entre AMIGOS.',
     category: 'pessoa',
+    level: 'n5',
   },
   {
     id: 'kanji-chichi',
@@ -309,6 +419,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: 'お父さん', kana: 'おとうさん', romaji: 'otousan', pt: 'Pai (forma respeitosa)' },
     mnemonic: 'Dois braços erguidos segurando um machado, como o PAI que antigamente cortava lenha para a família. Na forma respeitosa お父さん, lê-se tou.',
     category: 'pessoa',
+    level: 'n5',
   },
   {
     id: 'kanji-haha',
@@ -319,6 +430,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: 'お母さん', kana: 'おかあさん', romaji: 'okaasan', pt: 'Mãe (forma respeitosa)' },
     mnemonic: 'É o kanji de mulher (女) com dois pontinhos no peito: a MÃE que amamenta o bebê. Na forma respeitosa お母さん, lê-se kaa.',
     category: 'pessoa',
+    level: 'n5',
   },
   {
     id: 'kanji-otoko',
@@ -329,6 +441,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '男の人', kana: 'おとこのひと', romaji: 'otoko no hito', pt: 'Homem' },
     mnemonic: 'Um campo de arroz (田) em cima e força (力) embaixo: o HOMEM trabalhando com força no campo.',
     category: 'pessoa',
+    level: 'n5',
   },
   {
     id: 'kanji-onna',
@@ -339,6 +452,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '女の人', kana: 'おんなのひと', romaji: 'onna no hito', pt: 'Mulher' },
     mnemonic: 'Uma figura sentada de pernas cruzadas, com a saia se abrindo dos dois lados: uma MULHER descansando.',
     category: 'pessoa',
+    level: 'n5',
   },
   {
     id: 'kanji-ko',
@@ -349,6 +463,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '子供', kana: 'こども', romaji: 'kodomo', pt: 'Criança' },
     mnemonic: 'Um bebezinho de braços bem abertos, enrolado num paninho embaixo: uma CRIANÇA pedindo colo.',
     category: 'pessoa',
+    level: 'n5',
   },
   {
     id: 'kanji-ani',
@@ -359,6 +474,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: 'お兄さん', kana: 'おにいさん', romaji: 'oniisan', pt: 'Irmão mais velho (forma respeitosa)' },
     mnemonic: 'Uma boca bem grande (口) sobre duas perninhas: o IRMÃO MAIS VELHO, que fala mais alto e manda nos menores. Na forma respeitosa お兄さん, lê-se nii.',
     category: 'pessoa',
+    level: 'extra',
   },
   {
     id: 'kanji-ane',
@@ -369,6 +485,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: 'お姉さん', kana: 'おねえさん', romaji: 'oneesan', pt: 'Irmã mais velha (forma respeitosa)' },
     mnemonic: 'Uma mulher (女) ao lado de uma feirinha: a IRMÃ MAIS VELHA que já vai ao mercado cuidar da casa. Na forma respeitosa お姉さん, lê-se nee.',
     category: 'pessoa',
+    level: 'extra',
   },
   {
     id: 'kanji-otouto',
@@ -379,6 +496,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '弟', kana: 'おとうと', romaji: 'otouto', pt: 'Irmão mais novo (o meu)' },
     mnemonic: 'Uma escadinha com os degraus enrolados descendo: o IRMÃO MAIS NOVO, um degrau abaixo do mais velho, sempre correndo atrás dele.',
     category: 'pessoa',
+    level: 'extra',
   },
   {
     id: 'kanji-imouto',
@@ -389,6 +507,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '妹', kana: 'いもうと', romaji: 'imouto', pt: 'Irmã mais nova (a minha)' },
     mnemonic: 'Uma mulher (女) ao lado de uma arvorezinha que ainda não cresceu de todo: a IRMÃ MAIS NOVA, ainda crescendo.',
     category: 'pessoa',
+    level: 'extra',
   },
   {
     id: 'kanji-watashi',
@@ -399,6 +518,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '私', kana: 'わたし', romaji: 'watashi', pt: 'Eu' },
     mnemonic: 'Uma espiga de arroz ao lado de um cantinho fechado e privado: o meu arroz, guardado só para MIM. É o EU.',
     category: 'pessoa',
+    level: 'extra',
   },
 
   // Tempo: frequência, horas e partes do dia
@@ -411,6 +531,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '毎日', kana: 'まいにち', romaji: 'mainichi', pt: 'Todos os dias' },
     mnemonic: 'Parece a mãe (母) de chapéu, repetindo a mesma rotina sem falhar: TODO dia, TODA semana, CADA vez.',
     category: 'tempo',
+    level: 'n5',
   },
   {
     id: 'kanji-shuu',
@@ -421,6 +542,18 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '毎週', kana: 'まいしゅう', romaji: 'maishuu', pt: 'Toda semana' },
     mnemonic: 'Um caminho que contorna e dá a volta completa por baixo do desenho: sete dias depois, você volta ao mesmo ponto. É a SEMANA.',
     category: 'tempo',
+    level: 'n5',
+  },
+  {
+    id: 'kanji-toshi',
+    char: '年',
+    meaningPt: 'Ano',
+    onyomi: 'ネン (nen)',
+    kunyomi: 'とし (toshi)',
+    exampleWord: { jp: '毎年', kana: 'まいねん', romaji: 'mainen', pt: 'Todos os anos' },
+    mnemonic: 'Uma espiga de arroz madura, pronta para a colheita que só acontece uma vez por ANO. Sozinho lê-se toshi; em 毎年 (mainen) e 今年... ops, 今年 (este ano) é exceção e lê-se kotoshi.',
+    category: 'tempo',
+    level: 'n5',
   },
   {
     id: 'kanji-toki',
@@ -431,6 +564,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '時間', kana: 'じかん', romaji: 'jikan', pt: 'Tempo (duração) / horas' },
     mnemonic: 'O sol (日) ao lado de um templo: antigamente, o sino do templo marcava as HORAS conforme o sol andava pelo céu.',
     category: 'tempo',
+    level: 'n5',
   },
   {
     id: 'kanji-fun',
@@ -441,6 +575,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '五分', kana: 'ごふん', romaji: 'gofun', pt: 'Cinco minutos' },
     mnemonic: 'Uma faca cortando e separando em dois: DIVIDIR. Os MINUTOS são os pedacinhos em que a faca corta a hora.',
     category: 'tempo',
+    level: 'n5',
   },
   {
     id: 'kanji-han',
@@ -451,6 +586,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '三時半', kana: 'さんじはん', romaji: 'sanji han', pt: 'Três e meia (3h30)' },
     mnemonic: 'Um traço cortando o desenho bem no meio, com uma parte para cada lado: exatamente a METADE.',
     category: 'tempo',
+    level: 'n5',
   },
   {
     id: 'kanji-ima',
@@ -461,6 +597,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '今', kana: 'いま', romaji: 'ima', pt: 'Agora' },
     mnemonic: 'Um telhadinho apontando para baixo, como uma seta marcando este exato momento debaixo dele: AGORA.',
     category: 'tempo',
+    level: 'n5',
   },
   {
     id: 'kanji-uma',
@@ -471,6 +608,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '午前', kana: 'ごぜん', romaji: 'gozen', pt: 'Antes do meio-dia (manhã / AM)' },
     mnemonic: 'É o cavalo (uma) do zodíaco que galopa bem na hora do almoço: ele marca o MEIO-DIA. Antes dele é 午前 (gozen), depois é 午後 (gogo).',
     category: 'tempo',
+    level: 'n5',
   },
   {
     id: 'kanji-mae',
@@ -481,6 +619,18 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '名前', kana: 'なまえ', romaji: 'namae', pt: 'Nome' },
     mnemonic: 'A proa de um barco apontando para a FRENTE, cortando a água. O que vem ANTES também fica na frente: 午前 é antes do meio-dia.',
     category: 'tempo',
+    level: 'n5',
+  },
+  {
+    id: 'kanji-na',
+    char: '名',
+    meaningPt: 'Nome',
+    onyomi: 'メイ・ミョウ (mei, myou)',
+    kunyomi: 'な (na)',
+    exampleWord: { jp: '有名', kana: 'ゆうめい', romaji: 'yuumei', pt: 'Famoso' },
+    mnemonic: 'Uma boca (口) chamando alguém no entardecer (夕), quando já não dá para enxergar o rosto: chama-se pelo NOME. É o na de 名前 (namae, nome) e o mei de 有名 (yuumei, famoso — nome que todo mundo conhece).',
+    category: 'lingua',
+    level: 'n5',
   },
   {
     id: 'kanji-ato',
@@ -491,6 +641,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '午後', kana: 'ごご', romaji: 'gogo', pt: 'Depois do meio-dia (tarde / PM)' },
     mnemonic: 'Uma pessoa caminhando e deixando um fio enrolado para TRÁS: o que fica para trás vem DEPOIS. 午後 é depois do meio-dia.',
     category: 'tempo',
+    level: 'n5',
   },
   {
     id: 'kanji-asa',
@@ -501,6 +652,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '朝ご飯', kana: 'あさごはん', romaji: 'asagohan', pt: 'Café da manhã' },
     mnemonic: 'O sol (日) nascendo no meio das plantinhas, com a lua ainda se despedindo do lado: é a MANHÃ começando.',
     category: 'tempo',
+    level: 'extra',
   },
   {
     id: 'kanji-hiru',
@@ -511,6 +663,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '昼ご飯', kana: 'ひるごはん', romaji: 'hirugohan', pt: 'Almoço' },
     mnemonic: 'O sol (日) bem no centro do desenho, no ponto mais alto do céu: é o MEIO DO DIA, hora do almoço.',
     category: 'tempo',
+    level: 'extra',
   },
   {
     id: 'kanji-yoru',
@@ -521,9 +674,21 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '今夜', kana: 'こんや', romaji: 'konya', pt: 'Esta noite / hoje à noite' },
     mnemonic: 'Uma pessoa descansando debaixo do telhado, com a lua da tardinha ao lado: chegou a NOITE, hora de recolher.',
     category: 'tempo',
+    level: 'extra',
   },
 
   // Céu, clima e natureza
+  {
+    id: 'kanji-sora',
+    char: '空',
+    meaningPt: 'Céu / vazio',
+    onyomi: 'クウ (kuu)',
+    kunyomi: 'そら、あ・く (sora, aku)',
+    exampleWord: { jp: '空', kana: 'そら', romaji: 'sora', pt: 'Céu' },
+    mnemonic: 'Um espaço oco e vazio debaixo do telhado: é o CÉU aberto sobre a cabeça e também o VAZIO — 空く (aku) é ficar vago, livre. Não confunda com 天, o céu de 天気 (tenki, clima).',
+    category: 'natureza',
+    level: 'n5',
+  },
   {
     id: 'kanji-ten',
     char: '天',
@@ -533,6 +698,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '天気', kana: 'てんき', romaji: 'tenki', pt: 'Tempo (clima)' },
     mnemonic: 'Uma pessoa de braços bem abertos com um traço acima da cabeça: tudo o que está acima dela é o CÉU.',
     category: 'natureza',
+    level: 'n5',
   },
   {
     id: 'kanji-kimochi',
@@ -543,6 +709,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '元気', kana: 'げんき', romaji: 'genki', pt: 'Bem / com energia' },
     mnemonic: 'Vapor subindo de uma panela de arroz cozinhando: uma força invisível no ar. É a ENERGIA e o ânimo — quem está 元気 (genki) está cheio dela.',
     category: 'qualidade',
+    level: 'n5',
   },
   {
     id: 'kanji-ame',
@@ -553,6 +720,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '雨', kana: 'あめ', romaji: 'ame', pt: 'Chuva' },
     mnemonic: 'Uma nuvem quadradinha com gotinhas caindo por dentro dela: é a CHUVA caindo do céu.',
     category: 'natureza',
+    level: 'n5',
   },
   {
     id: 'kanji-yuki',
@@ -563,6 +731,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '雪', kana: 'ゆき', romaji: 'yuki', pt: 'Neve' },
     mnemonic: 'O teto da chuva (雨) com flocos empilhados embaixo, prontos para serem varridos da porta: é a NEVE acumulada.',
     category: 'natureza',
+    level: 'extra',
   },
 
   // Estações do ano
@@ -575,6 +744,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '春', kana: 'はる', romaji: 'haru', pt: 'Primavera' },
     mnemonic: 'Plantinhas brotando em cima do sol (日): na PRIMAVERA, o sol volta e faz tudo brotar de novo.',
     category: 'tempo',
+    level: 'extra',
   },
   {
     id: 'kanji-natsu',
@@ -585,6 +755,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '夏', kana: 'なつ', romaji: 'natsu', pt: 'Verão' },
     mnemonic: 'Uma pessoa de chapéu bem largo, se abanando com as pernas para fora: só pode ser o calor do VERÃO.',
     category: 'tempo',
+    level: 'extra',
   },
   {
     id: 'kanji-aki',
@@ -595,6 +766,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '秋', kana: 'あき', romaji: 'aki', pt: 'Outono' },
     mnemonic: 'Uma espiga de cereal ao lado do fogo (火): no OUTONO, a colheita fica dourada como chama.',
     category: 'tempo',
+    level: 'extra',
   },
   {
     id: 'kanji-fuyu',
@@ -605,6 +777,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '冬', kana: 'ふゆ', romaji: 'fuyu', pt: 'Inverno' },
     mnemonic: 'Dois pontinhos de gelo embaixo de um pé que anda devagarinho para não escorregar: é o INVERNO congelante.',
     category: 'tempo',
+    level: 'extra',
   },
 
   // Mar e flores
@@ -617,6 +790,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '海', kana: 'うみ', romaji: 'umi', pt: 'Mar' },
     mnemonic: 'Água (氵) ao lado de TODO (毎): água por todo lado, até onde a vista alcança. É o MAR imenso.',
     category: 'natureza',
+    level: 'extra',
   },
   {
     id: 'kanji-hana',
@@ -627,7 +801,20 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '花火', kana: 'はなび', romaji: 'hanabi', pt: 'Fogos de artifício' },
     mnemonic: 'Uma plantinha (艹) que se transforma em cima do caule: ela vira FLOR. E 花火 (hanabi) é a flor de fogo dos fogos de artifício.',
     category: 'natureza',
+    level: 'n5',
   },
+  {
+    id: 'kanji-sakana',
+    char: '魚',
+    meaningPt: 'Peixe',
+    onyomi: 'ギョ (gyo)',
+    kunyomi: 'さかな (sakana)',
+    exampleWord: { jp: '魚', kana: 'さかな', romaji: 'sakana', pt: 'Peixe' },
+    mnemonic: 'Desenhe de cima para baixo: a cabecinha, o corpo com escamas (田) e a cauda (灬) balançando embaixo. É o PEIXE inteirinho — e 金魚 (kingyo) é o peixinho dourado.',
+    category: 'natureza',
+    level: 'n5',
+  },
+
 // Lugares
   {
     id: 'kanji-mise',
@@ -638,6 +825,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: 'お店', kana: 'おみせ', romaji: 'omise', pt: 'Loja' },
     mnemonic: 'Um toldo inclinado protegendo as mercadorias expostas embaixo: é a LOJA da esquina, com a vitrine cheia.',
     category: 'lugar',
+    level: 'n5',
   },
   {
     id: 'kanji-eki',
@@ -648,6 +836,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '駅', kana: 'えき', romaji: 'eki', pt: 'Estação (de trem)' },
     mnemonic: 'À esquerda, o cavalo (馬): antigamente era o posto onde trocavam os cavalos cansados. Hoje quem para ali é o trem: a ESTAÇÃO.',
     category: 'lugar',
+    level: 'n5',
   },
   {
     id: 'kanji-sha',
@@ -658,6 +847,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '会社', kana: 'かいしゃ', romaji: 'kaisha', pt: 'Empresa' },
     mnemonic: 'Um altar (礻) plantado sobre a terra (土): o lugar onde a comunidade se reúne. Junto com 会 (encontro), vira 会社 (kaisha), a EMPRESA onde todo mundo se encontra para trabalhar.',
     category: 'lugar',
+    level: 'n5',
   },
   {
     id: 'kanji-byou',
@@ -668,6 +858,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '病気', kana: 'びょうき', romaji: 'byouki', pt: 'Doença / estar doente' },
     mnemonic: 'O radical de doença (疒) é um telhadinho torto sobre alguém deitado na cama, sem forças: é a DOENÇA. 病気 (byouki) é estar doente.',
     category: 'lugar',
+    level: 'extra',
   },
   {
     id: 'kanji-in',
@@ -678,6 +869,30 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '病院', kana: 'びょういん', romaji: 'byouin', pt: 'Hospital' },
     mnemonic: 'Uma colina (阝) ao lado de um prédio completo e imponente: uma INSTITUIÇÃO. Com 病 (doença) na frente, é o HOSPITAL: 病院 (byouin).',
     category: 'lugar',
+    level: 'extra',
+  },
+
+  {
+    id: 'kanji-kuni',
+    char: '国',
+    meaningPt: 'País',
+    onyomi: 'コク (koku)',
+    kunyomi: 'くに (kuni)',
+    exampleWord: { jp: '外国', kana: 'がいこく', romaji: 'gaikoku', pt: 'País estrangeiro / exterior' },
+    mnemonic: 'Uma joia (玉) guardada dentro de fronteiras bem fechadas: o tesouro que um PAÍS protege. Sozinho lê-se kuni; em 外国 (gaikoku, país de fora) e 中国 (chuugoku, China) usa-se koku.',
+    category: 'lugar',
+    level: 'n5',
+  },
+  {
+    id: 'kanji-michi',
+    char: '道',
+    meaningPt: 'Caminho / rua',
+    onyomi: 'ドウ・トウ (dou, tou)',
+    kunyomi: 'みち (michi)',
+    exampleWord: { jp: '道', kana: 'みち', romaji: 'michi', pt: 'Caminho / rua' },
+    mnemonic: 'Uma cabeça (首) avançando pelo radical de caminho (辶), seguindo em frente: é a RUA, o CAMINHO. O onyomi dou é o "caminho" das artes: 柔道 (juudou), o caminho suave.',
+    category: 'lugar',
+    level: 'n5',
   },
 
   // Ações
@@ -690,6 +905,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '行きます', kana: 'いきます', romaji: 'ikimasu', pt: 'Ir (forma polida)' },
     mnemonic: 'Um cruzamento de ruas visto de cima, com passos indo para todos os lados: é IR. O mesmo kanji aparece em 銀行 (ginkou), o banco — lugar aonde o dinheiro "vai" e volta.',
     category: 'acao',
+    level: 'n5',
   },
   {
     id: 'kanji-kuru',
@@ -700,6 +916,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '来ます', kana: 'きます', romaji: 'kimasu', pt: 'Vir (forma polida)' },
     mnemonic: 'Uma árvore carregada de frutos chegando até você: é VIR. Cuidado, é verbo irregular: 来る (kuru) vira 来ます (kimasu) na forma polida.',
     category: 'acao',
+    level: 'n5',
   },
   {
     id: 'kanji-kaeru',
@@ -710,6 +927,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '帰ります', kana: 'かえります', romaji: 'kaerimasu', pt: 'Voltar para casa (forma polida)' },
     mnemonic: 'Uma vassoura varrendo o caminho de volta depois de um dia longo: é VOLTAR PARA CASA. Não confunda com 買う (kau, comprar) nem 変える — aqui é o retorno ao lar.',
     category: 'acao',
+    level: 'extra',
   },
   {
     id: 'kanji-taberu',
@@ -720,6 +938,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '食べます', kana: 'たべます', romaji: 'tabemasu', pt: 'Comer (forma polida)' },
     mnemonic: 'Uma pessoa (人) sob um telhado com algo bom (良) na frente: hora de COMER! Esse mesmo radical aparece em 飲む (nomu, beber).',
     category: 'acao',
+    level: 'n5',
   },
   {
     id: 'kanji-nomu',
@@ -730,6 +949,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '飲みます', kana: 'のみます', romaji: 'nomimasu', pt: 'Beber (forma polida)' },
     mnemonic: 'À esquerda, o radical de comida (食); à direita, uma pessoa de boca bem aberta (欠) virando o copo: é BEBER.',
     category: 'acao',
+    level: 'n5',
   },
   {
     id: 'kanji-miru',
@@ -740,6 +960,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '見ます', kana: 'みます', romaji: 'mimasu', pt: 'Ver / assistir (forma polida)' },
     mnemonic: 'Um olho enorme (目) sobre duas perninhas: alguém andando por aí só VER e olhar tudo. Serve para ver TV, filme, paisagem...',
     category: 'acao',
+    level: 'n5',
   },
   {
     id: 'kanji-kiku',
@@ -750,6 +971,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '聞きます', kana: 'ききます', romaji: 'kikimasu', pt: 'Ouvir / perguntar (forma polida)' },
     mnemonic: 'Uma orelha (耳) bem no meio de um portão (門), escutando tudo o que passa: é OUVIR — e também perguntar. O onyomi bun aparece em 新聞 (shinbun), o jornal que a gente "ouve" as notícias.',
     category: 'acao',
+    level: 'n5',
   },
   {
     id: 'kanji-hanasu',
@@ -760,6 +982,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '話します', kana: 'はなします', romaji: 'hanashimasu', pt: 'Falar / conversar (forma polida)' },
     mnemonic: 'À esquerda, o radical de falar (言); à direita, uma língua (舌) se mexendo: é FALAR. Com 電 (eletricidade) na frente, vira 電話 (denwa), o telefone.',
     category: 'acao',
+    level: 'n5',
   },
   {
     id: 'kanji-yomu',
@@ -770,6 +993,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '読みます', kana: 'よみます', romaji: 'yomimasu', pt: 'Ler (forma polida)' },
     mnemonic: 'O radical de falar (言) ao lado de alguém "vendendo" o peixe em voz alta: quem LÊ em voz alta anuncia o texto para todo mundo ouvir.',
     category: 'acao',
+    level: 'n5',
   },
   {
     id: 'kanji-kaku',
@@ -780,6 +1004,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '書きます', kana: 'かきます', romaji: 'kakimasu', pt: 'Escrever (forma polida)' },
     mnemonic: 'Um pincel riscando linhas sobre uma folha com o sol (日) desenhado: é ESCREVER. O onyomi sho aparece em 図書館 (toshokan), a biblioteca.',
     category: 'acao',
+    level: 'n5',
   },
   {
     id: 'kanji-kau',
@@ -790,6 +1015,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '買います', kana: 'かいます', romaji: 'kaimasu', pt: 'Comprar (forma polida)' },
     mnemonic: 'Uma rede (罒) jogada sobre conchas (貝), que eram o dinheiro antigo: pescar mercadoria pagando com conchas é COMPRAR.',
     category: 'acao',
+    level: 'n5',
   },
   {
     id: 'kanji-au',
@@ -800,6 +1026,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '会います', kana: 'あいます', romaji: 'aimasu', pt: 'Encontrar-se com alguém (forma polida)' },
     mnemonic: 'Pessoas reunidas sob o mesmo telhado: é ENCONTRAR alguém. É o kai de 会社 (kaisha, empresa), o lugar do encontro para trabalhar.',
     category: 'acao',
+    level: 'n5',
   },
   {
     id: 'kanji-shiru',
@@ -810,6 +1037,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '知っています', kana: 'しっています', romaji: 'shitte imasu', pt: 'Saber / conhecer (estado)' },
     mnemonic: 'Uma flecha (矢) certeira saindo da boca (口): quem SABE acerta a resposta de primeira. Para dizer "eu sei", use 知っています (shitte imasu).',
     category: 'acao',
+    level: 'extra',
   },
   {
     id: 'kanji-omou',
@@ -820,6 +1048,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '思います', kana: 'おもいます', romaji: 'omoimasu', pt: 'Pensar / achar que... (forma polida)' },
     mnemonic: 'Um campo (田) — a mente cheia de sulcos — sobre o coração (心): PENSAR é cultivar ideias com a cabeça e o coração. 〜と思います = "acho que...".',
     category: 'acao',
+    level: 'extra',
   },
   {
     id: 'kanji-deru',
@@ -830,6 +1059,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '出ます', kana: 'でます', romaji: 'demasu', pt: 'Sair (forma polida)' },
     mnemonic: 'Uma montanha (山) nascendo de dentro de outra, empurrando para fora: é SAIR. A saída é 出口 (deguchi): "boca de sair".',
     category: 'acao',
+    level: 'n5',
   },
   {
     id: 'kanji-hairu',
@@ -840,6 +1070,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '入ります', kana: 'はいります', romaji: 'hairimasu', pt: 'Entrar (forma polida)' },
     mnemonic: 'Duas linhas se fechando como um funil que engole tudo para dentro: é ENTRAR — o contrário da pessoa (人), que se abre para andar. A entrada é 入口 (iriguchi).',
     category: 'acao',
+    level: 'n5',
   },
   {
     id: 'kanji-yasumu',
@@ -850,6 +1081,19 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '休みます', kana: 'やすみます', romaji: 'yasumimasu', pt: 'Descansar / faltar (forma polida)' },
     mnemonic: 'Uma pessoa (亻) encostada numa árvore (木), tirando uma soneca na sombra: é DESCANSAR. 休み (yasumi) é a folga, o dia de descanso.',
     category: 'acao',
+    level: 'n5',
+  },
+
+  {
+    id: 'kanji-tatsu',
+    char: '立',
+    meaningPt: 'Ficar de pé / levantar-se',
+    onyomi: 'リツ・リュウ (ritsu, ryuu)',
+    kunyomi: 'た・つ (tatsu)',
+    exampleWord: { jp: '立ちます', kana: 'たちます', romaji: 'tachimasu', pt: 'Ficar de pé (forma polida)' },
+    mnemonic: 'Uma pessoa em pé, bem ereta sobre a linha do chão, de braços abertos para se equilibrar: é FICAR DE PÉ.',
+    category: 'acao',
+    level: 'n5',
   },
 
   // Qualidades e corpo
@@ -862,6 +1106,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '大きい', kana: 'おおきい', romaji: 'ookii', pt: 'Grande' },
     mnemonic: 'Uma pessoa de braços e pernas bem abertos, ocupando todo o espaço: GRANDE! É o dai de 大学 (daigaku), a universidade — a "grande escola".',
     category: 'qualidade',
+    level: 'n5',
   },
   {
     id: 'kanji-chiisai',
@@ -872,6 +1117,29 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '小さい', kana: 'ちいさい', romaji: 'chiisai', pt: 'Pequeno' },
     mnemonic: 'Um tracinho no meio com dois pinguinhos dos lados, tudo miudinho: PEQUENO. É o shou de 小学校 (shougakkou), a escola primária, dos pequenos.',
     category: 'qualidade',
+    level: 'n5',
+  },
+  {
+    id: 'kanji-ooi',
+    char: '多',
+    meaningPt: 'Muito / muitos',
+    onyomi: 'タ (ta)',
+    kunyomi: 'おお・い (ooi)',
+    exampleWord: { jp: '多い', kana: 'おおい', romaji: 'ooi', pt: 'Muito / muitos (quantidade)' },
+    mnemonic: 'Duas luas (夕) empilhadas uma sobre a outra: noite sobre noite, MUITAS noites. É quantidade grande — e 多分 (tabun) é o "provavelmente" do dia a dia.',
+    category: 'qualidade',
+    level: 'n5',
+  },
+  {
+    id: 'kanji-sukunai',
+    char: '少',
+    meaningPt: 'Pouco / poucos',
+    onyomi: 'ショウ (shou)',
+    kunyomi: 'すく・ない、すこ・し (sukunai, sukoshi)',
+    exampleWord: { jp: '少ない', kana: 'すくない', romaji: 'sukunai', pt: 'Pouco / poucos (quantidade)' },
+    mnemonic: 'É o pequeno (小) com um traço cortando um pedaço fora: ficou ainda menor, POUCO. Par de 多い (ooi, muitos). E 少し (sukoshi) é "um pouquinho".',
+    category: 'qualidade',
+    level: 'n5',
   },
   {
     id: 'kanji-takai',
@@ -882,6 +1150,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '高い', kana: 'たかい', romaji: 'takai', pt: 'Alto / caro' },
     mnemonic: 'Uma torre com telhado e vários andares empilhados, subindo até o céu: ALTO. E preço alto também é takai: caro!',
     category: 'qualidade',
+    level: 'n5',
   },
   {
     id: 'kanji-yasui',
@@ -892,6 +1161,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '安い', kana: 'やすい', romaji: 'yasui', pt: 'Barato' },
     mnemonic: 'Uma mulher (女) segura sob o telhado de casa (宀), tranquila: 安心 (anshin) é tranquilidade. E preço tranquilo para o bolso é BARATO: yasui.',
     category: 'qualidade',
+    level: 'n5',
   },
   {
     id: 'kanji-atarashii',
@@ -902,6 +1172,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '新しい', kana: 'あたらしい', romaji: 'atarashii', pt: 'Novo' },
     mnemonic: 'Um machado (斤) cortando uma árvore (木) em pé: madeira recém-cortada, cheirando a NOVO. É o shin de 新聞 (shinbun), o jornal — notícias novinhas.',
     category: 'qualidade',
+    level: 'n5',
   },
   {
     id: 'kanji-furui',
@@ -912,6 +1183,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '古い', kana: 'ふるい', romaji: 'furui', pt: 'Velho / antigo (para coisas)' },
     mnemonic: 'Dez (十) bocas (口) contando histórias de gerações passadas: coisa VELHA, antiga. Para pessoas idosas, não use furui!',
     category: 'qualidade',
+    level: 'n5',
   },
   {
     id: 'kanji-nagai',
@@ -922,6 +1194,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '長い', kana: 'ながい', romaji: 'nagai', pt: 'Longo / comprido' },
     mnemonic: 'Um cabelo bem LONGO escorrendo pelas costas, com mechas onduladas: comprido. O onyomi chou é o "chefe" de 社長 (shachou), o presidente da empresa.',
     category: 'qualidade',
+    level: 'n5',
   },
   {
     id: 'kanji-shiro',
@@ -932,6 +1205,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '白い', kana: 'しろい', romaji: 'shiroi', pt: 'Branco' },
     mnemonic: 'O sol (日) com um raio escapando pelo topo, brilhando tanto que fica BRANCO de luz.',
     category: 'qualidade',
+    level: 'n5',
   },
   {
     id: 'kanji-kuro',
@@ -942,6 +1216,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '黒い', kana: 'くろい', romaji: 'kuroi', pt: 'Preto' },
     mnemonic: 'Fogo (灬) queimando embaixo e soltando fumaça que tinge tudo de PRETO, como fuligem.',
     category: 'qualidade',
+    level: 'extra',
   },
   {
     id: 'kanji-aka',
@@ -952,6 +1227,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '赤い', kana: 'あかい', romaji: 'akai', pt: 'Vermelho' },
     mnemonic: 'Terra (土) sobre o fogo (灬): a brasa acesa, VERMELHA de tão quente.',
     category: 'qualidade',
+    level: 'extra',
   },
   {
     id: 'kanji-ao',
@@ -962,6 +1238,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '青い', kana: 'あおい', romaji: 'aoi', pt: 'Azul' },
     mnemonic: 'O céu AZUL sobre a lua (月) que já aparece no fim da tarde. Curiosidade: o semáforo "verde" no Japão também é chamado de ao!',
     category: 'qualidade',
+    level: 'extra',
   },
   {
     id: 'kanji-den',
@@ -972,6 +1249,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '電車', kana: 'でんしゃ', romaji: 'densha', pt: 'Trem (elétrico)' },
     mnemonic: 'Chuva (雨) com um relâmpago zigzagueando embaixo: ELETRICIDADE pura. Com 車 (veículo) vira 電車 (densha), o trem; com 話 (fala), 電話 (denwa), o telefone.',
     category: 'qualidade',
+    level: 'n5',
   },
   {
     id: 'kanji-kuruma',
@@ -982,6 +1260,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '車', kana: 'くるま', romaji: 'kuruma', pt: 'Carro' },
     mnemonic: 'Um carro visto de cima: o eixo no meio e as rodas dos dois lados. Sozinho é kuruma (carro); em 電車 (densha) é o veículo do trem.',
     category: 'qualidade',
+    level: 'n5',
   },
   {
     id: 'kanji-te',
@@ -992,6 +1271,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '手', kana: 'て', romaji: 'te', pt: 'Mão' },
     mnemonic: 'Uma MÃO de perfil, com os dedos esticados para cima e o pulso embaixo, pronta para pegar.',
     category: 'pessoa',
+    level: 'n5',
   },
   {
     id: 'kanji-ashi',
@@ -1002,6 +1282,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '足', kana: 'あし', romaji: 'ashi', pt: 'Pé / perna' },
     mnemonic: 'Uma boca (口) sobre o radical de parar (止): o PÉ que pisa e para no chão. O mesmo ashi serve para pé e perna inteira!',
     category: 'pessoa',
+    level: 'n5',
   },
   {
     id: 'kanji-me',
@@ -1012,6 +1293,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '目', kana: 'め', romaji: 'me', pt: 'Olho' },
     mnemonic: 'Um OLHO desenhado em pé: a pálpebra em volta e duas linhas da íris no meio. É o mesmo olho que aparece em 見る (miru, ver).',
     category: 'pessoa',
+    level: 'n5',
   },
   {
     id: 'kanji-mimi',
@@ -1022,6 +1304,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '耳', kana: 'みみ', romaji: 'mimi', pt: 'Orelha / ouvido' },
     mnemonic: 'Uma ORELHA de perfil, com as dobrinhas internas desenhadas em linhas. É a mesma orelha escondida em 聞く (kiku, ouvir).',
     category: 'pessoa',
+    level: 'n5',
   },
   {
     id: 'kanji-kuchi',
@@ -1032,6 +1315,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '口', kana: 'くち', romaji: 'kuchi', pt: 'Boca' },
     mnemonic: 'Uma BOCA bem aberta, quadradinha, pronta para falar e comer. Como "boca" de lugar, aparece em 入口 (iriguchi, entrada) e 出口 (deguchi, saída).',
     category: 'pessoa',
+    level: 'n5',
   },
   {
     id: 'kanji-chikara',
@@ -1042,6 +1326,7 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '力', kana: 'ちから', romaji: 'chikara', pt: 'Força' },
     mnemonic: 'Um braço flexionado mostrando o músculo, ou um arado rasgando a terra: FORÇA bruta em dois traços.',
     category: 'qualidade',
+    level: 'extra',
   },
   {
     id: 'kanji-aida',
@@ -1052,6 +1337,96 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '時間', kana: 'じかん', romaji: 'jikan', pt: 'Tempo / horas' },
     mnemonic: 'O sol (日) espiando pela fresta ENTRE as duas folhas de um portão (門): o espaço e o intervalo entre as coisas. Em 時間 (jikan), é o intervalo do relógio: o tempo.',
     category: 'qualidade',
+    level: 'n5',
+  },
+  // Posições e direções
+  {
+    id: 'kanji-ue',
+    char: '上',
+    meaningPt: 'Em cima / sobre',
+    onyomi: 'ジョウ (jou)',
+    kunyomi: 'うえ、あ・がる、のぼ・る (ue, agaru, noboru)',
+    exampleWord: { jp: '上', kana: 'うえ', romaji: 'ue', pt: 'Em cima / sobre' },
+    mnemonic: 'A linha do chão com uma marquinha bem ACIMA dela: em cima. Par do 下 (shita, embaixo). O onyomi jou aparece em 上手 (jouzu, habilidoso — quem está "por cima" no assunto).',
+    category: 'posicao',
+    level: 'n5',
+  },
+  {
+    id: 'kanji-shita',
+    char: '下',
+    meaningPt: 'Embaixo / abaixo',
+    onyomi: 'カ・ゲ (ka, ge)',
+    kunyomi: 'した、さ・がる、くだ・さい (shita, sagaru, kudasai)',
+    exampleWord: { jp: '下', kana: 'した', romaji: 'shita', pt: 'Embaixo / abaixo' },
+    mnemonic: 'A linha do chão com a marquinha pendurada ABAIXO dela: embaixo, o contrário de 上 (ue). É também o kuda de ください (kudasai, por favor) — pedir que algo "desça" até você.',
+    category: 'posicao',
+    level: 'n5',
+  },
+  {
+    id: 'kanji-naka',
+    char: '中',
+    meaningPt: 'Dentro / meio',
+    onyomi: 'チュウ (chuu)',
+    kunyomi: 'なか (naka)',
+    exampleWord: { jp: '中', kana: 'なか', romaji: 'naka', pt: 'Dentro / meio' },
+    mnemonic: 'Uma flecha atravessando bem o CENTRO de uma caixa: o meio, o dentro. É o chuu de 中国 (chuugoku, China — o país do meio) e de 中学校 (chuugakkou, escola ginasial).',
+    category: 'posicao',
+    level: 'n5',
+  },
+  {
+    id: 'kanji-soto',
+    char: '外',
+    meaningPt: 'Fora / lado de fora',
+    onyomi: 'ガイ・ゲ (gai, ge)',
+    kunyomi: 'そと (soto)',
+    exampleWord: { jp: '外', kana: 'そと', romaji: 'soto', pt: 'Fora / lado de fora' },
+    mnemonic: 'A lua (夕) do lado de fora da portinha, ao relento: FORA, o contrário de 中 (naka, dentro). Em 外国 (gaikoku) é o país de fora, o exterior.',
+    category: 'posicao',
+    level: 'n5',
+  },
+  {
+    id: 'kanji-migi',
+    char: '右',
+    meaningPt: 'Direita',
+    onyomi: 'ウ・ユウ (u, yuu)',
+    kunyomi: 'みぎ (migi)',
+    exampleWord: { jp: '右', kana: 'みぎ', romaji: 'migi', pt: 'Direita' },
+    mnemonic: 'A mão direita levando a comida até a boca (口): o kanji da DIREITA termina em boca. Guarde o par: direita tem boca (右), esquerda tem ferramenta (左).',
+    category: 'posicao',
+    level: 'n5',
+  },
+  {
+    id: 'kanji-hidari',
+    char: '左',
+    meaningPt: 'Esquerda',
+    onyomi: 'サ (sa)',
+    kunyomi: 'ひだり (hidari)',
+    exampleWord: { jp: '左', kana: 'ひだり', romaji: 'hidari', pt: 'Esquerda' },
+    mnemonic: 'A mão esquerda segurando a ferramenta de trabalho (工): o kanji da ESQUERDA termina em ferramenta. Par do 右 (migi, direita), que termina em boca.',
+    category: 'posicao',
+    level: 'n5',
+  },
+  {
+    id: 'kanji-minami',
+    char: '南',
+    meaningPt: 'Sul',
+    onyomi: 'ナン (nan)',
+    kunyomi: 'みなみ (minami)',
+    exampleWord: { jp: '南', kana: 'みなみ', romaji: 'minami', pt: 'Sul' },
+    mnemonic: 'Uma plantinha dentro de uma casinha, crescendo voltada para onde bate o sol o dia todo no hemisfério norte: o SUL.',
+    category: 'posicao',
+    level: 'n5',
+  },
+  {
+    id: 'kanji-kita',
+    char: '北',
+    meaningPt: 'Norte',
+    onyomi: 'ホク (hoku)',
+    kunyomi: 'きた (kita)',
+    exampleWord: { jp: '北', kana: 'きた', romaji: 'kita', pt: 'Norte' },
+    mnemonic: 'Duas pessoas de costas uma para a outra, fugindo do vento gelado que vem do NORTE. É o hoku de 北海道 (hokkaidou), a ilha gelada do norte do Japão.',
+    category: 'posicao',
+    level: 'n5',
   },
   {
     id: 'kanji-higashi',
@@ -1061,7 +1436,8 @@ export const KANJI_LIST: KanjiCharacter[] = [
     kunyomi: 'ひがし (higashi)',
     exampleWord: { jp: '東', kana: 'ひがし', romaji: 'higashi', pt: 'Leste' },
     mnemonic: 'O sol (日) nascendo atrás de uma árvore (木): o sol nasce no LESTE. É o tou de 東京 (Toukyou), a capital do leste!',
-    category: 'qualidade',
+    category: 'posicao',
+    level: 'n5',
   },
   {
     id: 'kanji-nishi',
@@ -1071,7 +1447,8 @@ export const KANJI_LIST: KanjiCharacter[] = [
     kunyomi: 'にし (nishi)',
     exampleWord: { jp: '西', kana: 'にし', romaji: 'nishi', pt: 'Oeste' },
     mnemonic: 'Um pássaro voltando ao ninho no fim do dia, quando o sol se põe no OESTE.',
-    category: 'qualidade',
+    category: 'posicao',
+    level: 'n5',
   },
 ];
 

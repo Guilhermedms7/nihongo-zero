@@ -66,8 +66,31 @@ describe('sanitizeProgress', () => {
     expect(result!.xp).toBe(0);
     expect(result!.streakDays).toBe(0);
     expect(result!.lastStudyDate).toBeNull();
-    expect(result!.romajiMode).toBe('always');
+    expect(result!.romajiMode).toBe('smart'); // novo padrão p/ valor inválido
     expect(result!.dailyReviewGoal).toBe(10);
+  });
+
+  it('novo usuário começa no romaji Inteligente; preferência salva é mantida', () => {
+    expect(createDefaultProgress().romajiMode).toBe('smart');
+    const base = {
+      completedLessons: [],
+      masteredKana: [],
+    };
+    expect(sanitizeProgress({ ...base, romajiMode: 'always' })!.romajiMode).toBe('always');
+    expect(sanitizeProgress({ ...base, romajiMode: 'never' })!.romajiMode).toBe('never');
+    expect(sanitizeProgress({ ...base })!.romajiMode).toBe('smart');
+  });
+
+  it('migra progresso sem newCardsToday e sanitiza o campo quando presente', () => {
+    const base = { completedLessons: [], masteredKana: [] };
+    expect(sanitizeProgress(base)!.newCardsToday).toBeNull();
+    expect(
+      sanitizeProgress({ ...base, newCardsToday: { date: '2026-12-28', count: 5 } })!
+        .newCardsToday
+    ).toEqual({ date: '2026-12-28', count: 5 });
+    expect(
+      sanitizeProgress({ ...base, newCardsToday: { date: 'lixo', count: 5 } })!.newCardsToday
+    ).toBeNull();
   });
 
   it('retorna null para lixo', () => {

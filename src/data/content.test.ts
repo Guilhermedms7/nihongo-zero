@@ -106,6 +106,10 @@ describe('exercícios e diálogos', () => {
             expect(blockIds.has(id), `${ex.id} ordem cita bloco inexistente ${id}`).toBe(true);
           }
           expect(ex.correctOrderIds.length).toBeGreaterThanOrEqual(2);
+        } else if (ex.type === 'typing') {
+          expect(ex.acceptedAnswers.length, `${ex.id} sem respostas aceitas`).toBeGreaterThan(0);
+          expect(ex.answerJp.length).toBeGreaterThan(0);
+          expect(ex.answerRomaji.length).toBeGreaterThan(0);
         } else {
           const correct = ex.options.filter((o) => o.isCorrect);
           expect(correct, `${ex.id} deve ter 1 opção correta`).toHaveLength(1);
@@ -232,6 +236,8 @@ describe('áudio sem kanji (TTS sem voz japonesa não lê kanji)', () => {
           if (ex.type === 'block-builder') {
             audioTexts.push([ex.id, ex.fullJp]);
             ex.availableBlocks.forEach((b) => audioTexts.push([b.id, b.jp]));
+          } else if (ex.type === 'typing') {
+            audioTexts.push([ex.id, ex.answerJp]);
           } else {
             if (ex.audioText) audioTexts.push([ex.id, ex.audioText]);
             ex.options.forEach((o) => {

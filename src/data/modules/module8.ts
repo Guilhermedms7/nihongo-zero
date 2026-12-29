@@ -25,17 +25,11 @@ export const MODULE_8: Module = {
           id: 'm8-l1-s1',
           type: 'theory',
           title: 'A Forma て: A Chave dos Pedidos',
-          subtitle: 'Troque o ます por て e cole o ください que você já sabe',
+          subtitle: 'A forma て de cada verbo + o ください que você já sabe',
           paragraphs: [
             'Você já pede coisas desde o Módulo 3: コーヒーください (koohii kudasai = café, por favor). Agora o próximo nível: pedir para alguém FAZER algo. A fórmula é [verbo na forma て] + ください: みてください (mite kudasai = olhe, por favor), おしえてください (oshiete kudasai = ensine/me diga, por favor).',
-            'A forma て dos verbos que você conhece: たべます→たべて (tabete), のみます→のんで (nonde), みます→みて (mite), おしえます→おしえて (oshiete). Repare: verbos terminados em 〜べます/〜みます viram 〜べて/〜んで. Por enquanto, decore essas quatro como blocos — o padrão completo vem com mais verbos.',
-            'E para contar itens no café, o japonês usa contadores: ひとつ (hitotsu = um item), ふたつ (futatsu = dois), みっつ (mittsu = três), よっつ (yottsu = quatro). A frase completa do café: コーヒーを ふたつ ください (Koohii o futatsu kudasai = Dois cafés, por favor) — com o を do Módulo 4!',
-            'Para perguntar o preço: いくら です か？ (Ikura desu ka? = Quanto custa?) — a pergunta que fecha qualquer compra.',
+            'A forma て não se decide só pelo final do ます: quem manda é o grupo do verbo, que aparece na forma de dicionário dele (essa forma você conhece com calma no Módulo 14; aqui, cada forma て chega apresentada prontinha). Verbos como たべる (taberu = comer), みる (miru = ver) e おしえる (oshieru = ensinar) são do grupo que troca o る final por て: たべます→たべて, みます→みて, おしえます→おしえて. Já のむ (nomu = beber) é de outro grupo: verbos de dicionário terminados em む — e também em ぶ e ぬ — fazem a forma て em んで: のみます→のんで. É por isso que みます vira みて e のみます vira のんで, mesmo os dois terminando em みます: o grupo é diferente. Nos exercícios, só cobramos as formas apresentadas nesta lição; verbo novo sempre chega com a forma て dele.',
           ],
-          tipBox: {
-            title: 'すみません + pedido = educação máxima',
-            text: 'Comece com すみません (sumimasen = com licença) e termine com ください: すみません、おしえてください (Sumimasen, oshiete kudasai = Com licença, você pode me dizer?). Funciona em qualquer loja do Japão.',
-          },
           examples: [
             {
               jp: 'すみません、おしえてください。',
@@ -47,11 +41,6 @@ export const MODULE_8: Module = {
               romaji: 'Koohii o futatsu kudasai.',
               pt: 'Dois cafés, por favor.',
               literalPt: 'Café [objeto] dois-itens por-favor.',
-            },
-            {
-              jp: 'これは いくら です か？',
-              romaji: 'Kore wa ikura desu ka?',
-              pt: 'Quanto custa isto?',
             },
           ],
         },
@@ -71,6 +60,27 @@ export const MODULE_8: Module = {
           vocabIds: ['v-oshiemasu', 'v-hitotsu', 'v-futatsu', 'v-mittsu', 'v-yottsu', 'v-ikura'],
         },
         {
+          id: 'm8-l1-s1-parte2',
+          type: 'theory',
+          title: 'Continuando: A Forma て: A Chave dos Pedidos',
+          subtitle: 'Segunda parte, depois de conhecer as palavras da lição',
+          paragraphs: [
+            'E para contar itens no café, o japonês usa contadores: ひとつ (hitotsu = um item), ふたつ (futatsu = dois), みっつ (mittsu = três), よっつ (yottsu = quatro). A frase completa do café: コーヒーを ふたつ ください (Koohii o futatsu kudasai = Dois cafés, por favor) — com o を do Módulo 4!',
+            'Para perguntar o preço: いくら です か？ (Ikura desu ka? = Quanto custa?) — a pergunta que fecha qualquer compra.',
+          ],
+          tipBox: {
+            title: 'すみません + pedido = educação máxima',
+            text: 'Comece com すみません (sumimasen = com licença) e termine com ください: すみません、おしえてください (Sumimasen, oshiete kudasai = Com licença, você pode me dizer?). Funciona em qualquer loja do Japão.',
+          },
+          examples: [
+            {
+              jp: 'これは いくら です か？',
+              romaji: 'Kore wa ikura desu ka?',
+              pt: 'Quanto custa isto?',
+            },
+          ],
+        },
+        {
           id: 'm8-l1-s3',
           type: 'exercise',
           title: 'Forma て: のみます Vira...?',
@@ -78,36 +88,33 @@ export const MODULE_8: Module = {
             id: 'ex-m8-l1-1',
             type: 'multiple-choice',
             prompt: 'Qual é a forma て de のみます (nomimasu = beber), para pedir "beba, por favor"?',
-            highlightJp: 'のんでください',
-            highlightRomaji: 'nonde kudasai',
-            audioText: 'のんでください',
             options: [
               {
                 id: 'opt-nonde',
-                label: 'のんで (nonde)',
+                label: 'のんで',
                 jp: 'のんで',
                 romaji: 'nonde',
                 isCorrect: true,
-                feedback: 'Isso! のみます → のんで: o みます vira んで. のんでください = beba, por favor.',
+                feedback: 'Isso! のみます é do grupo do のむ (terminado em む): forma て em んで. のんでください = beba, por favor.',
               },
               {
                 id: 'opt-nomite',
-                label: 'のみて (nomite)',
+                label: 'のみて',
                 jp: 'のみて',
                 romaji: 'nomite',
                 isCorrect: false,
-                feedback: 'Quase! Verbos em 〜みます fazem a forma て em 〜んで: のんで, não のみて.',
+                feedback: 'Quase! のみて misturaria os grupos: のむ faz んで (のんで). Quem faz みて é みます (ver), do grupo do みる.',
               },
               {
                 id: 'opt-tabete',
-                label: 'たべて (tabete)',
+                label: 'たべて',
                 jp: 'たべて',
                 romaji: 'tabete',
                 isCorrect: false,
                 feedback: 'たべて é a forma て de たべます (comer). Para beber: のんで.',
               },
             ],
-            explanation: 'Forma て dos seus verbos: たべて (coma), のんで (beba), みて (olhe), おしえて (ensine/diga).',
+            explanation: 'Forma て por grupo: たべる・みる・おしえる trocam る por て (たべて・みて・おしえて); のむ, terminado em む, faz んで (のんで).',
           },
         },
         {
@@ -123,7 +130,7 @@ export const MODULE_8: Module = {
             options: [
               {
                 id: 'opt-mittsu',
-                label: 'Três cafés (みっつ)',
+                label: 'Três cafés',
                 jp: 'みっつ',
                 romaji: 'mittsu',
                 isCorrect: true,
@@ -131,7 +138,7 @@ export const MODULE_8: Module = {
               },
               {
                 id: 'opt-futatsu',
-                label: 'Dois cafés (ふたつ)',
+                label: 'Dois cafés',
                 jp: 'ふたつ',
                 romaji: 'futatsu',
                 isCorrect: false,
@@ -139,7 +146,7 @@ export const MODULE_8: Module = {
               },
               {
                 id: 'opt-hitotsu',
-                label: 'Um café (ひとつ)',
+                label: 'Um café',
                 jp: 'ひとつ',
                 romaji: 'hitotsu',
                 isCorrect: false,
@@ -169,7 +176,7 @@ export const MODULE_8: Module = {
             fullJp: 'パン を ふたつ ください。いくら です か？',
             fullRomaji: 'Pan o futatsu kudasai. Ikura desu ka?',
             explanation:
-              'Pedido de café completo: item + を + contador + ください, e a pergunta do preço. Você já se vira numa padaria em Quioto!',
+              'Pedido de café completo: item + を + contador + ください, e a pergunta do preço. Você já se vira no café do Takashi e em qualquer padaria do bairro!',
           },
         },
         {
@@ -180,9 +187,6 @@ export const MODULE_8: Module = {
             id: 'ex-m8-l1-4',
             type: 'multiple-choice',
             prompt: 'Você quer que o atendente te diga onde fica o banheiro. Qual frase funciona?',
-            highlightJp: 'すみません、トイレ を おしえてください。',
-            highlightRomaji: 'Sumimasen, toire o oshiete kudasai.',
-            audioText: 'すみませんトイレをおしえてください',
             options: [
               {
                 id: 'opt-oshiete',
@@ -198,15 +202,15 @@ export const MODULE_8: Module = {
                 jp: 'みてください',
                 romaji: 'mite kudasai',
                 isCorrect: false,
-                feedback: 'みてください é "olhe, por favor" — você estaria pedindo para ele olhar o banheiro! Para informação: おしえてください.',
+                feedback: 'みてください é "olhe, por favor": você quer que ele te diga onde fica, não que ele olhe. Para informação: おしえてください.',
               },
               {
                 id: 'opt-tabete',
-                label: 'トイレ を たべてください',
-                jp: 'たべてください',
-                romaji: 'tabete kudasai',
+                label: 'すみません、トイレ を ください',
+                jp: 'トイレ を ください',
+                romaji: 'toire o kudasai',
                 isCorrect: false,
-                feedback: 'たべてください é "coma, por favor" — não coma o banheiro! Informação se pede com おしえてください.',
+                feedback: 'トイレをください soaria como pedir o banheiro como item! Informação se pede com おしえてください (me diga, por favor).',
               },
             ],
             explanation: 'おしえてください (oshiete kudasai) = "me diga/ensine, por favor". Com すみません na frente, abre qualquer porta.',
@@ -220,7 +224,7 @@ export const MODULE_8: Module = {
       order: 2,
       title: 'Posso? 〜てもいいですか',
       subtitle: 'Permissão com a forma て, mais だいじょうぶ e ちょっと',
-      estimatedMinutes: 9,
+      estimatedMinutes: 10,
       xpReward: 115,
       unlockedKanaIds: ['k-me', 'k-mo', 'k-ya', 'k-yu', 'k-yo'],
       unlockedVocabIds: ['v-daijoubu', 'v-chotto', 'v-matte', 'v-misete'],
@@ -233,13 +237,7 @@ export const MODULE_8: Module = {
           paragraphs: [
             'Com a forma て da lição anterior, você ganha outra fórmula poderosa: [verbo-て] + もいいですか (mo ii desu ka) = "posso fazer...?". Exemplos: みてもいいですか？ (Mite mo ii desu ka? = Posso olhar/ver?) たべてもいいですか？ (Tabete mo ii desu ka? = Posso comer?)',
             'Repare nas peças que você já conhece: も (também), いい (bom) e ですか (pergunta). Literalmente: "mesmo fazendo, é bom?" — ou seja, "posso?". Japonês é Lego até aqui!',
-            'A resposta educada para "tudo bem / sem problema" é だいじょうぶです (daijoubu desu). E ちょっと (chotto = um pouquinho) amacia qualquer pedido: ちょっとまってください (Chotto matte kudasai = Espere um pouquinho, por favor) — com まって, a forma て de まちます (esperar).',
-            'Para pedir para ver algo numa loja: みせてください (misete kudasai = mostre-me, por favor). これをみせてください (Kore o misete kudasai = Mostre-me isto, por favor) — reciclando o これ do Módulo 3!',
           ],
-          tipBox: {
-            title: 'O trio da loja',
-            text: 'みせてください (mostre-me) → いくらですか (quanto custa?) → これをください (este, por favor). Com essas três, você compra qualquer coisa no Japão.',
-          },
           examples: [
             {
               jp: 'みてもいいですか？',
@@ -248,14 +246,9 @@ export const MODULE_8: Module = {
               literalPt: 'Mesmo olhando, é bom?',
             },
             {
-              jp: 'ちょっと まってください。',
-              romaji: 'Chotto matte kudasai.',
-              pt: 'Espere um pouquinho, por favor.',
-            },
-            {
-              jp: 'これ を みせてください。',
-              romaji: 'Kore o misete kudasai.',
-              pt: 'Mostre-me isto, por favor.',
+              jp: 'たべてもいいですか？',
+              romaji: 'Tabete mo ii desu ka?',
+              pt: 'Posso comer?',
             },
           ],
         },
@@ -275,6 +268,27 @@ export const MODULE_8: Module = {
           vocabIds: ['v-daijoubu', 'v-chotto', 'v-matte', 'v-misete'],
         },
         {
+          id: 'm8-l2-s1-parte2',
+          type: 'theory',
+          title: 'Continuando: Permissão: Forma て + もいいですか',
+          subtitle: 'Segunda parte, depois de conhecer as palavras da lição',
+          paragraphs: [
+            'A resposta educada para "tudo bem / sem problema" é だいじょうぶです (daijoubu desu). E ちょっと (chotto = um pouquinho) amacia qualquer pedido: ちょっとまってください (Chotto matte kudasai = Espere um pouquinho, por favor) — com まって, a forma て de まちます (esperar).',
+            'Para pedir para ver algo numa loja: みせてください (misete kudasai = mostre-me, por favor). これをみせてください (Kore o misete kudasai = Mostre-me isto, por favor) — reciclando o これ do Módulo 3!',
+          ],
+          tipBox: {
+            title: 'O trio da loja',
+            text: 'みせてください (mostre-me) → いくらですか (quanto custa?) → これをください (este, por favor). Com essas três, você compra qualquer coisa no Japão.',
+          },
+          examples: [
+            {
+              jp: 'これ を みせてください。',
+              romaji: 'Kore o misete kudasai.',
+              pt: 'Mostre-me isto, por favor.',
+            },
+          ],
+        },
+        {
           id: 'm8-l2-s3',
           type: 'exercise',
           title: 'Posso Comer?',
@@ -282,13 +296,10 @@ export const MODULE_8: Module = {
             id: 'ex-m8-l2-1',
             type: 'multiple-choice',
             prompt: 'Como perguntar "Posso comer?" usando a fórmula de permissão?',
-            highlightJp: 'たべてもいいですか？',
-            highlightRomaji: 'Tabete mo ii desu ka?',
-            audioText: 'たべてもいいですか',
             options: [
               {
                 id: 'opt-tabete-mo',
-                label: 'たべてもいいですか？ (Tabete mo ii desu ka?)',
+                label: 'たべてもいいですか？',
                 jp: 'たべてもいいですか',
                 romaji: 'tabete mo ii desu ka',
                 isCorrect: true,
@@ -296,7 +307,7 @@ export const MODULE_8: Module = {
               },
               {
                 id: 'opt-tabete-kudasai',
-                label: 'たべてください (Tabete kudasai)',
+                label: 'たべてください',
                 jp: 'たべてください',
                 romaji: 'tabete kudasai',
                 isCorrect: false,
@@ -304,7 +315,7 @@ export const MODULE_8: Module = {
               },
               {
                 id: 'opt-tabemasu-ka',
-                label: 'たべますか？ (Tabemasu ka?)',
+                label: 'たべますか？',
                 jp: 'たべますか',
                 romaji: 'tabemasu ka',
                 isCorrect: false,
@@ -327,7 +338,7 @@ export const MODULE_8: Module = {
             options: [
               {
                 id: 'opt-daijoubu',
-                label: 'Sim, sem problema (だいじょうぶです)',
+                label: 'Sim, sem problema',
                 jp: 'だいじょうぶです',
                 romaji: 'daijoubu desu',
                 isCorrect: true,
@@ -335,7 +346,7 @@ export const MODULE_8: Module = {
               },
               {
                 id: 'opt-chotto',
-                label: 'Espere um pouquinho (ちょっとまってください)',
+                label: 'Espere um pouquinho',
                 jp: 'ちょっとまってください',
                 romaji: 'chotto matte kudasai',
                 isCorrect: false,
@@ -343,7 +354,7 @@ export const MODULE_8: Module = {
               },
               {
                 id: 'opt-iie',
-                label: 'Não, não pode (いいえ)',
+                label: 'Não, não pode',
                 jp: 'いいえ',
                 romaji: 'iie',
                 isCorrect: false,
@@ -360,18 +371,18 @@ export const MODULE_8: Module = {
           exercise: {
             id: 'ex-m8-l2-3',
             type: 'block-builder',
-            promptPt: 'Com licença, mostre-me isto, por favor.',
-            contextTip: 'Monte: [com licença] + [isto + を] + [mostre-me, por favor]:',
+            promptPt: 'Com licença, mostre-me isso (perto de você), por favor.',
+            contextTip: 'Monte: [com licença] + [isso + を] + [mostre-me, por favor]:',
             availableBlocks: [
               { id: 'b-misete', jp: 'みせてください。', romaji: 'misete kudasai.', ptHint: 'mostre-me, por favor' },
               { id: 'b-sumimasen', jp: 'すみません、', romaji: 'sumimasen,', ptHint: 'com licença' },
-              { id: 'b-kore-wo', jp: 'これ を', romaji: 'kore o', ptHint: 'isto (objeto)' },
-              { id: 'b-sore-wo', jp: 'それ を', romaji: 'sore o', ptHint: 'isso (perto de você)' },
+              { id: 'b-kore-wo', jp: 'それ を', romaji: 'sore o', ptHint: 'isso (perto de você)' },
+              { id: 'b-sore-wo', jp: 'これ を', romaji: 'kore o', ptHint: 'isto (perto de mim)' },
               { id: 'b-mite', jp: 'みてください。', romaji: 'mite kudasai.', ptHint: 'olhe, por favor' },
             ],
             correctOrderIds: ['b-sumimasen', 'b-kore-wo', 'b-misete'],
-            fullJp: 'すみません、これ を みせてください。',
-            fullRomaji: 'Sumimasen, kore o misete kudasai.',
+            fullJp: 'すみません、それ を みせてください。',
+            fullRomaji: 'Sumimasen, sore o misete kudasai.',
             explanation:
               'Frase de loja completa! みせて (mostre) é diferente de みて (olhe): quem mostra é o atendente, quem olha é você.',
           },
@@ -384,13 +395,10 @@ export const MODULE_8: Module = {
             id: 'ex-m8-l2-4',
             type: 'multiple-choice',
             prompt: 'Seu amigo está saindo e você precisa de um instante. O que dizer?',
-            highlightJp: 'ちょっと まってください！',
-            highlightRomaji: 'Chotto matte kudasai!',
-            audioText: 'ちょっとまってください',
             options: [
               {
                 id: 'opt-matte',
-                label: 'ちょっとまってください！ (Espere um pouquinho!)',
+                label: 'ちょっとまってください！',
                 jp: 'ちょっとまってください',
                 romaji: 'chotto matte kudasai',
                 isCorrect: true,
@@ -398,7 +406,7 @@ export const MODULE_8: Module = {
               },
               {
                 id: 'opt-ikimasu',
-                label: 'いきます！ (Vou!)',
+                label: 'いきます！',
                 jp: 'いきます',
                 romaji: 'ikimasu',
                 isCorrect: false,
@@ -406,7 +414,7 @@ export const MODULE_8: Module = {
               },
               {
                 id: 'opt-daijoubu',
-                label: 'だいじょうぶです (Tudo bem)',
+                label: 'だいじょうぶです',
                 jp: 'だいじょうぶです',
                 romaji: 'daijoubu desu',
                 isCorrect: false,
@@ -437,13 +445,7 @@ export const MODULE_8: Module = {
           paragraphs: [
             'Para dizer "quero fazer", troque o ます do verbo por たいです: いきます→いきたいです (ikitai desu = quero ir), たべます→たべたいです (tabetai desu = quero comer), みます→みたいです (mitai desu = quero ver). Com objeto, o を continua: すしをたべたいです (Sushi o tabetai desu = Quero comer sushi).',
             'E a negação do presente, que faltava no curso: troque ます por ません: いきません (ikimasen = não vou), たべません (tabemasen = não como). Você já conhecia a prima dela no passado: ませんでした (não fiz). Agora o trio está completo: ます (faço) ・ ません (não faço) ・ ました (fiz) ・ ませんでした (não fiz).',
-            'Juntando tudo com o que você já sabe: あした、えきへいきたいです (Ashita, eki e ikitai desu = Amanhã, quero ir à estação). きょうはがっこうへいきません (Kyou wa gakkou e ikimasen = Hoje não vou à escola).',
-            'Detalhe de uso: 〜たい fala da SUA vontade. Para perguntar a vontade dos outros, o japonês costuma usar outras formas — por enquanto, use たい para você e observe os nativos.',
           ],
-          tipBox: {
-            title: 'O mapa completo do verbo educado',
-            text: 'たべます (como) ・ たべません (não como) ・ たべました (comi) ・ たべませんでした (não comi) ・ たべたいです (quero comer) ・ たべてください (coma, por favor) ・ たべてもいいですか (posso comer?). Um verbo, sete superpoderes!',
-          },
           examples: [
             {
               jp: 'すし を たべたいです。',
@@ -454,11 +456,6 @@ export const MODULE_8: Module = {
               jp: 'きょう は がっこう へ いきません。',
               romaji: 'Kyou wa gakkou e ikimasen.',
               pt: 'Hoje não vou à escola.',
-            },
-            {
-              jp: 'あした、えいが を みたいです。',
-              romaji: 'Ashita, eiga o mitai desu.',
-              pt: 'Amanhã, quero ver um filme.',
             },
           ],
         },
@@ -478,6 +475,27 @@ export const MODULE_8: Module = {
           vocabIds: ['v-ikitai', 'v-tabetai', 'v-mitai', 'v-ikimasen', 'v-tabemasen'],
         },
         {
+          id: 'm8-l3-s1-parte2',
+          type: 'theory',
+          title: 'Continuando: Vontade com 〜たい, Negação com 〜ません',
+          subtitle: 'Segunda parte, depois de conhecer as palavras da lição',
+          paragraphs: [
+            'Juntando tudo com o que você já sabe: あした、えきへいきたいです (Ashita, eki e ikitai desu = Amanhã, quero ir à estação). きょうはがっこうへいきません (Kyou wa gakkou e ikimasen = Hoje não vou à escola).',
+            'Detalhe de uso: 〜たい fala da SUA vontade. Para perguntar a vontade dos outros, o japonês costuma usar outras formas — por enquanto, use たい para você e observe os nativos.',
+          ],
+          tipBox: {
+            title: 'O mapa completo do verbo educado',
+            text: 'たべます (como) ・ たべません (não como) ・ たべました (comi) ・ たべませんでした (não comi) ・ たべたいです (quero comer) ・ たべてください (coma, por favor) ・ たべてもいいですか (posso comer?). Um verbo, sete superpoderes!',
+          },
+          examples: [
+            {
+              jp: 'あした、えいが を みたいです。',
+              romaji: 'Ashita, eiga o mitai desu.',
+              pt: 'Amanhã, quero ver um filme.',
+            },
+          ],
+        },
+        {
           id: 'm8-l3-s3',
           type: 'exercise',
           title: 'Quero Ir!',
@@ -485,9 +503,6 @@ export const MODULE_8: Module = {
             id: 'ex-m8-l3-1',
             type: 'multiple-choice',
             prompt: 'Como dizer "Quero ir ao parque amanhã"?',
-            highlightJp: 'あした、こうえん へ いきたいです。',
-            highlightRomaji: 'Ashita, kouen e ikitai desu.',
-            audioText: 'あしたこうえんへいきたいです',
             options: [
               {
                 id: 'opt-ikitai',
@@ -530,7 +545,7 @@ export const MODULE_8: Module = {
             options: [
               {
                 id: 'opt-nao-come',
-                label: 'Eu não como sushi (たべません)',
+                label: 'Eu não como sushi',
                 jp: 'たべません',
                 romaji: 'tabemasen',
                 isCorrect: true,
@@ -538,7 +553,7 @@ export const MODULE_8: Module = {
               },
               {
                 id: 'opt-quer-comer',
-                label: 'Quero comer sushi (たべたいです)',
+                label: 'Quero comer sushi',
                 jp: 'たべたいです',
                 romaji: 'tabetai desu',
                 isCorrect: false,
@@ -546,7 +561,7 @@ export const MODULE_8: Module = {
               },
               {
                 id: 'opt-nao-comeu',
-                label: 'Não comi sushi (たべませんでした)',
+                label: 'Não comi sushi',
                 jp: 'たべませんでした',
                 romaji: 'tabemasen deshita',
                 isCorrect: false,
@@ -587,9 +602,6 @@ export const MODULE_8: Module = {
             id: 'ex-m8-l3-4',
             type: 'multiple-choice',
             prompt: 'Qual frase significa "Ontem, não fui à escola"?',
-            highlightJp: 'きのう、がっこう へ いきませんでした。',
-            highlightRomaji: 'Kinou, gakkou e ikimasen deshita.',
-            audioText: 'きのうがっこうへいきませんでした',
             options: [
               {
                 id: 'opt-ikimasen-deshita',
@@ -626,11 +638,11 @@ export const MODULE_8: Module = {
     id: 'diag-mod-8',
     title: 'No Café com a Yumi',
     settingDescription:
-      'Você e a Yumi entraram num café em Quioto. Peça, pergunte o preço, peça permissão e conte seus planos!',
+      'Sexta-feira depois da aula: você e a Yumi voltaram ao café do Takashi, perto da escola. Peça os cafés, pergunte o preço do pão e fechem o plano do fim de semana!',
     exchanges: [
       {
         id: 'd8-e1',
-        speakerName: 'Atendente',
+        speakerName: 'Takashi (Barista)',
         speakerAvatar: '🧑🏻‍🍳',
         npcJp: 'こんにちは！',
         npcRomaji: 'Konnichiwa!',
@@ -647,17 +659,25 @@ export const MODULE_8: Module = {
           },
           {
             id: 'd8-e1-c2',
-            jp: 'こんにちは！コーヒー を ふたつ たべたいです。',
-            romaji: 'Konnichiwa! Koohii o futatsu tabetai desu.',
-            pt: 'Olá! Quero comer dois cafés.',
+            jp: 'こんにちは！コーヒー を ふたつ みせてください。',
+            romaji: 'Konnichiwa! Koohii o futatsu misete kudasai.',
+            pt: 'Olá! Mostre-me dois cafés, por favor.',
             isCorrect: false,
-            feedback: 'Café a gente bebe (のみます), não come! E para pedir ao atendente: ください.',
+            feedback: 'みせてください é "mostre-me" — para pedir os cafés para beber: コーヒーをふたつください.',
+          },
+          {
+            id: 'd8-e1-c3',
+            jp: 'こんにちは！コーヒーをひとつください。',
+            romaji: 'Konnichiwa! Koohii o hitotsu kudasai.',
+            pt: 'Olá! Um café, por favor.',
+            isCorrect: false,
+            feedback: 'ひとつ é um só — e são dois cafés, o seu e o da Yumi: ふたつください.',
           },
         ],
       },
       {
         id: 'd8-e2',
-        speakerName: 'Atendente',
+        speakerName: 'Takashi (Barista)',
         speakerAvatar: '🧑🏻‍🍳',
         npcJp: 'はい！パン も あります。たべてもいいです。',
         npcRomaji: 'Hai! Pan mo arimasu. Tabete mo ii desu.',
@@ -680,6 +700,14 @@ export const MODULE_8: Module = {
             isCorrect: false,
             feedback: 'どこ pergunta onde. Para preço: いくらですか.',
           },
+          {
+            id: 'd8-e2-c3',
+            jp: 'パンをください。',
+            romaji: 'Pan o kudasai.',
+            pt: 'Pão, por favor.',
+            isCorrect: false,
+            feedback: 'Pedir antes de saber o preço é arriscado! Pergunte primeiro: パンはいくらですか？',
+          },
         ],
       },
       {
@@ -697,7 +725,7 @@ export const MODULE_8: Module = {
             romaji: 'Ashita wa doyoubi desu. Watashi mo mitai desu!',
             pt: 'Amanhã é sábado. Eu também quero ver!',
             isCorrect: true,
-            feedback: 'Brilhante! Dia da semana + も + たい: você fechou o curso conversando de verdade!',
+            feedback: 'Brilhante! Dia da semana + も + たい. Falta só combinar a hora do cinema!',
           },
           {
             id: 'd8-e3-c2',
@@ -706,6 +734,49 @@ export const MODULE_8: Module = {
             pt: 'Amanhã é sábado. Eu não vou.',
             isCorrect: false,
             feedback: 'Gramaticalmente certo, mas você recusou o cinema! Para topar: わたしもみたいです！',
+          },
+          {
+            id: 'd8-e3-c3',
+            jp: 'あしたはにちようびです。わたしもみたいです！',
+            romaji: 'Ashita wa nichiyoubi desu. Watashi mo mitai desu!',
+            pt: 'Amanhã é domingo. Eu também quero ver!',
+            isCorrect: false,
+            feedback: 'Hoje é sexta, então amanhã é sábado: どようび. Domingo é depois de amanhã!',
+          },
+        ],
+      },
+      {
+        id: 'd8-e4',
+        speakerName: 'Yumi',
+        speakerAvatar: '👩🏻‍🎓',
+        npcJp: 'なんじにみたいですか？',
+        npcRomaji: 'Nanji ni mitai desu ka?',
+        npcPt: 'A que horas você quer ver?',
+        promptPt: 'Falta só fechar o horário do cinema de amanhã (sábado). Diga que quer ver às nove da noite:',
+        choices: [
+          {
+            id: 'd8-e4-c1',
+            jp: 'あした、よるくじにみたいです！',
+            romaji: 'Ashita, yoru kuji ni mitai desu!',
+            pt: 'Amanhã, quero ver às nove da noite!',
+            isCorrect: true,
+            feedback: 'Plano fechado: cinema no sábado às nove da noite! Café tomado, pão precificado e fim de semana combinado.',
+          },
+          {
+            id: 'd8-e4-c2',
+            jp: 'あした、あさくじにみたいです！',
+            romaji: 'Ashita, asa kuji ni mitai desu!',
+            pt: 'Amanhã, quero ver às nove da manhã!',
+            isCorrect: false,
+            feedback: 'Nove da manhã é cedo para cinema! O combinado era à noite: よるくじ.',
+          },
+          {
+            id: 'd8-e4-c3',
+            jp: 'きのう、よるくじにみたいです！',
+            romaji: 'Kinou, yoru kuji ni mitai desu!',
+            pt: 'Ontem, quero ver às nove da noite!',
+            isCorrect: false,
+            feedback: 'Ontem já passou! O cinema é amanhã, sábado: あした、よるくじにみたいです！',
           },
         ],
       },

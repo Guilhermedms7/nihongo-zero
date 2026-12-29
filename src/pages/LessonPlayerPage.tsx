@@ -175,8 +175,8 @@ export const LessonPlayerPage: React.FC = () => {
             ? Math.round((firstTry / examExercises.length) * 100)
             : 0;
           return (
-            <div className="rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 p-4 text-left space-y-2">
-              <span className="text-xs font-bold text-indigo-700 dark:text-indigo-300 uppercase">
+            <div className="rounded-2xl bg-sakura-50 dark:bg-sakura-950/40 border border-sakura-200 dark:border-sakura-800 p-4 text-left space-y-2">
+              <span className="text-xs font-bold text-sakura-700 dark:text-sakura-300 uppercase">
                 {lesson.exam.title} — placar da primeira tentativa
               </span>
               <p className="text-2xl font-extrabold text-slate-900 dark:text-white">
@@ -204,7 +204,7 @@ export const LessonPlayerPage: React.FC = () => {
           {isLastLessonOfModule ? (
             <Link
               to={`/dialogo/${moduleObj.id}`}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition-all"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-sakura-600 hover:bg-sakura-700 text-white font-bold text-sm shadow-sm transition-all"
             >
               <MessageCircle size={18} />
               <span>
@@ -354,7 +354,7 @@ export const LessonPlayerPage: React.FC = () => {
                       <div>
                         <JapaneseText jp={ex.jp} romaji={ex.romaji} pt={ex.pt} size="md" />
                         {ex.literalPt && (
-                          <p className="text-xs text-indigo-600 dark:text-indigo-400 mt-1">
+                          <p className="text-xs text-sakura-600 dark:text-sakura-400 mt-1">
                             🧱 Ordem literal: &ldquo;{ex.literalPt}&rdquo;
                           </p>
                         )}

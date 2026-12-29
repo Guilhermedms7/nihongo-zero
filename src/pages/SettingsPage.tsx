@@ -172,7 +172,7 @@ export const SettingsPage: React.FC = () => {
         <div className="flex items-center justify-between gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
           <div className="flex items-center gap-3">
             {progress.theme === 'dark' ? (
-              <Moon size={20} className="text-indigo-400" />
+              <Moon size={20} className="text-sakura-400" />
             ) : (
               <Sun size={20} className="text-amber-500" />
             )}

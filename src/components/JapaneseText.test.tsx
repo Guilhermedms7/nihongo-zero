@@ -9,7 +9,7 @@ beforeEach(() => localStorage.clear());
 function renderWithMode(romajiMode: string, masteredKana: string[] = ['あ']) {
   localStorage.setItem(
     'nihongo_zero_progress_v1',
-    JSON.stringify({ completedLessons: [], masteredKana, romajiMode })
+    JSON.stringify({ completedLessons: [], masteredKana, romajiMode, romajiModeChosen: true })
   );
   return render(
     <ProgressProvider>

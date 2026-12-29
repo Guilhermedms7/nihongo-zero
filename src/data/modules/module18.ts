@@ -541,7 +541,7 @@ export const MODULE_18: Module = {
               },
               {
                 id: 'opt-recebi-ajuda',
-                label: 'Eu ajudei meu amigo e ele me agradeceu',
+                label: 'Recebi a ajuda do meu amigo',
                 jp: 'ともだち に てつだってもらいました',
                 romaji: 'tomodachi ni tetsudatte moraimashita',
                 isCorrect: false,

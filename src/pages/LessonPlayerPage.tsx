@@ -37,6 +37,7 @@ export const LessonPlayerPage: React.FC = () => {
 
   const [stepIndex, setStepIndex] = useState(0);
   const [solvedExerciseIds, setSolvedExerciseIds] = useState<Set<string>>(() => new Set());
+  const [exerciseMistakes, setExerciseMistakes] = useState<Record<string, number>>({});
   const [finishedStats, setFinishedStats] = useState<{
     xpGained: number;
     newlyUnlockedKana: string[];
@@ -45,6 +46,7 @@ export const LessonPlayerPage: React.FC = () => {
   useEffect(() => {
     setStepIndex(0);
     setSolvedExerciseIds(new Set());
+    setExerciseMistakes({});
     setFinishedStats(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [lessonId]);
@@ -85,7 +87,8 @@ export const LessonPlayerPage: React.FC = () => {
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
-      const result = completeLesson(lesson.id);
+      const totalMistakes = Object.values(exerciseMistakes).reduce((a, b) => a + b, 0);
+      const result = completeLesson(lesson.id, totalMistakes);
       setFinishedStats(result);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -375,9 +378,10 @@ export const LessonPlayerPage: React.FC = () => {
                 audioText={currentStep.exercise.audioText}
                 options={currentStep.exercise.options}
                 explanation={currentStep.exercise.explanation}
-                onSolved={() => {
+                onSolved={(mistakes) => {
                   if (currentExerciseId) {
                     setSolvedExerciseIds((prev) => new Set(prev).add(currentExerciseId));
+                    setExerciseMistakes((prev) => ({ ...prev, [currentExerciseId]: mistakes }));
                   }
                 }}
               />
@@ -395,9 +399,10 @@ export const LessonPlayerPage: React.FC = () => {
                 answerPt={currentStep.exercise.answerPt}
                 hint={currentStep.exercise.hint}
                 explanation={currentStep.exercise.explanation}
-                onSolved={() => {
+                onSolved={(mistakes) => {
                   if (currentExerciseId) {
                     setSolvedExerciseIds((prev) => new Set(prev).add(currentExerciseId));
+                    setExerciseMistakes((prev) => ({ ...prev, [currentExerciseId]: mistakes }));
                   }
                 }}
               />
@@ -413,9 +418,10 @@ export const LessonPlayerPage: React.FC = () => {
                 fullJp={currentStep.exercise.fullJp}
                 fullRomaji={currentStep.exercise.fullRomaji}
                 explanation={currentStep.exercise.explanation}
-                onSolved={() => {
+                onSolved={(mistakes) => {
                   if (currentExerciseId) {
                     setSolvedExerciseIds((prev) => new Set(prev).add(currentExerciseId));
+                    setExerciseMistakes((prev) => ({ ...prev, [currentExerciseId]: mistakes }));
                   }
                 }}
               />

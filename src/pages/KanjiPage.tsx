@@ -3,6 +3,7 @@ import { Check, Volume2, X } from 'lucide-react';
 import { KANJI_LIST, KanjiCharacter } from '../data/kanjiData';
 import { AudioButtons } from '../components/AudioButtons';
 import { ttsService } from '../services/ttsService';
+import { useProgress } from '../context/ProgressContext';
 
 const CATEGORIES: { key: KanjiCharacter['category'] | 'all'; label: string }[] = [
   { key: 'all', label: 'Todos' },
@@ -92,6 +93,9 @@ const LevelBadge: React.FC<{ level: KanjiCharacter['level']; className?: string 
 );
 
 export const KanjiPage: React.FC = () => {
+  const { progress } = useProgress();
+  const hideRomaji = progress.romajiMode === 'never';
+  const stripRomaji = (reading: string) => hideRomaji ? reading.replace(/\s*\([^)]*\)/g, '') : reading;
   const [category, setCategory] = useState<KanjiCharacter['category'] | 'all'>('all');
   const [level, setLevel] = useState<LevelFilter>('all');
   const [selected, setSelected] = useState<KanjiCharacter | null>(null);
@@ -275,8 +279,8 @@ export const KanjiPage: React.FC = () => {
               >
                 {quizCorrect ? 'Isso! ' : 'Não foi dessa vez. '}
                 <span className="font-jp">{quiz.kanji.exampleWord.jp}</span> lê-se{' '}
-                <span className="font-jp">{quiz.kanji.exampleWord.kana}</span> (
-                {quiz.kanji.exampleWord.romaji}) — {quiz.kanji.exampleWord.pt}. O kanji{' '}
+                <span className="font-jp">{quiz.kanji.exampleWord.kana}</span>
+                {hideRomaji ? '' : ` (${quiz.kanji.exampleWord.romaji})`} — {quiz.kanji.exampleWord.pt}. O kanji{' '}
                 <span className="font-jp">{quiz.kanji.char}</span> significa{' '}
                 {quiz.kanji.meaningPt.toLowerCase()}.
               </p>
@@ -316,11 +320,11 @@ export const KanjiPage: React.FC = () => {
             <div className="space-y-2 text-sm">
               <p>
                 <span className="font-bold text-slate-700 dark:text-slate-200">On'yomi:</span>{' '}
-                <span className="font-jp">{selected.onyomi}</span>
+                <span className="font-jp">{stripRomaji(selected.onyomi)}</span>
               </p>
               <p>
                 <span className="font-bold text-slate-700 dark:text-slate-200">Kun'yomi:</span>{' '}
-                <span className="font-jp">{selected.kunyomi}</span>
+                <span className="font-jp">{stripRomaji(selected.kunyomi)}</span>
               </p>
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="font-bold text-slate-700 dark:text-slate-200">Exemplo:</span>
@@ -328,9 +332,11 @@ export const KanjiPage: React.FC = () => {
                 <span className="font-jp text-sm text-slate-500 dark:text-slate-400">
                   ({selected.exampleWord.kana})
                 </span>
-                <span className="text-sakura-600 dark:text-sakura-400 font-bold">
-                  {selected.exampleWord.romaji}
-                </span>
+                {!hideRomaji && (
+                  <span className="text-sakura-600 dark:text-sakura-400 font-bold">
+                    {selected.exampleWord.romaji}
+                  </span>
+                )}
                 <span className="text-slate-600 dark:text-slate-300">
                   — {selected.exampleWord.pt}
                 </span>
@@ -374,7 +380,7 @@ export const KanjiPage: React.FC = () => {
                 {kanji.meaningPt}
               </span>
               <span className="font-jp text-xs text-slate-500 dark:text-slate-400">
-                {kanji.exampleWord.jp} ({kanji.exampleWord.romaji})
+                {kanji.exampleWord.jp}{hideRomaji ? '' : ` (${kanji.exampleWord.romaji})`}
               </span>
             </button>
           ))}

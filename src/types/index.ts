@@ -250,6 +250,8 @@ export interface UserProgress {
   streakDays: number;
   lastStudyDate: string | null; // YYYY-MM-DD no fuso local
   romajiMode: RomajiMode;
+  /** True quando o modo foi escolhido pelo usuário (migração do padrão antigo). */
+  romajiModeChosen?: boolean;
   theme: ThemeMode;
   reviewedFlashcardsCount: number;
   /** Estado SRS por id de flashcard (ex.: 'fc-kana-h-a', 'fc-vocab-v-eki'). */

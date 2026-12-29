@@ -16,7 +16,7 @@ interface QuizExerciseProps {
   audioText?: string;
   options: ChoiceOption[];
   explanation: string;
-  onSolved: () => void;
+  onSolved: (mistakes: number) => void;
 }
 
 export const QuizExercise: React.FC<QuizExerciseProps> = ({
@@ -40,10 +40,14 @@ export const QuizExercise: React.FC<QuizExerciseProps> = ({
   );
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
   const [solved, setSolved] = useState(false);
+  const [wrongAttempts, setWrongAttempts] = useState(0);
+  const [triedWrongIds, setTriedWrongIds] = useState<Set<string>>(new Set());
 
   useEffect(() => {
     setSelectedOptionId(null);
     setSolved(false);
+    setWrongAttempts(0);
+    setTriedWrongIds(new Set());
     if (mode === 'audio-listen' && audioText) {
       // Reproduz suavemente ao entrar no exercício de escuta
       const timer = window.setTimeout(() => {
@@ -63,7 +67,10 @@ export const QuizExercise: React.FC<QuizExerciseProps> = ({
     }
     if (opt.isCorrect) {
       setSolved(true);
-      onSolved();
+      onSolved(wrongAttempts);
+    } else if (!triedWrongIds.has(opt.id)) {
+      setWrongAttempts((n) => n + 1);
+      setTriedWrongIds((prev) => new Set(prev).add(opt.id));
     }
   };
 
@@ -114,7 +121,7 @@ export const QuizExercise: React.FC<QuizExerciseProps> = ({
         {displayOptions.map((opt) => {
           const isSelected = selectedOptionId === opt.id;
           const showRomaji =
-            opt.jp && opt.romaji && progress.romajiMode !== 'never'
+            opt.jp && opt.romaji && progress.romajiMode !== 'never' && (mode !== 'audio-listen' || solved)
               ? shouldDisplayRomaji(opt.jp, progress.romajiMode, progress.masteredKana)
               : false;
 
@@ -133,9 +140,9 @@ export const QuizExercise: React.FC<QuizExerciseProps> = ({
               key={opt.id}
               type="button"
               onClick={() => handleSelect(opt)}
-              disabled={solved}
+              disabled={solved || triedWrongIds.has(opt.id)}
               aria-pressed={isSelected}
-              aria-label={`${opt.label}${opt.romaji ? `, ${opt.romaji}` : ''}`}
+              aria-label={opt.label}
               className={`w-full text-left p-4 rounded-2xl border-2 transition-all flex items-center justify-between gap-3 ${cardClass}`}
             >
               <div className="flex flex-col">
@@ -170,10 +177,14 @@ export const QuizExercise: React.FC<QuizExerciseProps> = ({
           }`}
         >
           <p className="font-bold text-sm">{selectedOption.feedback}</p>
-          <p className="text-xs sm:text-sm opacity-90">{explanation}</p>
+          {(selectedOption.isCorrect || wrongAttempts >= 2) && (
+            <p className="text-xs sm:text-sm opacity-90">{explanation}</p>
+          )}
           {!selectedOption.isCorrect && (
             <p className="text-xs font-semibold pt-1">
-              👉 Tente escolher outra alternativa acima!
+              {wrongAttempts >= 2
+                ? '👉 Use a explicação acima e tente de novo!'
+                : '👉 Tente outra alternativa — a explicação completa aparece após o acerto (ou no segundo erro). Erros reduzem o XP da lição.'}
             </p>
           )}
         </div>

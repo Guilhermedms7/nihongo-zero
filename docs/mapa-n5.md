@@ -11,7 +11,7 @@
 | Critério | N5 (referência aprox.) | Trilha |
 |---|---|---|
 | Módulos / lições | — | 33 módulos, 99 lições, 33 mini-diálogos (129 trocas, ≥3 opções cada) |
-| Exercícios | — | **508**: 220 múltipla escolha, 98 escuta, 104 construtor em blocos, 86 digitação (produção) |
+| Exercícios | — | **514**: 226 múltipla escolha, 98 escuta, 104 construtor em blocos, 86 digitação (produção) |
 | Cartões de vocabulário | ~800 palavras | **828 cartões**, mas só **682 são palavras de conteúdo** (baldes abaixo) |
 | Kanji | ~100 | **126**: 103 da lista padrão do N5 + 23 extras marcados como extra |
 | Gramática | lista padrão N5 | coberta (abaixo), com parcial/faltando declarados |
@@ -63,7 +63,9 @@ lista de 800 palavras de conteúdo, e nenhuma lista é oficial do JLPT.
 - As ~120 palavras de conteúdo que separariam os 682 dos ~800 do exame
 - Registro informal completo, keigo além do básico social (família humilde/respeitosa) e qualquer gramática de N4
 
-## Próxima etapa: N4 (quando o Guilherme pedir)
+## Unidade N4 (em desenvolvimento)
+
+A Unidade N4 já existe em branch própria (`feat/unidade-n4`, PR empilhado sobre este): 15 módulos numerados do 1 dentro da unidade, com mapa próprio em `docs/mapa-n4.md` naquela branch. Ela não faz parte deste PR e entra depois do merge do N5.
 
 Forma potencial, passiva, causativa, condicionais 〜たら/〜ば/〜なら/〜と,
 〜ように/〜ために/〜のに/〜はず, 〜てしまう/〜ておく/〜てみる, keigo básico,

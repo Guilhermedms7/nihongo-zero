@@ -1,6 +1,6 @@
 # 🌸 Nihongo Zero — Japonês do Absoluto Zero
 
-Aplicação web **100% estática, gratuita e sem backend** para ensinar Japonês do Absoluto Zero para falantes de Português Brasileiro, pronta para deploy gratuito no **Cloudflare Pages**. A trilha tem duas unidades: o **N5 completo** (33 módulos) e a **Unidade N4** (15 módulos, numerados do 1 dentro da unidade).
+Aplicação web **100% estática, gratuita e sem backend** para ensinar Japonês do Absoluto Zero para falantes de Português Brasileiro, pronta para deploy gratuito no **Cloudflare Pages**. A trilha tem duas unidades: um **N5 forte** (33 módulos: núcleo gramatical completo, ~85% do vocabulário de conteúdo, kanji de reconhecimento) e a **Unidade N4** (15 módulos, numerados do 1 dentro da unidade).
 
 ## ✨ Funcionalidades Principais
 
@@ -51,7 +51,7 @@ Aplicação web **100% estática, gratuita e sem backend** para ensinar Japonês
 - **Áudio Nativo Gratuito (`ja-JP`):** Áudios pré-gerados + Web Speech API com reprodução em velocidade normal (`1.0x`) e lenta (`0.65x`), mais aviso amigável de fallback. Conteúdo sem arquivo de áudio (por exemplo, texto novo ainda não incluído no manifesto) usa a voz `ja-JP` do navegador automaticamente — ver [Áudio: fallback e geração](#-áudio-fallback-e-geração).
 - **Tabela Kana Completa:** 92 caracteres básicos (46 Hiragana + 46 Katakana) com som, mnemônicos visuais em português e palavra de exemplo — **mais o kana avançado**: dakuten/handakuten (`が ざ だ ば ぱ...`), combinações yōon (`きゃ しゃ ちゃ...`) e os sons especiais `っ`, `ー` e vogais longas.
 - **Kanji:** 297 no total — os 103 da lista padrão do N5, 171 do N4 (274 da lista padrão acumulada, rumo aos ~300) e 23 extras úteis fora das listas (marcados como extra) — com leituras on/kun, mnemônico e palavra de exemplo com áudio. É apresentação para **reconhecimento**; a trilha ensina e cobra em kana.
-- **819 exercícios** — 508 no N5 (220 de múltipla escolha, 98 de escuta, 104 de construtor de frases em blocos e 86 de digitação/produção em kana ou romaji) e 311 na Unidade N4 (132, 45, 44 e 90, respectivamente) — com alternativas **embaralhadas** a cada entrada na lição (a resposta certa não mora sempre na primeira opção), feedback explicativo e chat simulado nos diálogos.
+- **825 exercícios** — 514 no N5 (226 de múltipla escolha, 98 de escuta, 104 de construtor de frases em blocos e 86 de digitação/produção em kana ou romaji) e 311 na Unidade N4 (132, 45, 44 e 90, respectivamente) — com alternativas **embaralhadas** a cada entrada na lição (a resposta certa não mora sempre na primeira opção), feedback explicativo e chat simulado nos diálogos.
 - **Flashcards com Repetição Espaçada (SRS):** cada cartão é agendado (estilo SM-2 simplificado) conforme sua avaliação — *Errei / Difícil / Bom / Fácil* — com fila de vencidos, estatísticas, meta diária de revisões e XP sem farm. Progresso antigo é migrado automaticamente.
 - **Conquistas:** marcos de lições, kana, ofensiva, revisões e XP na página de configurações.
 - **Persistência Local + Backup JSON:** Salva progresso, XP, ofensiva diária, Kanas dominados e agendamento SRS no `localStorage`, com exportação e importação em `.json` (com sanitização dos dados importados).

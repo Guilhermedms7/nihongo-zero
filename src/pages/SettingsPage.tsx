@@ -126,7 +126,7 @@ export const SettingsPage: React.FC = () => {
                 Exibição de Romaji
               </p>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                No modo inteligente (padrão), palavras formadas apenas por Kanas já dominados ocultam o Romaji automaticamente. No modo Nunca, o Romaji só aparece ao clicar em &ldquo;ver romaji&rdquo;.
+                No modo inteligente (padrão), o Romaji some conforme você domina os kana — incluindo aspinhas, bolinha, combinações e o っ pequeno. No modo Nunca, nenhum Romaji automático aparece em exercícios, diálogos, flashcards e kanji (só ao clicar em &ldquo;ver romaji&rdquo; onde houver); os textos de teoria podem citar Romaji entre parênteses como parte da explicação.
               </p>
             </div>
           </div>

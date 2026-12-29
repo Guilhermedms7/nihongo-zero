@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createDefaultProgress, sanitizeProgress } from './ProgressContext';
+import { createDefaultProgress, sanitizeProgress, xpAfterMistakes } from './ProgressContext';
 
 describe('sanitizeProgress', () => {
   it('migra progresso v1 (sem SRS/meta) sem quebrar', () => {
@@ -76,7 +76,12 @@ describe('sanitizeProgress', () => {
       completedLessons: [],
       masteredKana: [],
     };
-    expect(sanitizeProgress({ ...base, romajiMode: 'always' })!.romajiMode).toBe('always');
+    // 'always' herdado sem escolha registrada migra para 'smart' uma vez;
+    // 'always' escolhido explicitamente é preservado.
+    expect(sanitizeProgress({ ...base, romajiMode: 'always' })!.romajiMode).toBe('smart');
+    expect(
+      sanitizeProgress({ ...base, romajiMode: 'always', romajiModeChosen: true })!.romajiMode
+    ).toBe('always');
     expect(sanitizeProgress({ ...base, romajiMode: 'never' })!.romajiMode).toBe('never');
     expect(sanitizeProgress({ ...base })!.romajiMode).toBe('smart');
   });
@@ -97,5 +102,15 @@ describe('sanitizeProgress', () => {
     expect(sanitizeProgress(null)).toBeNull();
     expect(sanitizeProgress('progresso')).toBeNull();
     expect(sanitizeProgress({})).toBeNull();
+  });
+});
+
+describe('xpAfterMistakes', () => {
+  it('sem erro mantém o XP; cada erro tira 10% com piso de 50%', () => {
+    expect(xpAfterMistakes(100, 0)).toBe(100);
+    expect(xpAfterMistakes(100, 1)).toBe(90);
+    expect(xpAfterMistakes(100, 3)).toBe(70);
+    expect(xpAfterMistakes(100, 9)).toBe(50);
+    expect(xpAfterMistakes(15, 2)).toBe(12);
   });
 });

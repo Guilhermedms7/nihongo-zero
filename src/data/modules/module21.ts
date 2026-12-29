@@ -241,7 +241,7 @@ export const MODULE_21: Module = {
             'O irmão do だけ é o 〜しか (shika), que também significa "só/apenas" — mas com uma regra de ferro: ele SEMPRE vem com verbo negativo. ひとつしかありません (Hitotsu shika arimasen = Só tem um / não tem mais que um). みずしかのみません (Mizu shika nomimasen = Bebo só água, literalmente "não bebo senão água"). Compare o par: ひとつだけあります (tem só um, afirmando) × ひとつしかありません (só tem um, com aquele tom de "é pouco, infelizmente"). O しか carrega esse lamento — e sem negação, ele não existe: nada de ひとつしかあります!',
             'Na escala das quantidades, dois advérbios novos: たくさん (takusan = muito/muitos) e すこし (sukoshi = um pouco/poucos). Eles entram antes do verbo: たくさんたべます (Takusan tabemasu = Como muito), すこしたべます (Sukoshi tabemasu = Como um pouco).',
             'Com あります reciclado: ほんがたくさんあります (Hon ga takusan arimasu = Tem muitos livros). おかねがすこしあります (Okane ga sukoshi arimasu = Tenho um pouco de dinheiro). E os dois combinam com o limite: おかねはすこししかありません (Okane wa sukoshi shika arimasen = Só tenho um pouquinho de dinheiro) — すこし + しか + negação, o lamento completo!',
-            'Descendo a escala até o zero, mais dois advérbios que só vivem com negação, igual ao しか: あまり〜ない (amari = não muito) e ぜんぜん〜ない (zenzen = nada, de jeito nenhum).',
+            'Descendo a escala até o zero, mais dois advérbios que, neste nível, vivem com negação, igual ao しか: あまり〜ない (amari = não muito) e ぜんぜん〜ない (zenzen = nada, de jeito nenhum).',
             'Com os negativos que você já domina: パンはあまりたべません (Pan wa amari tabemasen = Não como muito pão). コーヒーはぜんぜんのみません (Koohii wa zenzen nomimasen = Não bebo café de jeito nenhum). おかねがぜんぜんありません (Okane ga zenzen arimasen = Não tenho dinheiro nenhum). A escala completa: たくさん (muito) → すこし (um pouco) → あまり〜ません (não muito) → ぜんぜん〜ません (nada).',
           ],
           tipBox: {
@@ -455,6 +455,43 @@ export const MODULE_21: Module = {
             explanation: 'ごまんえんぐらいです — ぐらい amolece a quantidade: cerca de cinquenta mil ienes.',
           },
         },
+        {
+          id: 'm21-l2-s8',
+          type: 'exercise',
+          title: 'Um Para Cada Um: ずつ',
+          exercise: {
+            id: 'ex-m21-l2-5',
+            type: 'multiple-choice',
+            prompt: 'Você reparte balas para a turma: “Comam duas para cada um, por favor.” Qual frase está certa?',
+            options: [
+              {
+                id: 'opt-futatsu-zutsu',
+                label: 'ふたつずつ たべてください。',
+                jp: 'ふたつずつ たべてください',
+                romaji: 'futatsu zutsu tabete kudasai',
+                isCorrect: true,
+                feedback: 'Isso! Contador + ずつ = porção por pessoa: ふたつずつ = dois para cada um.',
+              },
+              {
+                id: 'opt-futatsu-dake',
+                label: 'ふたつだけ たべてください。',
+                jp: 'ふたつだけ たべてください',
+                romaji: 'futatsu dake tabete kudasai',
+                isCorrect: false,
+                feedback: 'だけ é só/apenas, não reparte por pessoa. Repartição é ずつ.',
+              },
+              {
+                id: 'opt-futatsu-gurai',
+                label: 'ふたつぐらい たべてください。',
+                jp: 'ふたつぐらい たべてください',
+                romaji: 'futatsu gurai tabete kudasai',
+                isCorrect: false,
+                feedback: 'ぐらい é cerca de (quantidade aproximada). Para cada um, use ずつ.',
+              },
+            ],
+            explanation: '〜ずつ cola no contador: ひとつずつ (um para cada um), ふたつずつ (dois para cada um).',
+          },
+        },
       ],
     },
     {
@@ -475,8 +512,8 @@ export const MODULE_21: Module = {
           subtitle: 'Cada tipo de coisa tem seu contador — três listas fechadas prontinhas',
           paragraphs: [
             'Você já conta objetos com ひとつ・ふたつ・みっつ・よっつ. Para PESSOAS, o contador é outro, e os dois primeiros são especiais: ひとり (hitori = uma pessoa) e ふたり (futari = duas pessoas) — nada de いちにん・ににん! Daí em diante, número + にん: さんにん (sannin = três), よにん (yonin = quatro, atenção: よにん, não よんにん!), ごにん (gonin = cinco), ろくにん (rokunin = seis), ななにん (nananin = sete), はちにん (hachinin = oito), きゅうにん (kyuunin = nove), じゅうにん (juunin = dez).',
-            'A pergunta é なんにん (nannin = quantas pessoas?): かぞくはなんにんですか？ (Kazoku wa nannin desu ka? = Quantas pessoas tem na sua família?) かぞくはよにんです (Kazoku wa yonin desu = Minha família tem quatro pessoas). Com います reciclado: ともだちがふたりいます (Tomodachi ga futari imasu = Tenho dois amigos aqui / há dois amigos). Pratique pessoas primeiro; minutos e vezes chegam daqui a pouco, um contador de cada vez!',
-            'Juntando os três contadores num passeio, com as quantidades da lição passada: かぞくはよにんです。いっしょにじゅっぷんあるきました。しゃしんをたくさんとりました。(Kazoku wa yonin desu. Issho ni juppun arukimashita. Shashin o takusan torimashita. = Minha família tem quatro pessoas. Caminhamos juntos por dez minutos. Tiramos muitas fotos.) Pessoas com にん, minutos com ふん・ぷん, vezes com かい — e as perguntas なんにん・なんぷん・なんかい para descobrir cada número!',
+            'A pergunta é なんにん (nannin = quantas pessoas?): かぞくはなんにんですか？ (Kazoku wa nannin desu ka? = Quantas pessoas tem na sua família?) となりの かぞくはよにんです (Tonari no kazoku wa yonin desu = A família do vizinho tem quatro pessoas). Com います reciclado: ともだちがふたりいます (Tomodachi ga futari imasu = Tenho dois amigos aqui / há dois amigos). Pratique pessoas primeiro; minutos e vezes chegam daqui a pouco, um contador de cada vez!',
+            'Juntando os três contadores num passeio, com as quantidades da lição passada: となりの かぞくはよにんです。いっしょにじゅっぷんあるきました。しゃしんをたくさんとりました。(Tonari no kazoku wa yonin desu. Issho ni juppun arukimashita. Shashin o takusan torimashita. = Minha família tem quatro pessoas. Caminhamos juntos por dez minutos. Tiramos muitas fotos.) Pessoas com にん, minutos com ふん・ぷん, vezes com かい — e as perguntas なんにん・なんぷん・なんかい para descobrir cada número!',
           ],
           tipBox: {
             title: 'Três contadores, três perguntas',
@@ -831,7 +868,7 @@ export const MODULE_21: Module = {
             romaji: 'Kazoku wa yonnin desu.',
             pt: 'Minha família tem quatro pessoas (com よん).',
             isCorrect: false,
-            feedback: 'Quase! Quatro pessoas é よにん, sem o ん: かぞくはよにんです.',
+            feedback: 'Quase! Quatro pessoas é よにん, sem o ん: となりの かぞくはよにんです.',
           },
         ],
       },

@@ -670,7 +670,7 @@ export const MODULE_22: Module = {
             romaji: 'Kaimono e mise ni ikimashita. Shatsu to kutsu nado o kaimashita.',
             pt: 'Fui às compras para a loja (trocado). Comprei camisa e sapatos etc. (com と).',
             isCorrect: false,
-            feedback: 'Dois tropeços: o destino leva へ (みせへ) e a finalidade leva に (かいものに) — e exemplos pedem や〜など, não と〜など!',
+            feedback: 'Dois tropeços: o destino leva へ (みせへ) e a finalidade leva に (かいものに) — e o padrão treinado para exemplos é や〜など (と〜など também se ouve, mas aqui o caráter de lista aberta fica mais claro com や)!',
           },
           {
             id: 'd22-e1-c3',

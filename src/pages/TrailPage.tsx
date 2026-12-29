@@ -48,6 +48,7 @@ import {
 } from '../data/modulesData';
 import { useProgress } from '../context/ProgressContext';
 import { Module } from '../types';
+import { computeAchievements } from '../lib/achievements';
 
 const MODULE_ICONS = {
   Sparkles,
@@ -394,6 +395,46 @@ export const TrailPage: React.FC = () => {
           </button>
         </div>
       </section>
+
+      {/* Marcos e conquistas visíveis na trilha (próximo marco + recentes) */}
+      {(() => {
+        const achievements = computeAchievements(progress);
+        const unlocked = achievements.filter((a) => a.unlocked);
+        const next = achievements
+          .filter((a) => !a.unlocked)
+          .sort((a, b) => b.current / b.target - a.current / a.target)[0];
+        return (
+          <section className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+                🏅 Marcos da jornada
+              </h2>
+              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                {unlocked.length}/{achievements.length} conquistas
+              </span>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {unlocked.slice(-6).map((a) => (
+                <span
+                  key={a.id}
+                  title={a.description}
+                  className="px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-200 text-xs font-bold"
+                >
+                  {a.emoji} {a.title}
+                </span>
+              ))}
+              {next && (
+                <span
+                  title={next.description}
+                  className="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold"
+                >
+                  Próximo: {next.emoji} {next.title} ({Math.min(next.current, next.target)}/{next.target})
+                </span>
+              )}
+            </div>
+          </section>
+        );
+      })()}
 
       {/* Trilha visual agrupada por unidade (N5, depois N4) */}
       {units.map((unit) => {

@@ -16,8 +16,15 @@ const dataDir = path.join(__dirname, '..', 'src', 'data');
 const readData = (file) => fs.readFileSync(path.join(dataDir, file), 'utf8');
 const kanaContent = readData('kanaData.ts');
 const advancedContent = readData('kanaAdvanced.ts');
-const kanjiContent = readData('kanjiData.ts');
-const vocabContent = readData('vocabularyData.ts');
+// Vocabulário e kanji vivem em vários arquivos (vocabularyN5Data*.ts,
+// vocabularyN4Data*.ts, kanjiData.ts, kanjiN4Data*.ts): lê todos.
+const dataFiles = fs.readdirSync(dataDir).filter((file) => file.endsWith('.ts'));
+const kanjiContents = dataFiles
+  .filter((file) => file.startsWith('kanji') && !file.endsWith('.test.ts'))
+  .map(readData);
+const vocabContents = dataFiles
+  .filter((file) => file.startsWith('vocabulary') && file !== 'vocabularyData.ts')
+  .map(readData);
 const modules = fs
   .readdirSync(path.join(dataDir, 'modules'))
   .filter((file) => file.endsWith('.ts'))
@@ -30,8 +37,12 @@ for (const content of [kanaContent, advancedContent]) {
   for (const m of content.matchAll(/jp:\s*'([^']+)'/g)) allTexts.add(m[1].trim());
 }
 // Kanji: o áudio fala a leitura em kana (kana:), nunca o kanji em si.
-for (const m of kanjiContent.matchAll(/kana:\s*'([^']+)'/g)) allTexts.add(m[1].trim());
-for (const m of vocabContent.matchAll(/jp:\s*'([^']+)'/g)) allTexts.add(m[1].trim());
+for (const content of kanjiContents) {
+  for (const m of content.matchAll(/kana:\s*'([^']+)'/g)) allTexts.add(m[1].trim());
+}
+for (const content of vocabContents) {
+  for (const m of content.matchAll(/jp:\s*'([^']+)'/g)) allTexts.add(m[1].trim());
+}
 
 for (const mod of modules) {
   for (const m of mod.matchAll(/audioText:\s*'([^']+)'/g)) allTexts.add(m[1].trim());
@@ -41,6 +52,11 @@ for (const mod of modules) {
 }
 
 allTexts.add('こんにちは！にほんごゼロへようこそ！');
+// Kanji nunca vai para o áudio: textos com kanji (leitura em kanji misto)
+// falam pela leitura em kana (audioText/kana), já coletada acima.
+for (const text of [...allTexts]) {
+  if (/[㐀-鿿]/.test(text)) allTexts.delete(text);
+}
 // Remove any empty string
 allTexts.delete('');
 

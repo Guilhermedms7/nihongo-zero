@@ -52,18 +52,44 @@ export interface ChoiceOption {
   feedback: string; // Explicação acolhedora em português do porquê está certo ou errado
 }
 
+/** Trecho de texto em kanji misto com leitura opcional (furigana revelável). */
+export interface FuriganaSegment {
+  /** Texto como o japonês real escreve (kanji + kana). Nunca vai para o áudio. */
+  base: string;
+  /** Leitura em kana do trecho; ausente = trecho já em kana/pontuação. */
+  reading?: string;
+}
+
+/** Campos de condições de prova (listening cronometrado / simulado). */
+export interface ExamConditions {
+  /** Segundos para responder; ao zerar, conta como erro e libera a revisão. */
+  timeLimitSec?: number;
+  /** Áudio toca uma única vez (como no JLPT), sem botão de repetir. */
+  audioOnce?: boolean;
+  /** Seção do simulado (ex.: 'Vocabulário', 'Gramática', 'Leitura', 'Escuta'). */
+  examSection?: string;
+}
+
 export type Exercise =
-  | {
+  | ({
       id: string;
       type: 'multiple-choice';
       prompt: string;
       highlightJp?: string;
       highlightRomaji?: string;
       audioText?: string;
+      /**
+       * Leitura em kanji misto: texto cotidiano como o japonês real escreve,
+       * com furigana oculto por padrão e revelável por clique. O áudio, se
+       * houver, usa audioText em kana (kanji nunca vai para o TTS).
+       */
+      readingSegments?: FuriganaSegment[];
+      /** Tradução do texto de leitura, revelável só depois de responder. */
+      readingTranslationPt?: string;
       options: ChoiceOption[];
       explanation: string;
-    }
-  | {
+    } & ExamConditions)
+  | ({
       id: string;
       type: 'audio-listen';
       prompt: string;
@@ -71,7 +97,7 @@ export type Exercise =
       audioRomajiHint?: string;
       options: ChoiceOption[];
       explanation: string;
-    }
+    } & ExamConditions)
   | {
       id: string;
       type: 'block-builder';
@@ -121,6 +147,22 @@ export type Exercise =
       answerPt?: string;
       /** Dica opcional, revelável por botão (não aparece de cara). */
       hint?: string;
+      explanation: string;
+    }
+  | {
+      /**
+       * SHADOWING (produção oral guiada): o aluno ouve a frase (lenta e
+       * normal), repete em voz alta imitando ritmo e entonação, revela o
+       * texto e se autoavalia. Não há correção automática de fala — o
+       * feedback é a comparação honesta com o modelo.
+       */
+      id: string;
+      type: 'shadowing';
+      prompt: string;
+      /** Frase-modelo em kana (áudio e revelação). */
+      phraseJp: string;
+      phraseRomaji: string;
+      phrasePt: string;
       explanation: string;
     };
 
@@ -201,6 +243,16 @@ export interface Lesson {
   unlockedKanaIds: string[];
   unlockedVocabIds: string[];
   steps: Step[];
+  /**
+   * Lição em formato de simulado: ao concluir, o player mostra o placar da
+   * primeira tentativa por seção e o tempo declarado. Não é nota oficial.
+   */
+  exam?: {
+    title: string;
+    /** Tempo total declarado/sugerido da lição, em minutos. */
+    minutes: number;
+    note: string;
+  };
 }
 
 export type ModuleUnit = 'n5' | 'n4';

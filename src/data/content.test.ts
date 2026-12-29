@@ -383,3 +383,47 @@ describe('fechamento do N4 (módulos 16–25)', () => {
     expect(longest / total).toBeLessThan(0.4);
   });
 });
+
+describe('documentação alinhada com o código', () => {
+  it('README e mapas citam as contagens reais (módulos/lições/exercícios/cartões/kanji)', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { join } = await import('node:path');
+    const read = (file: string) =>
+      readFileSync(join(process.cwd(), file), 'utf8').replace(/\s+/g, ' ');
+    const fmt = (n: number) => n.toLocaleString('pt-BR');
+    const countExercises = (mods: typeof MODULES_LIST) =>
+      mods.reduce(
+        (total, mod) =>
+          total +
+          mod.lessons.reduce(
+            (acc, lesson) => acc + lesson.steps.filter((s) => s.type === 'exercise').length,
+            0
+          ),
+        0
+      );
+    const n5Exercises = countExercises(N5_MODULES_LIST);
+    const n4Exercises = countExercises(N4_MODULES_LIST);
+    const readme = read('README.md');
+    const mapaN5 = read('docs/mapa-n5.md');
+    const mapaN4 = read('docs/mapa-n4.md');
+
+    // Totais do curso básico no README e no mapa do N4.
+    for (const doc of [readme, mapaN4]) {
+      expect(doc).toContain(`${MODULES_LIST.length} módulos`);
+      expect(doc).toContain(`${ALL_LESSONS.length} lições`);
+      expect(doc).toContain(fmt(n5Exercises + n4Exercises));
+      expect(doc).toContain(fmt(VOCABULARY_LIST.length));
+      expect(doc).toContain(`${KANJI_LIST.length} kanji`);
+    }
+    // Unidade N5 no mapa próprio.
+    expect(mapaN5).toContain(`${N5_MODULES_LIST.length} módulos`);
+    expect(mapaN5).toContain(`${N5_LESSONS.length} lições`);
+    expect(mapaN5).toContain(fmt(n5Exercises));
+    // O simulado do app tem quatro categorias de prática; a prova real
+    // do N4 tem três seções — a documentação não pode confundir os dois.
+    for (const doc of [readme, mapaN4]) {
+      expect(doc).not.toContain('quatro seções da prova');
+      expect(doc).toContain('três seções');
+    }
+  });
+});

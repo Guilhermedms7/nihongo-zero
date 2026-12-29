@@ -63,8 +63,8 @@ describe('Tela de seções (página inicial da trilha)', () => {
       `/licao/${next.id}`
     );
     expect(screen.getByText('Você está aqui')).toBeInTheDocument();
-    // A outra unidade oferece Abrir, não Continuar.
-    expect(screen.getByRole('link', { name: /^Abrir$/ })).toHaveAttribute(
+    // A outra unidade (ainda não alcançada) oferece Prévia, não Continuar.
+    expect(screen.getByRole('link', { name: /^Prévia/ })).toHaveAttribute(
       'href',
       '/trilha/n4'
     );
@@ -144,6 +144,17 @@ describe('Página da unidade (/trilha/n5 e /trilha/n4)', () => {
       'href',
       `/licao/${ALL_LESSONS[3].id}`
     );
+  });
+
+  it('filtros da unidade separam em andamento, concluídos e bloqueados', () => {
+    renderApp('/trilha/n5');
+    fireEvent.click(screen.getByRole('button', { name: 'Bloqueados' }));
+    expect(screen.queryByText(N5_MODULES_LIST[0].title)).not.toBeInTheDocument();
+    expect(screen.getByText(N5_MODULES_LIST[1].title)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Concluídos' }));
+    expect(screen.getByText(/Nenhum módulo neste filtro/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Todos os módulos' }));
+    expect(screen.getByText(N5_MODULES_LIST[0].title)).toBeInTheDocument();
   });
 
   it('unidade inválida volta para a tela de seções', () => {

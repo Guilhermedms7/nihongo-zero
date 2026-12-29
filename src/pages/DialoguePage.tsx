@@ -122,8 +122,8 @@ export const DialoguePage: React.FC = () => {
       </div>
 
       {/* Contexto da Conversa */}
-      <div className="rounded-3xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white p-5 sm:p-6 shadow-md">
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-200 mb-1">
+      <div className="nz-hero p-5 sm:p-6">
+        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sakura-500 mb-1">
           <MessageCircle size={15} />
           <span>
             Mini-Diálogo Interativo • {moduleUnitLabel(moduleObj)} • Módulo{' '}
@@ -131,7 +131,7 @@ export const DialoguePage: React.FC = () => {
           </span>
         </div>
         <h1 className="text-xl sm:text-2xl font-extrabold">{dialogue.title}</h1>
-        <p className="text-xs sm:text-sm text-indigo-100 mt-1">{dialogue.settingDescription}</p>
+        <p className="text-xs sm:text-sm nz-text-2 mt-1">{dialogue.settingDescription}</p>
       </div>
 
       {/* Janela de Chat */}
@@ -144,12 +144,12 @@ export const DialoguePage: React.FC = () => {
             <div key={turn.exchangeId} className="space-y-4">
               {/* Balão do NPC */}
               <div className="flex items-start gap-3 max-w-[90%]">
-                <div className="w-10 h-10 rounded-2xl bg-indigo-100 dark:bg-indigo-950 flex items-center justify-center text-xl shrink-0">
+                <div className="w-10 h-10 rounded-2xl bg-sakura-100 dark:bg-sakura-950 flex items-center justify-center text-xl shrink-0">
                   {ex.speakerAvatar}
                 </div>
                 <div className="rounded-2xl rounded-tl-sm bg-slate-100 dark:bg-slate-800 p-4 space-y-2">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400">
+                    <span className="text-xs font-bold text-sakura-600 dark:text-sakura-400">
                       {ex.speakerName}
                     </span>
                     <AudioButtons text={ex.npcJp} size="sm" />
@@ -193,12 +193,12 @@ export const DialoguePage: React.FC = () => {
           <div className="space-y-5 pt-2">
             {/* Fala Atual do NPC */}
             <div className="flex items-start gap-3 max-w-[92%]">
-              <div className="w-10 h-10 rounded-2xl bg-indigo-100 dark:bg-indigo-950 flex items-center justify-center text-xl shrink-0">
+              <div className="w-10 h-10 rounded-2xl bg-sakura-100 dark:bg-sakura-950 flex items-center justify-center text-xl shrink-0">
                 {currentExchange.speakerAvatar}
               </div>
-              <div className="rounded-2xl rounded-tl-sm bg-indigo-50/80 dark:bg-slate-800 border border-indigo-200/70 dark:border-slate-700 p-4 space-y-2">
+              <div className="rounded-2xl rounded-tl-sm bg-sakura-50/80 dark:bg-slate-800 border border-sakura-200/70 dark:border-slate-700 p-4 space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <span className="text-xs font-bold text-indigo-700 dark:text-indigo-300">
+                  <span className="text-xs font-bold text-sakura-700 dark:text-sakura-300">
                     {currentExchange.speakerName}
                   </span>
                   <AudioButtons text={currentExchange.npcJp} size="sm" />

@@ -34,7 +34,7 @@ import { buildReviewQueue, DEFAULT_NEW_CARDS_PER_DAY } from '../lib/srs';
 import { todayLocalISO } from '../lib/dates';
 import { AudioButtons } from '../components/AudioButtons';
 import { useProgress } from '../context/ProgressContext';
-import { Module, ReviewGrade } from '../types';
+import { Lesson, Module, ReviewGrade } from '../types';
 import { computeAchievements } from '../lib/achievements';
 
 /*
@@ -76,42 +76,77 @@ const UNITS: UnitDef[] = [
 const normalizeText = (text: string) =>
   text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
+type NextStep =
+  | { kind: 'lesson'; module: Module; lesson: Lesson }
+  | { kind: 'dialogue'; module: Module };
+
+/**
+ * Próximo passo na ordem da trilha, escopado aos módulos recebidos:
+ * lições do módulo e depois o diálogo dele. Um módulo só está completo
+ * com lições + diálogo, então diálogo pendente é o próximo passo — nunca
+ * um salto silencioso para a próxima seção.
+ */
+function nextStepIn(
+  modules: Module[],
+  completedLessons: string[],
+  completedDialogues: string[]
+): NextStep | undefined {
+  for (const mod of modules) {
+    const lesson = mod.lessons.find((l) => !completedLessons.includes(l.id));
+    if (lesson) return { kind: 'lesson', module: mod, lesson };
+    if (!completedDialogues.includes(mod.miniDialogue.id)) {
+      return { kind: 'dialogue', module: mod };
+    }
+  }
+  return undefined;
+}
+
+const stepHref = (step: NextStep) =>
+  step.kind === 'lesson' ? `/licao/${step.lesson.id}` : `/dialogo/${step.module.id}`;
+
+const stepTitle = (step: NextStep) =>
+  step.kind === 'lesson' ? step.lesson.title : `Diálogo — ${step.module.miniDialogue.title}`;
+
 function useTrailState() {
   const { progress, setRomajiMode } = useProgress();
+  const { completedLessons, completedDialogues } = progress;
   const totalLessons = ALL_LESSONS.length;
   const completedCount = ALL_LESSONS.filter((l) =>
-    progress.completedLessons.includes(l.id)
+    completedLessons.includes(l.id)
   ).length;
-  const nextLesson =
-    ALL_LESSONS.find((l) => !progress.completedLessons.includes(l.id)) ??
-    ALL_LESSONS[0];
-  const currentModule =
-    MODULES_LIST.find((m) => m.lessons.some((l) => l.id === nextLesson.id)) ??
-    MODULES_LIST[0];
+  const totalSteps = totalLessons + MODULES_LIST.length;
+  const completedSteps =
+    completedCount +
+    MODULES_LIST.filter((m) => completedDialogues.includes(m.miniDialogue.id)).length;
+  const nextStep = nextStepIn(MODULES_LIST, completedLessons, completedDialogues);
+  const nextLesson = nextStep?.kind === 'lesson' ? nextStep.lesson : ALL_LESSONS[0];
+  const currentModule = nextStep?.module ?? MODULES_LIST[MODULES_LIST.length - 1];
   const currentUnitKey = moduleUnit(currentModule) as UnitKey;
   const unitStats = (unit: UnitDef) => {
     const lessons = unit.modules.flatMap((m) => m.lessons);
-    const done = lessons.filter((l) =>
-      progress.completedLessons.includes(l.id)
+    const done = lessons.filter((l) => completedLessons.includes(l.id)).length;
+    const dialoguesDone = unit.modules.filter((m) =>
+      completedDialogues.includes(m.miniDialogue.id)
     ).length;
     const modulesDone = unit.modules.filter(
       (m) =>
-        m.lessons.every((l) => progress.completedLessons.includes(l.id)) &&
-        progress.completedDialogues.includes(m.miniDialogue.id)
+        m.lessons.every((l) => completedLessons.includes(l.id)) &&
+        completedDialogues.includes(m.miniDialogue.id)
     ).length;
     const stepsTotal = lessons.length + unit.modules.length;
-    const stepsDone =
-      done +
-      unit.modules.filter((m) => progress.completedDialogues.includes(m.miniDialogue.id))
-        .length;
+    const stepsDone = done + dialoguesDone;
     return {
       lessons,
       done,
+      dialoguesDone,
       modulesDone,
       stepsTotal,
       stepsDone,
-      percent: lessons.length ? Math.round((done / lessons.length) * 100) : 0,
-      completed: lessons.length > 0 && done === lessons.length,
+      // Percentual e selo contam lições + diálogos: módulo completo exige
+      // os dois, então a unidade só fecha em 100% com tudo feito.
+      percent: stepsTotal ? Math.round((stepsDone / stepsTotal) * 100) : 0,
+      completed: stepsTotal > 0 && stepsDone === stepsTotal,
+      nextStep: nextStepIn(unit.modules, completedLessons, completedDialogues),
     };
   };
   return {
@@ -119,7 +154,10 @@ function useTrailState() {
     setRomajiMode,
     totalLessons,
     completedCount,
-    overallPercent: Math.round((completedCount / totalLessons) * 100),
+    totalSteps,
+    completedSteps,
+    overallPercent: totalSteps ? Math.round((completedSteps / totalSteps) * 100) : 0,
+    nextStep,
     nextLesson,
     currentModule,
     currentUnitKey,
@@ -311,8 +349,16 @@ const QuickReview: React.FC = () => {
 /* ---------------- Home ---------------- */
 
 const TrailHero: React.FC<{ state: TrailState }> = ({ state }) => {
-  const { progress, totalLessons, completedCount, overallPercent, nextLesson, currentModule } =
-    state;
+  const {
+    progress,
+    totalLessons,
+    totalSteps,
+    completedSteps,
+    overallPercent,
+    nextStep,
+    nextLesson,
+    currentModule,
+  } = state;
   return (
     <section className="nz-hero p-6 sm:p-7 relative overflow-hidden">
       <div
@@ -337,7 +383,7 @@ const TrailHero: React.FC<{ state: TrailState }> = ({ state }) => {
           <div className="flex items-center justify-between text-xs font-bold">
             <span className="nz-text-2">Progresso geral do curso</span>
             <span>
-              {completedCount} / {totalLessons} lições concluídas
+              {completedSteps} / {totalSteps} passos concluídos (lições + diálogos)
             </span>
           </div>
           <div
@@ -348,7 +394,7 @@ const TrailHero: React.FC<{ state: TrailState }> = ({ state }) => {
             aria-valuemax={100}
             aria-label="Progresso geral do curso"
           >
-            <div style={{ width: `${Math.max(overallPercent, completedCount > 0 ? 2 : 0)}%` }} />
+            <div style={{ width: `${Math.max(overallPercent, completedSteps > 0 ? 2 : 0)}%` }} />
           </div>
         </div>
 
@@ -366,19 +412,24 @@ const TrailHero: React.FC<{ state: TrailState }> = ({ state }) => {
         </div>
 
         <div className="mt-6 flex flex-wrap items-center gap-4">
-          <Link to={`/licao/${nextLesson.id}`} className="nz-btn-primary">
+          <Link
+            to={nextStep ? stepHref(nextStep) : `/licao/${nextLesson.id}`}
+            className="nz-btn-primary"
+          >
             <Play size={16} className="fill-white" aria-hidden />
-            {completedCount === 0
+            {completedSteps === 0
               ? 'Começar lição'
-              : completedCount === totalLessons
+              : !nextStep
                 ? 'Revisar lição'
-                : 'Continuar lição'}
+                : nextStep.kind === 'dialogue'
+                  ? 'Continuar diálogo'
+                  : 'Continuar lição'}
           </Link>
           <div className="leading-tight">
             <div className="text-[11px] font-bold uppercase tracking-wider nz-text-2">
               {moduleUnitLabel(currentModule)} · Módulo {currentModule.number}
             </div>
-            <div className="text-sm font-bold">{nextLesson.title}</div>
+            <div className="text-sm font-bold">{nextStep ? stepTitle(nextStep) : nextLesson.title}</div>
           </div>
         </div>
       </div>
@@ -496,7 +547,7 @@ const Shortcuts: React.FC = () => (
 
 export const TrailPage: React.FC = () => {
   const state = useTrailState();
-  const { currentUnitKey, nextLesson, unitStats } = state;
+  const { currentUnitKey, unitStats } = state;
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-6 items-start">
@@ -521,10 +572,10 @@ export const TrailPage: React.FC = () => {
               ? 'Concluído!'
               : isCurrent
                 ? 'Você está aqui'
-                : stats.done > 0
+                : stats.stepsDone > 0
                   ? 'Em andamento'
                   : 'Não iniciado';
-            if (!isCurrent && !stats.completed && stats.done === 0) {
+            if (!isCurrent && !stats.completed && stats.stepsDone === 0) {
               // Seção ainda não alcançada: linha compacta com Prévia.
               return (
                 <article key={unit.key} className="nz-card p-5 opacity-80">
@@ -614,9 +665,14 @@ export const TrailPage: React.FC = () => {
                 <div className="mt-5 flex flex-wrap gap-3">
                   {isCurrent ? (
                     <>
-                      <Link to={`/licao/${nextLesson.id}`} className="nz-btn-primary">
-                        <Play size={15} className="fill-white" aria-hidden /> Continuar
-                      </Link>
+                      {stats.nextStep && (
+                        <Link to={stepHref(stats.nextStep)} className="nz-btn-primary">
+                          <Play size={15} className="fill-white" aria-hidden />{' '}
+                          {stats.nextStep.kind === 'dialogue'
+                            ? 'Continuar diálogo'
+                            : 'Continuar'}
+                        </Link>
+                      )}
                       <Link to={`/trilha/${unit.key}`} className="nz-btn-quiet">
                         Abrir seção <ArrowRight size={15} aria-hidden />
                       </Link>
@@ -653,6 +709,7 @@ interface ModuleCardProps {
   completedLessons: string[];
   completedDialogues: string[];
   nextLessonId: string;
+  nextDialogueModuleId?: string;
   open: boolean;
   onToggle: () => void;
 }
@@ -664,6 +721,7 @@ const ModuleCard: React.FC<ModuleCardProps> = ({
   completedLessons,
   completedDialogues,
   nextLessonId,
+  nextDialogueModuleId,
   open,
   onToggle,
 }) => {
@@ -794,6 +852,9 @@ const ModuleCard: React.FC<ModuleCardProps> = ({
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-sm font-bold">Diálogo — {mod.miniDialogue.title}</span>
+                    {nextDialogueModuleId === mod.id && !dialogueDone && (
+                      <span className="nz-seal">Próximo passo</span>
+                    )}
                     <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-400/30">
                       Diálogo
                     </span>
@@ -823,14 +884,16 @@ type ModuleFilter = 'todos' | 'andamento' | 'concluidos' | 'bloqueados';
 export const UnitTrailPage: React.FC = () => {
   const { unit: unitParam } = useParams();
   const state = useTrailState();
-  const { progress, nextLesson, unitStats } = state;
+  const { progress, unitStats } = state;
   const unit = UNITS.find((u) => u.key === unitParam);
 
   const firstOpenModule = useMemo(() => {
     if (!unit) return undefined;
     return (
-      unit.modules.find((m) =>
-        m.lessons.some((l) => !progress.completedLessons.includes(l.id))
+      unit.modules.find(
+        (m) =>
+          m.lessons.some((l) => !progress.completedLessons.includes(l.id)) ||
+          !progress.completedDialogues.includes(m.miniDialogue.id)
       ) ?? unit.modules[0]
     );
     // Só o módulo inicial importa; progresso muda durante a visita sem
@@ -897,7 +960,7 @@ export const UnitTrailPage: React.FC = () => {
                   : 'nz-seal'
               }
             >
-              {stats.completed ? 'Concluída' : stats.done > 0 ? 'Em andamento' : 'Não iniciada'}
+              {stats.completed ? 'Concluída' : stats.stepsDone > 0 ? 'Em andamento' : 'Não iniciada'}
             </span>
           </div>
           <div className="mt-2 flex flex-wrap items-end justify-between gap-3">
@@ -927,10 +990,25 @@ export const UnitTrailPage: React.FC = () => {
               <div style={{ width: `${stats.percent}%` }} />
             </div>
           </div>
-          <div className="mt-5">
-            <Link to={`/licao/${nextLesson.id}`} className="nz-btn-primary">
-              <Play size={15} className="fill-white" aria-hidden /> Continuar
-            </Link>
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            {stats.nextStep ? (
+              <Link to={stepHref(stats.nextStep)} className="nz-btn-primary">
+                <Play size={15} className="fill-white" aria-hidden />{' '}
+                {stats.nextStep.kind === 'dialogue' ? 'Continuar diálogo' : 'Continuar'}
+              </Link>
+            ) : (
+              <>
+                <Link
+                  to={`/licao/${unit.modules[0].lessons[0].id}`}
+                  className="nz-btn-primary"
+                >
+                  <Play size={15} className="fill-white" aria-hidden /> Revisar seção
+                </Link>
+                <span className="text-xs font-bold nz-text-2">
+                  Seção concluída — a revisão começa na primeira lição da {unit.label}.
+                </span>
+              </>
+            )}
           </div>
         </section>
 
@@ -1007,7 +1085,12 @@ export const UnitTrailPage: React.FC = () => {
                 status={statusOf(mod)}
                 completedLessons={progress.completedLessons}
                 completedDialogues={progress.completedDialogues}
-                nextLessonId={nextLesson.id}
+                nextLessonId={
+                  stats.nextStep?.kind === 'lesson' ? stats.nextStep.lesson.id : ''
+                }
+                nextDialogueModuleId={
+                  stats.nextStep?.kind === 'dialogue' ? stats.nextStep.module.id : undefined
+                }
                 open={isModuleOpen(mod)}
                 onToggle={() =>
                   setOpenModules((prev) => ({ ...prev, [mod.id]: !isModuleOpen(mod) }))
@@ -1030,7 +1113,7 @@ export const UnitTrailPage: React.FC = () => {
             <h2 className="mt-2 text-base font-extrabold">{otherUnit.sectionLabel}</h2>
             <p className="text-xs nz-text-2 leading-relaxed mt-1">{otherUnit.subtitle}</p>
             <div className="nz-progress mt-4" aria-hidden>
-              <div style={{ width: `${Math.max(stats.percent, stats.done > 0 ? 2 : 0)}%` }} />
+              <div style={{ width: `${Math.max(stats.percent, stats.stepsDone > 0 ? 2 : 0)}%` }} />
             </div>
             <p className="text-[11px] nz-text-2 mt-2">
               {stats.percent}% do requisito {unit.key.toUpperCase()} concluído

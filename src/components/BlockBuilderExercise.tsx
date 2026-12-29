@@ -1,10 +1,11 @@
-import React, { useState, useEffect } from 'react';
-import { CheckCircle2, XCircle, RotateCcw, Puzzle } from 'lucide-react';
+import React, { useState, useEffect, useMemo } from 'react';
+import { CheckCircle2, XCircle, RotateCcw, Puzzle, Eye, Lightbulb } from 'lucide-react';
 import { PhraseToken } from '../types';
 import { useProgress } from '../context/ProgressContext';
 import { shouldDisplayRomaji } from '../utils/romajiHelper';
 import { AudioButtons } from './AudioButtons';
 import { ttsService } from '../services/ttsService';
+import { createSessionSeed, seededShuffle } from '../lib/shuffle';
 
 interface BlockBuilderExerciseProps {
   exerciseId: string;
@@ -32,14 +33,49 @@ export const BlockBuilderExercise: React.FC<BlockBuilderExerciseProps> = ({
   const { progress } = useProgress();
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [status, setStatus] = useState<'idle' | 'correct' | 'wrong'>('idle');
+  const [showTip, setShowTip] = useState(false);
+  const [revealedHintIds, setRevealedHintIds] = useState<Set<string>>(new Set());
+  // Seed por entrada na lição: banco embaralhado estável durante a questão.
+  const [sessionSeed] = useState(createSessionSeed);
 
   useEffect(() => {
     setSelectedIds([]);
     setStatus('idle');
+    setShowTip(false);
+    setRevealedHintIds(new Set());
   }, [exerciseId]);
 
+  const shuffledBlocks = useMemo(() => {
+    const shuffled = seededShuffle(availableBlocks, `${sessionSeed}:${exerciseId}`);
+    // Nunca entregue a ordem: se os blocos corretos saírem já na sequência
+    // certa no banco, troca os dois primeiros deles de lugar.
+    const correctInBank = shuffled.filter((b) => correctOrderIds.includes(b.id));
+    const alreadyInOrder =
+      correctInBank.length > 1 &&
+      correctInBank.every((b, idx) => b.id === correctOrderIds[idx]);
+    if (alreadyInOrder) {
+      const firstIdx = shuffled.findIndex((b) => b.id === correctInBank[0].id);
+      const secondIdx = shuffled.findIndex((b) => b.id === correctInBank[1].id);
+      [shuffled[firstIdx], shuffled[secondIdx]] = [shuffled[secondIdx], shuffled[firstIdx]];
+    }
+    return shuffled;
+  }, [availableBlocks, correctOrderIds, sessionSeed, exerciseId]);
+
   const blockMap = Object.fromEntries(availableBlocks.map((b) => [b.id, b]));
-  const remainingBlocks = availableBlocks.filter((b) => !selectedIds.includes(b.id));
+  const remainingBlocks = shuffledBlocks.filter((b) => !selectedIds.includes(b.id));
+
+  const toggleBlockHint = (id: string) => {
+    setRevealedHintIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
+
+  const romajiVisible = (jp: string) =>
+    progress.romajiMode !== 'never' &&
+    shouldDisplayRomaji(jp, progress.romajiMode, progress.masteredKana);
 
   const handleAddBlock = (block: PhraseToken) => {
     if (status === 'correct') return;
@@ -84,11 +120,21 @@ export const BlockBuilderExercise: React.FC<BlockBuilderExerciseProps> = ({
         <p className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
           &ldquo;{promptPt}&rdquo;
         </p>
-        {contextTip && (
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2">
-            💡 {contextTip}
-          </p>
-        )}
+        {contextTip &&
+          (showTip ? (
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2">
+              💡 {contextTip}
+            </p>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setShowTip(true)}
+              className="inline-flex items-center gap-1.5 mt-2 px-2.5 py-1 rounded-lg bg-white/70 dark:bg-slate-800 border border-indigo-200 dark:border-indigo-800 text-[11px] font-semibold text-indigo-700 dark:text-indigo-300"
+            >
+              <Lightbulb size={12} />
+              <span>Ver dica</span>
+            </button>
+          ))}
       </div>
 
       {/* Área de Montagem (Slots) */}
@@ -126,28 +172,40 @@ export const BlockBuilderExercise: React.FC<BlockBuilderExerciseProps> = ({
             selectedIds.map((id) => {
               const b = blockMap[id];
               if (!b) return null;
-              const showRomaji = shouldDisplayRomaji(
-                b.jp,
-                progress.romajiMode,
-                progress.masteredKana
-              );
+              const showRomaji = romajiVisible(b.jp);
               return (
-                <button
-                  key={b.id}
-                  type="button"
-                  onClick={() => handleRemoveBlock(b.id)}
-                  disabled={status === 'correct'}
-                  className="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border-2 border-indigo-400 dark:border-indigo-500 shadow-sm flex flex-col items-center transition-transform active:scale-95"
-                >
-                  <span className="font-jp font-bold text-lg text-slate-900 dark:text-white">
-                    {b.jp}
-                  </span>
-                  {showRomaji && (
-                    <span className="text-[11px] font-medium text-indigo-600 dark:text-indigo-300">
-                      {b.romaji}
+                <span key={b.id} className="inline-flex flex-col items-center gap-0.5">
+                  <button
+                    type="button"
+                    onClick={() => handleRemoveBlock(b.id)}
+                    disabled={status === 'correct'}
+                    className="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border-2 border-indigo-400 dark:border-indigo-500 shadow-sm flex flex-col items-center transition-transform active:scale-95"
+                  >
+                    <span className="font-jp font-bold text-lg text-slate-900 dark:text-white">
+                      {b.jp}
                     </span>
-                  )}
-                </button>
+                    {showRomaji && (
+                      <span className="text-[11px] font-medium text-indigo-600 dark:text-indigo-300">
+                        {b.romaji}
+                      </span>
+                    )}
+                  </button>
+                  {b.ptHint &&
+                    (revealedHintIds.has(b.id) ? (
+                      <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                        {b.ptHint}
+                      </span>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => toggleBlockHint(b.id)}
+                        aria-label={`Ver tradução de ${b.jp}`}
+                        className="inline-flex items-center gap-0.5 text-[10px] font-semibold text-slate-400 hover:text-sakura-600 dark:text-slate-500 dark:hover:text-sakura-400"
+                      >
+                        <Eye size={10} /> tradução
+                      </button>
+                    ))}
+                </span>
               );
             })
           )}
@@ -161,28 +219,40 @@ export const BlockBuilderExercise: React.FC<BlockBuilderExerciseProps> = ({
         </span>
         <div className="flex flex-wrap gap-2.5">
           {remainingBlocks.map((b) => {
-            const showRomaji = shouldDisplayRomaji(
-              b.jp,
-              progress.romajiMode,
-              progress.masteredKana
-            );
+            const showRomaji = romajiVisible(b.jp);
             return (
-              <button
-                key={b.id}
-                type="button"
-                onClick={() => handleAddBlock(b)}
-                disabled={status === 'correct'}
-                className="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-sakura-400 dark:hover:border-sakura-500 shadow-sm hover:shadow transition-all active:scale-95 flex flex-col items-center"
-              >
-                <span className="font-jp font-bold text-lg text-slate-900 dark:text-white">
-                  {b.jp}
-                </span>
-                {showRomaji && (
-                  <span className="text-xs font-medium text-sakura-600 dark:text-sakura-400">
-                    {b.romaji}
+              <span key={b.id} className="inline-flex flex-col items-center gap-0.5">
+                <button
+                  type="button"
+                  onClick={() => handleAddBlock(b)}
+                  disabled={status === 'correct'}
+                  className="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-sakura-400 dark:hover:border-sakura-500 shadow-sm hover:shadow transition-all active:scale-95 flex flex-col items-center"
+                >
+                  <span className="font-jp font-bold text-lg text-slate-900 dark:text-white">
+                    {b.jp}
                   </span>
-                )}
-              </button>
+                  {showRomaji && (
+                    <span className="text-xs font-medium text-sakura-600 dark:text-sakura-400">
+                      {b.romaji}
+                    </span>
+                  )}
+                </button>
+                {b.ptHint &&
+                  (revealedHintIds.has(b.id) ? (
+                    <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                      {b.ptHint}
+                    </span>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => toggleBlockHint(b.id)}
+                      aria-label={`Ver tradução de ${b.jp}`}
+                      className="inline-flex items-center gap-0.5 text-[10px] font-semibold text-slate-400 hover:text-sakura-600 dark:text-slate-500 dark:hover:text-sakura-400"
+                    >
+                      <Eye size={10} /> tradução
+                    </button>
+                  ))}
+              </span>
             );
           })}
         </div>

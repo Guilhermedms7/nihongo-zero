@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Eye } from 'lucide-react';
 import { useProgress } from '../context/ProgressContext';
 import { shouldDisplayRomaji } from '../utils/romajiHelper';
@@ -11,6 +11,8 @@ interface JapaneseTextProps {
   align?: 'left' | 'center';
   allowPeek?: boolean;
   className?: string;
+  /** 'inverted' para balões coloridos (texto branco), ex.: histórico do diálogo. */
+  tone?: 'default' | 'inverted';
 }
 
 export const JapaneseText: React.FC<JapaneseTextProps> = ({
@@ -21,11 +23,20 @@ export const JapaneseText: React.FC<JapaneseTextProps> = ({
   align = 'left',
   allowPeek = true,
   className = '',
+  tone = 'default',
 }) => {
   const { progress } = useProgress();
   const [peeked, setPeeked] = useState(false);
 
-  const showAuto = shouldDisplayRomaji(jp, progress.romajiMode, progress.masteredKana);
+  // Novo texto (ex.: próxima fala do diálogo) nasce oculto de novo.
+  useEffect(() => {
+    setPeeked(false);
+  }, [jp, romaji]);
+
+  // 'never': nunca automático — só pelo clique em "ver romaji" (peek).
+  const showAuto =
+    progress.romajiMode !== 'never' &&
+    shouldDisplayRomaji(jp, progress.romajiMode, progress.masteredKana);
   const visibleRomaji = showAuto || peeked;
 
   const jpSizeClass =
@@ -44,12 +55,20 @@ export const JapaneseText: React.FC<JapaneseTextProps> = ({
 
   return (
     <div className={`inline-flex flex-col gap-0.5 ${alignClass} ${className}`}>
-      <span className={`font-jp text-slate-900 dark:text-white leading-snug ${jpSizeClass}`}>
+      <span
+        className={`font-jp leading-snug ${jpSizeClass} ${
+          tone === 'inverted' ? 'text-white' : 'text-slate-900 dark:text-white'
+        }`}
+      >
         {jp}
       </span>
 
       {visibleRomaji ? (
-        <span className={`${romajiSizeClass} text-sakura-600 dark:text-sakura-400 tracking-wide`}>
+        <span
+          className={`${romajiSizeClass} tracking-wide ${
+            tone === 'inverted' ? 'text-rose-100' : 'text-sakura-600 dark:text-sakura-400'
+          }`}
+        >
           {romaji}
         </span>
       ) : allowPeek ? (
@@ -59,8 +78,16 @@ export const JapaneseText: React.FC<JapaneseTextProps> = ({
             e.stopPropagation();
             setPeeked(true);
           }}
-          className="inline-flex items-center gap-1 text-[11px] text-emerald-600 dark:text-emerald-400 hover:underline mt-0.5"
-          title="Você já aprendeu os Kanas desta palavra! Clique se quiser conferir o Romaji."
+          className={`inline-flex items-center gap-1 text-[11px] hover:underline mt-0.5 ${
+            tone === 'inverted'
+              ? 'text-rose-100'
+              : 'text-emerald-600 dark:text-emerald-400'
+          }`}
+          title={
+            progress.romajiMode === 'never'
+              ? 'Romaji oculto pelo modo Nunca. Clique para conferir só desta vez.'
+              : 'Você já aprendeu os Kanas desta palavra! Clique se quiser conferir o Romaji.'
+          }
         >
           <Eye size={12} />
           <span>ver romaji</span>
@@ -68,7 +95,13 @@ export const JapaneseText: React.FC<JapaneseTextProps> = ({
       ) : null}
 
       {pt && (
-        <span className="text-sm text-slate-600 dark:text-slate-300 mt-0.5">
+        <span
+          className={`text-sm mt-0.5 ${
+            tone === 'inverted'
+              ? 'text-white/90 pt-1 border-t border-white/20'
+              : 'text-slate-600 dark:text-slate-300'
+          }`}
+        >
           {pt}
         </span>
       )}

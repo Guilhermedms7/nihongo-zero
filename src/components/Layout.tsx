@@ -10,6 +10,7 @@ import {
   Sun,
   Moon,
   Languages,
+  BookOpen,
 } from 'lucide-react';
 import { useProgress } from '../context/ProgressContext';
 import { VoiceFallbackBanner } from './VoiceFallbackBanner';
@@ -20,6 +21,7 @@ export const Layout: React.FC = () => {
   const navItems = [
     { to: '/', label: 'Trilha', icon: Map, end: true },
     { to: '/kana', label: 'Quadro Kana', icon: Grid, end: false },
+    { to: '/kanji', label: 'Kanji', icon: BookOpen, end: false },
     { to: '/revisao', label: 'Flashcards', icon: Layers, end: false },
     { to: '/configuracoes', label: 'Backup & Ajustes', icon: Settings, end: false },
   ];

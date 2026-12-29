@@ -6,6 +6,14 @@ import {
   KANA_ROWS_META,
 } from '../data/kanaData';
 import { KanaCharacter, KanaSystem } from '../types';
+import {
+  ADVANCED_ROWS_META,
+  DAKUTEN_HIRAGANA,
+  DAKUTEN_KATAKANA,
+  SMALL_KANA_NOTES,
+  YOON_HIRAGANA,
+  YOON_KATAKANA,
+} from '../data/kanaAdvanced';
 import { useProgress } from '../context/ProgressContext';
 import { ttsService } from '../services/ttsService';
 import { KanaMnemonicCard } from '../components/KanaMnemonicCard';
@@ -16,6 +24,61 @@ export const KanaChartPage: React.FC = () => {
   const [selectedKana, setSelectedKana] = useState<KanaCharacter | null>(null);
 
   const currentList = activeTab === 'hiragana' ? HIRAGANA_LIST : KATAKANA_LIST;
+  const advancedList =
+    activeTab === 'hiragana'
+      ? [...DAKUTEN_HIRAGANA, ...YOON_HIRAGANA]
+      : [...DAKUTEN_KATAKANA, ...YOON_KATAKANA];
+  const advancedMastered = advancedList.filter((k) =>
+    progress.masteredKana.includes(k.char)
+  ).length;
+
+  const renderRow = (rowMeta: { key: string; label: string; description: string }, chars: KanaCharacter[]) => (
+    <div
+      key={rowMeta.key}
+      className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-3"
+    >
+      <div className="flex flex-wrap items-baseline justify-between gap-1">
+        <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+          {rowMeta.label}
+        </h2>
+        <span className="text-xs text-slate-500 dark:text-slate-400">{rowMeta.description}</span>
+      </div>
+      <div className="grid grid-cols-3 sm:grid-cols-5 gap-2.5 sm:gap-3">
+        {chars.map((kana) => {
+          const isMastered = progress.masteredKana.includes(kana.char);
+          const isSelected = selectedKana?.id === kana.id;
+          return (
+            <button
+              key={kana.id}
+              type="button"
+              onClick={() => handleSelectChar(kana)}
+              className={`relative rounded-2xl p-3.5 sm:p-4 border-2 transition-all active:scale-95 flex flex-col items-center justify-center gap-1 group ${
+                isSelected
+                  ? 'border-sakura-500 bg-sakura-50/70 dark:bg-slate-800 ring-2 ring-sakura-400/30'
+                  : isMastered
+                    ? 'border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/20 hover:border-emerald-400'
+                    : 'border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 hover:border-sakura-300 dark:hover:border-slate-600'
+              }`}
+            >
+              {isMastered && (
+                <CheckCircle2 size={14} className="absolute top-2 right-2 text-emerald-500" />
+              )}
+              <Volume2
+                size={13}
+                className="absolute top-2 left-2 text-slate-300 dark:text-slate-600 group-hover:text-sakura-500 transition-colors"
+              />
+              <span className="font-jp text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
+                {kana.char}
+              </span>
+              <span className="text-xs font-bold uppercase tracking-wider text-sakura-600 dark:text-sakura-400">
+                {kana.romaji}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
   const masteredInTab = currentList.filter((k) =>
     progress.masteredKana.includes(k.char)
   ).length;
@@ -109,63 +172,55 @@ export const KanaChartPage: React.FC = () => {
 
       {/* Quadro Completo Organizado por Famílias */}
       <div className="space-y-5">
-        {KANA_ROWS_META.map((rowMeta) => {
-          const chars = currentList.filter((k) => k.row === rowMeta.key);
-          return (
+        {KANA_ROWS_META.map((rowMeta) =>
+          renderRow(rowMeta, currentList.filter((k) => k.row === rowMeta.key))
+        )}
+      </div>
+
+      {/* Kana Avançado: dakuten, handakuten e yoon */}
+      <div className="space-y-5">
+        <div className="bg-gradient-to-r from-violet-600 to-indigo-700 text-white rounded-3xl p-6 shadow-lg space-y-1">
+          <h2 className="text-xl sm:text-2xl font-extrabold">Kana Avançado: aspinhas, bolinha e combinações</h2>
+          <p className="text-sm text-violet-100">
+            Você já conhece as 92 letras básicas. Com duas aspinhas (dakuten), uma bolinha
+            (handakuten) e o ゃゅょ pequeno (yoon), o quadro fica completo — é assim que se
+            escreve がっこう (escola), でんしゃ (trem) e きょう (hoje). Dominados aqui:{' '}
+            <strong>
+              {advancedMastered} de {advancedList.length}
+            </strong>
+          </p>
+        </div>
+        {ADVANCED_ROWS_META.map((rowMeta) =>
+          renderRow(rowMeta, advancedList.filter((k) => k.row === rowMeta.key))
+        )}
+      </div>
+
+      {/* Sons especiais: っ, ー e vogais longas */}
+      <div className="space-y-4">
+        <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
+          Sons especiais que mudam a palavra
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {SMALL_KANA_NOTES.map((note) => (
             <div
-              key={rowMeta.key}
-              className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-3"
+              key={note.char}
+              className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-2"
             >
-              <div className="flex flex-wrap items-baseline justify-between gap-1">
-                <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
-                  {rowMeta.label}
-                </h2>
-                <span className="text-xs text-slate-500 dark:text-slate-400">
-                  {rowMeta.description}
+              <div className="flex items-baseline gap-3">
+                <span className="font-jp text-3xl font-extrabold text-sakura-600 dark:text-sakura-400">
+                  {note.char}
+                </span>
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                  {note.romaji}
                 </span>
               </div>
-
-              <div className="grid grid-cols-3 sm:grid-cols-5 gap-2.5 sm:gap-3">
-                {chars.map((kana) => {
-                  const isMastered = progress.masteredKana.includes(kana.char);
-                  const isSelected = selectedKana?.id === kana.id;
-
-                  return (
-                    <button
-                      key={kana.id}
-                      type="button"
-                      onClick={() => handleSelectChar(kana)}
-                      className={`relative rounded-2xl p-3.5 sm:p-4 border-2 transition-all active:scale-95 flex flex-col items-center justify-center gap-1 group ${
-                        isSelected
-                          ? 'border-sakura-500 bg-sakura-50/70 dark:bg-slate-800 ring-2 ring-sakura-400/30'
-                          : isMastered
-                            ? 'border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/20 hover:border-emerald-400'
-                            : 'border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 hover:border-sakura-300 dark:hover:border-slate-600'
-                      }`}
-                    >
-                      {isMastered && (
-                        <CheckCircle2
-                          size={14}
-                          className="absolute top-2 right-2 text-emerald-500"
-                        />
-                      )}
-                      <Volume2
-                        size={13}
-                        className="absolute top-2 left-2 text-slate-300 dark:text-slate-600 group-hover:text-sakura-500 transition-colors"
-                      />
-                      <span className="font-jp text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
-                        {kana.char}
-                      </span>
-                      <span className="text-xs font-bold uppercase tracking-wider text-sakura-600 dark:text-sakura-400">
-                        {kana.romaji}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+              <p className="text-sm font-bold text-slate-900 dark:text-white">{note.title}</p>
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                {note.description}
+              </p>
             </div>
-          );
-        })}
+          ))}
+        </div>
       </div>
     </div>
   );

@@ -94,6 +94,23 @@ export const MODULE_2: Module = {
           },
         },
         {
+          id: 'm2-l1-s5b',
+          type: 'exercise',
+          title: 'Revisão Relâmpago: さ・ち・つ・な・の・ん',
+          exercise: {
+            id: 'ex-m2-l1-3',
+            type: 'multiple-choice',
+            prompt: 'Sem olhar o romaji: qual kana tem o som "tsu"?',
+            highlightJp: 'つ',
+            options: [
+              { id: 'opt-tsu', label: 'つ (tsu)', jp: 'つ', romaji: 'tsu', isCorrect: true, feedback: 'Isso! つ é o "tsu", como em tsunami. E os vizinhos: さ (sa), ち (chi), な (na), の (no) e ん (n).' },
+              { id: 'opt-chi', label: 'ち (chi)', jp: 'ち', romaji: 'chi', isCorrect: false, feedback: 'ち é "chi" (como em "tchau" suave). O "tsu" é つ.' },
+              { id: 'opt-sa', label: 'さ (sa)', jp: 'さ', romaji: 'sa', isCorrect: false, feedback: 'さ é "sa". O "tsu" é つ, o kana que parece uma onda.' },
+            ],
+            explanation: 'Revisão dos sons especiais: さ (sa), し (shi), ち (chi), つ (tsu), な (na), の (no), ん (n). Eles voltam nos flashcards!',
+          },
+        },
+        {
           id: 'm2-l1-s6',
           type: 'exercise',
           title: 'Monte a palavra "Eu" em Hiragana',
@@ -124,7 +141,7 @@ export const MODULE_2: Module = {
       subtitle: 'Watashi wa ... desu e o crachá mágico da partícula は (wa)',
       estimatedMinutes: 7,
       xpReward: 75,
-      unlockedKanaIds: ['h-ha'],
+      unlockedKanaIds: ['h-ha', 'h-de', 'k-bu', 'k-ji', 'h-ji'],
       unlockedVocabIds: ['v-watashi', 'v-part-wa', 'v-desu', 'v-burajirujin'],
       steps: [
         {
@@ -156,6 +173,13 @@ export const MODULE_2: Module = {
               literalPt: 'Eu [sobre mim] Ana sou.',
             },
           ],
+        },
+        {
+          id: 'm2-l2-s1b',
+          type: 'kana-intro',
+          title: 'Kana da apresentação: は・で・ブラジル',
+          introText: 'O は (ha) é a estrela da lição — como partícula, lê-se "wa". O で (de) é o て com dakuten, de です. E ブラジル (Burajiru) é katakana, o alfabeto das palavras estrangeiras, que o Módulo 3 apresenta com calma; por enquanto, decore o bloco "Burajirujin = brasileiro(a)".',
+          kanaIds: ['h-ha', 'h-de', 'k-bu', 'k-ji', 'h-ji'],
         },
         {
           id: 'm2-l2-s2',

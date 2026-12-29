@@ -18,7 +18,7 @@ export const MODULE_3: Module = {
       subtitle: 'Café, Game, TV, Hotel e o tracinho mágico ー',
       estimatedMinutes: 7,
       xpReward: 80,
-      unlockedKanaIds: ['k-ko', 'k-hi', 'k-te', 'k-re', 'k-ho', 'k-ru', 'k-mu', 'k-n'],
+      unlockedKanaIds: ['k-ko', 'k-hi', 'k-te', 'k-re', 'k-ho', 'k-ru', 'k-mu', 'k-n', 'k-ge', 'k-bi', 'k-pa'],
       unlockedVocabIds: ['v-koohii', 'v-geemu', 'v-terebi', 'v-hoteru', 'v-pan'],
       steps: [
         {
@@ -44,6 +44,13 @@ export const MODULE_3: Module = {
           kanaIds: ['k-ko', 'k-hi', 'k-te', 'k-re', 'k-ho', 'k-ru', 'k-mu', 'k-n'],
         },
         {
+          id: 'm3-l1-s2b',
+          type: 'kana-intro',
+          title: 'Dakuten também no katakana: ゲ・ビ・パ',
+          introText: 'Lembra dos tracinhos do Módulo 1? No katakana é igual: ケ (ke) com dakuten vira ゲ (ge, de ゲーム), ヒ (hi) vira ビ (bi, de テレビ) e ハ com bolinha vira パ (pa, de パン).',
+          kanaIds: ['k-ge', 'k-bi', 'k-pa'],
+        },
+        {
           id: 'm3-l1-s3',
           type: 'vocab-intro',
           title: '5 Palavras em Katakana que Você Vai Reconhecer na Hora',
@@ -57,7 +64,7 @@ export const MODULE_3: Module = {
           exercise: {
             id: 'ex-m3-l1-1',
             type: 'multiple-choice',
-            prompt: 'Você está andando por Kyoto com sua mala e vê esta placa luminosa num prédio. O que é este lugar?',
+            prompt: 'Você está andando por Quioto com sua mala e vê esta placa luminosa num prédio. O que é este lugar?',
             highlightJp: 'ホテル',
             highlightRomaji: 'hoteru',
             audioText: 'ホテル',
@@ -82,6 +89,23 @@ export const MODULE_3: Module = {
               },
             ],
             explanation: 'ホテル (hoteru) é a adaptação japonesa da palavra "Hotel".',
+          },
+        },
+        {
+          id: 'm3-l1-s4b',
+          type: 'exercise',
+          title: 'Decifrando o Cardápio: コーヒー e パン',
+          exercise: {
+            id: 'ex-m3-l1-3',
+            type: 'multiple-choice',
+            prompt: 'No cardápio está escrito コーヒー. O tracinho ー alonga a vogal anterior. O que é?',
+            highlightJp: 'コーヒー',
+            options: [
+              { id: 'opt-koohii', label: 'Café (koohii)', jp: 'コーヒー', romaji: 'koohii', isCorrect: true, feedback: 'Isso! コ (ko) + ー alonga o "o", ヒ (hi) + ー alonga o "i": koohii = café. E パン (pan) é o pão do cardápio!' },
+              { id: 'opt-geemu', label: 'Game (geemu)', jp: 'ゲーム', romaji: 'geemu', isCorrect: false, feedback: 'ゲーム é o game. コーヒー, com o コ no início, é café.' },
+              { id: 'opt-pan', label: 'Pão (pan)', jp: 'パン', romaji: 'pan', isCorrect: false, feedback: 'パン é pão. コーヒー é café — repare nos dois tracinhos de vogal longa.' },
+            ],
+            explanation: 'コーヒー (koohii = café) e パン (pan = pão): duas palavras de cardápio que você já lê sozinho(a)!',
           },
         },
         {
@@ -242,7 +266,7 @@ export const MODULE_3: Module = {
       subtitle: 'Peça água, café, pão ou qualquer item do cardápio sem travar',
       estimatedMinutes: 6,
       xpReward: 85,
-      unlockedKanaIds: ['k-a', 'k-i'],
+      unlockedKanaIds: ['k-a', 'k-i', 'h-zu', 'h-da'],
       unlockedVocabIds: ['v-mizu', 'v-kudasai'],
       steps: [
         {
@@ -272,6 +296,13 @@ export const MODULE_3: Module = {
               pt: 'Isto aqui, por favor!',
             },
           ],
+        },
+        {
+          id: 'm3-l3-s1b',
+          type: 'kana-intro',
+          title: 'Kana do pedido: ア・イ・ず・だ',
+          introText: 'ア (a) e イ (i) são as vogais do katakana. E os dakuten de hoje: す (su) com tracinho vira ず (zu, de みず) e た (ta) vira だ (da, de ください).',
+          kanaIds: ['k-a', 'k-i', 'h-zu', 'h-da'],
         },
         {
           id: 'm3-l3-s2',
@@ -365,8 +396,8 @@ export const MODULE_3: Module = {
   ],
   miniDialogue: {
     id: 'diag-mod-3',
-    title: 'Em uma Cafeteria Aconchegante em Kyoto',
-    settingDescription: 'Você entrou num café tradicional em Kyoto. Chame o barista, tire uma dúvida sobre o balcão e faça seu pedido!',
+    title: 'Em uma Cafeteria Aconchegante em Quioto',
+    settingDescription: 'Você entrou num café tradicional em Quioto. Chame o barista, tire uma dúvida sobre o balcão e faça seu pedido!',
     exchanges: [
       {
         id: 'd3-e1',

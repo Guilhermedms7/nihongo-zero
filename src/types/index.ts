@@ -24,7 +24,7 @@ export interface VocabularyItem {
   jp: string;
   romaji: string;
   pt: string;
-  category: 'cumprimento' | 'pronome' | 'particula' | 'katakana' | 'numero' | 'verbo' | 'substantivo' | 'expressao';
+  category: 'cumprimento' | 'pronome' | 'particula' | 'katakana' | 'numero' | 'verbo' | 'substantivo' | 'expressao' | 'lugar' | 'transporte' | 'adjetivo' | 'tempo' | 'posicao' | 'familia' | 'clima' | 'dinheiro' | 'trabalho';
   moduleId: string;
   lessonId: string;
   note?: string;
@@ -163,10 +163,24 @@ export interface Module {
   title: string;
   subtitle: string;
   description: string;
-  iconName: 'Sparkles' | 'Puzzle' | 'Coffee' | 'Compass';
-  accentColor: 'sakura' | 'indigo' | 'amber' | 'emerald';
+  iconName: 'Sparkles' | 'Puzzle' | 'Coffee' | 'Compass' | 'MapPin' | 'Clock' | 'Home' | 'Hand' | 'Heart' | 'Sun' | 'HeartPulse' | 'ShoppingBag' | 'Coins' | 'Briefcase';
+  accentColor: 'sakura' | 'indigo' | 'amber' | 'emerald' | 'sky' | 'violet' | 'teal' | 'rose' | 'fuchsia' | 'orange' | 'red' | 'lime' | 'cyan' | 'blue';
   lessons: Lesson[];
   miniDialogue: MiniDialogue;
+}
+
+export type ReviewGrade = 'again' | 'hard' | 'good' | 'easy';
+
+export interface SrsCardState {
+  /** Intervalo atual até a próxima revisão, em dias (0 = revisar hoje de novo). */
+  intervalDays: number;
+  /** Fator de facilidade estilo SM-2 (mínimo 1.3). */
+  ease: number;
+  repetitions: number;
+  lapses: number;
+  /** Data local YYYY-MM-DD em que o cartão vence. */
+  dueDate: string;
+  lastReviewedDate: string | null;
 }
 
 export interface UserProgress {
@@ -181,4 +195,10 @@ export interface UserProgress {
   romajiMode: RomajiMode;
   theme: ThemeMode;
   reviewedFlashcardsCount: number;
+  /** Estado SRS por id de flashcard (ex.: 'fc-kana-h-a', 'fc-vocab-v-eki'). */
+  srsCards: Record<string, SrsCardState>;
+  /** Meta diária de revisões de flashcards. */
+  dailyReviewGoal: number;
+  /** Revisões feitas hoje (para a meta diária). */
+  reviewsToday: { date: string; count: number } | null;
 }

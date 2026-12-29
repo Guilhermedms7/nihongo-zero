@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { LESSON_BY_ID, MODULE_BY_ID, ALL_LESSONS } from '../data/modulesData';
 import { KANA_BY_ID } from '../data/kanaData';
+import { ADVANCED_KANA_BY_ID } from '../data/kanaAdvanced';
 import { VOCAB_BY_ID } from '../data/vocabularyData';
 import { useProgress } from '../context/ProgressContext';
 import { KanaMnemonicCard } from '../components/KanaMnemonicCard';
@@ -139,7 +140,7 @@ export const LessonPlayerPage: React.FC = () => {
               Kanas da Lição
             </span>
             <p className="font-jp text-xl font-bold text-slate-900 dark:text-white mt-1">
-              {lesson.unlockedKanaIds.map((id) => KANA_BY_ID[id]?.char).join(' ') || 'Revisão prática'}
+              {lesson.unlockedKanaIds.map((id) => (KANA_BY_ID[id] ?? ADVANCED_KANA_BY_ID[id])?.char).join(' ') || 'Revisão prática'}
             </p>
           </div>
         </div>
@@ -302,7 +303,7 @@ export const LessonPlayerPage: React.FC = () => {
             </p>
             <div className="grid grid-cols-1 gap-4">
               {currentStep.kanaIds.map((id) => {
-                const k = KANA_BY_ID[id];
+                const k = KANA_BY_ID[id] ?? ADVANCED_KANA_BY_ID[id];
                 if (!k) return null;
                 return <KanaMnemonicCard key={k.id} kana={k} />;
               })}

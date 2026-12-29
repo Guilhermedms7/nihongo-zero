@@ -257,7 +257,7 @@ export const MODULE_1: Module = {
       subtitle: 'Konnichiwa, Arigatou, Sumimasen, Hai e Iie na prática',
       estimatedMinutes: 6,
       xpReward: 70,
-      unlockedKanaIds: ['h-ha'],
+      unlockedKanaIds: ['h-ga'],
       unlockedVocabIds: ['v-konnichiwa', 'v-arigatou', 'v-sumimasen', 'v-hai', 'v-iie'],
       steps: [
         {
@@ -274,6 +274,28 @@ export const MODULE_1: Module = {
             { jp: 'ありがとう', romaji: 'arigatou', pt: 'Obrigado(a)!' },
             { jp: 'すみません', romaji: 'sumimasen', pt: 'Com licença / Desculpe!' },
           ],
+        },
+        {
+          id: 'm1-l3-s1b',
+          type: 'theory',
+          title: 'Antes dos cumprimentos: dois segredinhos de leitura',
+          subtitle: 'Decorar como som (por enquanto!) e os tracinhos que mudam o som',
+          paragraphs: [
+            'Os cumprimentos desta lição são expressões para decorar como um bloco de som, igual a "bom dia" inteiro — você ainda não precisa ler letra por letra. Nas próximas lições, cada kana deles vai sendo apresentado e a leitura se completa.',
+            'Repare no が de ありがとう (arigatou): ele é o か (ka) com dois tracinhos no canto, chamados dakuten. O dakuten deixa o som mais "pesado": ka vira ga, ta vira da, sa vira za. Você vai encontrar esses tracinhos em várias palavras daqui para frente — agora já sabe o que são!',
+            'Outro segredo: vogal longa. Em ありがとう, o う depois do と só alonga o "tô". Em いいえ, o segundo い alonga o "ii". E em palavras como せんせい (sensei, professor), o い depois do せ alonga o "sê". Não é uma sílaba nova: é a mesma vogal segurada por mais tempo.',
+          ],
+          tipBox: {
+            title: 'Dakuten = som pesado',
+            text: 'か→が (ka→ga), さ→ざ (sa→za), た→だ (ta→da), は→ば (ha→ba). Com uma bolinha (handakuten), は→ぱ (ha→pa). Guarde a ideia: tracinho = som mais pesado!',
+          },
+        },
+        {
+          id: 'm1-l3-s1c',
+          type: 'kana-intro',
+          title: 'Seu primeiro kana com dakuten: が (ga)',
+          introText: 'Toque no cartão para ouvir o が de ありがとう (arigatou). É o か com dakuten: ka pesado vira ga!',
+          kanaIds: ['h-ga'],
         },
         {
           id: 'm1-l3-s2',
@@ -393,15 +415,15 @@ export const MODULE_1: Module = {
         npcJp: 'こんにちは！',
         npcRomaji: 'Konnichiwa!',
         npcPt: 'Olá! / Boa tarde!',
-        promptPt: 'Cumprimente a Haruka, peça licença e pergunte educadamente se ali é a estação:',
+        promptPt: 'Cumprimente a Haruka, peça licença e aponte para a estação usando só as palavras que você já aprendeu (a frase completa com は/です/か vem no Módulo 2!):',
         choices: [
           {
             id: 'd1-e1-c1',
-            jp: 'こんにちは！すみません。ここはえきですか？',
-            romaji: 'Konnichiwa! Sumimasen. Koko wa eki desu ka?',
-            pt: 'Olá! Com licença. Aqui é a estação?',
+            jp: 'こんにちは！すみません。えき？',
+            romaji: 'Konnichiwa! Sumimasen. Eki?',
+            pt: 'Olá! Com licença. Estação? (apontando)',
             isCorrect: true,
-            feedback: 'Perfeito! Você cumprimentou, pediu licença e fez a pergunta que explica a resposta da Haruka.',
+            feedback: 'Perfeito! Com cumprimento + licença + a palavra-chave com entonação de pergunta, qualquer pessoa entende. A frase completa ここはえきですか vem no Módulo 2!',
           },
           {
             id: 'd1-e1-c2',
@@ -409,7 +431,7 @@ export const MODULE_1: Module = {
             romaji: 'Iie, arigatou.',
             pt: 'Não, obrigado.',
             isCorrect: false,
-            feedback: 'Ops! Dizer "Não, obrigado" não faz a pergunta. Use "Konnichiwa! Sumimasen. Koko wa eki desu ka?"',
+            feedback: 'Ops! Dizer "Não, obrigado" não faz a pergunta. Use "Konnichiwa! Sumimasen. Eki?" apontando para o lugar.',
           },
         ],
       },
@@ -417,9 +439,9 @@ export const MODULE_1: Module = {
         id: 'd1-e2',
         speakerName: 'Haruka (Moradora local)',
         speakerAvatar: '👩🏻',
-        npcJp: 'はい！ここ、えき！',
-        npcRomaji: 'Hai! Koko, eki!',
-        npcPt: 'Sim! Aqui (é a) estação!',
+        npcJp: 'はい！えき！',
+        npcRomaji: 'Hai! Eki!',
+        npcPt: 'Sim! Estação!',
         promptPt: 'Ela apontou confirmando que a estação é bem ali! Confirme que entendeu e agradeça:',
         choices: [
           {
@@ -428,7 +450,7 @@ export const MODULE_1: Module = {
             romaji: 'Hai! Arigatou!',
             pt: 'Sim / Entendi! Obrigado(a)!',
             isCorrect: true,
-            feedback: 'Brilhante! Você entendeu "koko" (aqui) e "eki" (estação) e agradeceu direitinho!',
+            feedback: 'Brilhante! Você entendeu "eki" (estação) e agradeceu direitinho!',
           },
           {
             id: 'd1-e2-c2',

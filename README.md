@@ -4,7 +4,7 @@ Aplicação web **100% estática, gratuita e sem backend** para ensinar Japonês
 
 ## ✨ Funcionalidades Principais
 
-- **Trilha Guiada em 20 Módulos (60 Lições Completas + 20 Mini-Diálogos) — rumo ao JLPT N5:**
+- **Trilha Guiada em 33 Módulos (99 Lições Completas + 33 Mini-Diálogos) — JLPT N5 completo:**
   1. *Boas-vindas ao Japonês & Primeiros Sons* (Hiragana/Katakana/Kanji em 1 min, Vogais, Linha K e cumprimentos).
   2. *Quem Sou Eu & Peças de Lego* (Novos Hiraganas, `Watashi wa ... desu`, partículas `は` e `か`).
   3. *Katakana Descomplicado & Pedidos* (Palavras estrangeiras como `コーヒー`, `ゲーム`, `テレビ`, `ホテル`, `これ/それ` e `... ください`).
@@ -25,11 +25,16 @@ Aplicação web **100% estática, gratuita e sem backend** para ensinar Japonês
   18. *Dar, Receber & Favores* (`あげます`/`もらいます`/`くれます`, favores com forma `て`).
   19. *Viagem & Hotel* (reserva, check-in, contador de noites, aeroporto e baldeação).
   20. *Opiniões, Potencial & Formatura* (`〜と思います`, `〜ことができます`, `〜でしょう`, kanji `本`/`語` e diálogo final).
-- **332 palavras de vocabulário** desbloqueadas ao longo da trilha, com notas em português.
+  21. *Desejos, Limites & Quantidades* (`〜がほしい`, `〜だけ`/`〜しか〜ない`, `あまり`/`ぜんぜん`, contadores de pessoas/minutos/vezes).
+  22. *Tempo, Motivos & Companhia* (`〜とき`, `〜ながら`, `どうして〜からです`, `〜や〜など`, finalidade `〜に行きます`).
+  23. *Adjetivos Completos & Indefinidos* (passado/negativo de adjetivos, `〜くなります`/`〜になります`, `なにか`/`だれも〜ない`).
+  24–32. *Vocabulário N5 em contexto* (comida, casa, cidade, escola/trabalho, natureza, saúde, pessoas, lazer/cultura, calendário/contadores — 45 palavras ensinadas por módulo).
+  33. *Revisão & Simulado N5* (estratégia de prova, exercícios estilo exame e diálogo final).
+- **805 palavras de vocabulário** desbloqueadas ao longo da trilha, com notas em português.
 - **Apoio Inteligente de Romaji:** Alterne globalmente entre *"Mostrar Romaji sempre"* e *"Esconder Romaji dos Kanas que já aprendi"*.
 - **Áudio Nativo Gratuito (`ja-JP`):** Áudios pré-gerados + Web Speech API com reprodução em velocidade normal (`1.0x`) e lenta (`0.65x`), mais aviso amigável de fallback. Conteúdo sem arquivo de áudio usa a voz do navegador automaticamente.
 - **Tabela Kana Completa:** 92 caracteres básicos (46 Hiragana + 46 Katakana) com som, mnemônicos visuais em português e palavra de exemplo — **mais o kana avançado**: dakuten/handakuten (`が ざ だ ば ぱ...`), combinações yōon (`きゃ しゃ ちゃ...`) e os sons especiais `っ`, `ー` e vogais longas.
-- **Primeiros Kanji:** 22 kanji essenciais (números, dias da semana, natureza, `人` e a dupla `本`/`語` de `日本語`) com leituras on/kun, mnemônico e palavra de exemplo com áudio.
+- **Kanji do N5:** 103 kanji (números, tempo, natureza, pessoas/família, ações, lugares, qualidades e a dupla `本`/`語`) com leituras on/kun, mnemônico e palavra de exemplo com áudio.
 - **Construtor de Frases em Blocos, Quizzes Explicativos e Chat Simulado.**
 - **Flashcards com Repetição Espaçada (SRS):** cada cartão é agendado (estilo SM-2 simplificado) conforme sua avaliação — *Errei / Difícil / Bom / Fácil* — com fila de vencidos, estatísticas, meta diária de revisões e XP sem farm. Progresso antigo é migrado automaticamente.
 - **Conquistas:** marcos de lições, kana, ofensiva, revisões e XP na página de configurações.
@@ -62,4 +67,4 @@ A validação de conteúdo garante que lições, kana, vocabulário, exercícios
 
 ## 🎯 Rumo ao JLPT N5
 
-A trilha está sendo expandida até cobrir o N5 de verdade (gramática, vocabulário e kanji), em levas com qualidade pedagógica acima de velocidade. O mapa de cobertura — coberto / parcial / faltando — vive em [`docs/mapa-n5.md`](docs/mapa-n5.md).
+A trilha cobre o N5 completo: gramática da lista padrão, 805 palavras ensinadas em contexto e 103 kanji apresentados, com revisão/simulado no módulo 33. O mapa de cobertura vive em [`docs/mapa-n5.md`](docs/mapa-n5.md). Próxima etapa possível: N4.

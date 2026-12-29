@@ -16,7 +16,7 @@ export const MODULE_25: Module = {
       order: 1,
       title: 'Os Cômodos da Casa',
       subtitle: 'Da entrada à cozinha: onde fica cada coisa',
-      estimatedMinutes: 17,
+      estimatedMinutes: 20,
       xpReward: 155,
       unlockedKanaIds: [],
       unlockedVocabIds: [
@@ -299,7 +299,7 @@ export const MODULE_25: Module = {
       order: 2,
       title: 'Objetos do Dia a Dia',
       subtitle: 'Papel, carteira, guarda-chuva, sabonete e o jornal da manhã',
-      estimatedMinutes: 17,
+      estimatedMinutes: 20,
       xpReward: 160,
       unlockedKanaIds: [],
       unlockedVocabIds: [
@@ -582,7 +582,7 @@ export const MODULE_25: Module = {
       order: 3,
       title: 'Mexendo nas Coisas: Abrir, Ligar, Emprestar',
       subtitle: 'Os verbos da casa — e procurar, perder e achar',
-      estimatedMinutes: 18,
+      estimatedMinutes: 20,
       xpReward: 165,
       unlockedKanaIds: [],
       unlockedVocabIds: [

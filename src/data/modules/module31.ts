@@ -16,7 +16,7 @@ export const MODULE_31: Module = {
       order: 1,
       title: 'Esportes: やきゅう・スキー・おどります',
       subtitle: 'Beisebol, esqui, pesca, judô e sumô — e o convite para o sábado',
-      estimatedMinutes: 16,
+      estimatedMinutes: 20,
       xpReward: 150,
       unlockedKanaIds: [],
       unlockedVocabIds: [
@@ -286,7 +286,7 @@ export const MODULE_31: Module = {
       order: 2,
       title: 'Cultura Japonesa: まつり・きもの・まんが',
       subtitle: 'Festival, fogos, templo, origami, mangá e karaokê',
-      estimatedMinutes: 17,
+      estimatedMinutes: 20,
       xpReward: 160,
       unlockedKanaIds: [],
       unlockedVocabIds: [
@@ -556,7 +556,7 @@ export const MODULE_31: Module = {
       order: 3,
       title: 'Mídia & Hobbies: しゅみ・ギター・コンサート',
       subtitle: 'Hobby, desenho, instrumentos, concerto, notícias e museu',
-      estimatedMinutes: 18,
+      estimatedMinutes: 20,
       xpReward: 165,
       unlockedKanaIds: [],
       unlockedVocabIds: [

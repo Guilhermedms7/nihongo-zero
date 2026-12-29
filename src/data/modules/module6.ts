@@ -16,7 +16,7 @@ export const MODULE_6: Module = {
       order: 1,
       title: 'Que Horas São? Hoje, Amanhã & Dias da Semana',
       subtitle: '〜じ (ji) para as horas, はん (han) para "e meia" e o padrão 〜ようび (youbi)',
-      estimatedMinutes: 12,
+      estimatedMinutes: 17,
       xpReward: 100,
       unlockedKanaIds: ['h-kyo', 'h-ge', 'h-bi', 'h-shu'],
       unlockedVocabIds: [
@@ -284,7 +284,7 @@ export const MODULE_6: Module = {
       order: 2,
       title: 'Adjetivos: Descrevendo o Mundo com です',
       subtitle: 'Gostoso, caro, grande, famoso... e como dizer do que você gosta',
-      estimatedMinutes: 12,
+      estimatedMinutes: 15,
       xpReward: 105,
       unlockedKanaIds: ['h-ya', 'h-fu'],
       unlockedVocabIds: [
@@ -517,7 +517,7 @@ export const MODULE_6: Module = {
       order: 3,
       title: 'O Passado Educado: 〜ました (mashita)',
       subtitle: 'Conte o que você comeu, bebeu, assistiu e aonde foi ontem',
-      estimatedMinutes: 10,
+      estimatedMinutes: 11,
       xpReward: 110,
       unlockedKanaIds: [],
       unlockedVocabIds: ['v-tabemashita', 'v-nomimashita', 'v-mimashita', 'v-ikimashita', 'v-masen-deshita', 'v-eiga'],

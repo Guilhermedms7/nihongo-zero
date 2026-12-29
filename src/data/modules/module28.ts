@@ -16,7 +16,7 @@ export const MODULE_28: Module = {
       order: 1,
       title: 'Natureza: もり・みずうみ・そら',
       subtitle: 'Floresta, bosque, lago, ilha — e o céu inteiro',
-      estimatedMinutes: 17,
+      estimatedMinutes: 20,
       xpReward: 160,
       unlockedKanaIds: [],
       unlockedVocabIds: [
@@ -286,7 +286,7 @@ export const MODULE_28: Module = {
       order: 2,
       title: 'Animais: とり・うま・あおい・あかい',
       subtitle: 'Do passarinho ao elefante — quem é maior que quem?',
-      estimatedMinutes: 17,
+      estimatedMinutes: 20,
       xpReward: 160,
       unlockedKanaIds: [],
       unlockedVocabIds: [
@@ -556,7 +556,7 @@ export const MODULE_28: Module = {
       order: 3,
       title: 'Clima Detalhado: はれ・くもり・にじ',
       subtitle: 'Sol, nublado, tempestade, arco-íris — e a previsão do tempo',
-      estimatedMinutes: 18,
+      estimatedMinutes: 20,
       xpReward: 165,
       unlockedKanaIds: [],
       unlockedVocabIds: [

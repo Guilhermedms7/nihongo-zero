@@ -350,7 +350,7 @@ export const MODULE_35: Module = {
       order: 3,
       title: 'Lojas, Serviços e a Cidade',
       subtitle: 'うわぎ・てぶくろ・おにぎり・こうばん — o cotidiano que faltava',
-      estimatedMinutes: 16,
+      estimatedMinutes: 15,
       xpReward: 170,
       unlockedKanaIds: [],
       unlockedVocabIds: ['v-bentou', 'v-chokoreeto', 'v-kukkii', 'v-kyandi', 'v-kouban', 'v-keikan', 'v-sakanaya', 'v-nikuya', 'v-bunbouguya', 'v-biyoushitsu', 'v-kuriiningu', 'v-minato'],

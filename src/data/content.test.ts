@@ -426,4 +426,34 @@ describe('documentação alinhada com o código', () => {
       expect(doc).toContain('três seções');
     }
   });
+
+  it('tempos estimados calibrados pela carga real da lição', () => {
+    // Fórmula documentada em docs/tempos.md: base + teoria + exemplos +
+    // vocabulário/kana novos + exercícios por tipo. Tolerância de 1 min
+    // para arredondamento editorial; fora disso, recalibrar.
+    const weights: Record<string, number> = {
+      'multiple-choice': 0.8,
+      'audio-listen': 1.0,
+      'block-builder': 1.2,
+      typing: 1.5,
+      shadowing: 1.5,
+    };
+    for (const lesson of ALL_LESSONS) {
+      let minutes = 1;
+      for (const step of lesson.steps) {
+        if (step.type === 'theory') {
+          minutes += step.paragraphs.join(' ').length / 1000;
+          minutes += (step.tipBox?.text.length ?? 0) / 1000;
+          minutes += (step.examples?.length ?? 0) * 0.3;
+        } else if (step.type === 'vocab-intro') minutes += step.vocabIds.length * 0.5;
+        else if (step.type === 'kana-intro') minutes += step.kanaIds.length * 0.5;
+        else if (step.type === 'exercise') minutes += weights[step.exercise.type] ?? 1;
+      }
+      const expected = Math.max(5, Math.round(minutes));
+      expect(
+        Math.abs(lesson.estimatedMinutes - expected),
+        `${lesson.id}: estimado ${lesson.estimatedMinutes} min, fórmula ${expected} min`
+      ).toBeLessThanOrEqual(1);
+    }
+  });
 });

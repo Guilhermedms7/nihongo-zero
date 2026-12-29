@@ -16,7 +16,7 @@ export const MODULE_30: Module = {
       order: 1,
       title: 'A Família Completa: おじいさん・おにいさん・きょうだい',
       subtitle: 'Avós, irmãos mais velhos, esposos, filhos, tios — ninguém fica de fora',
-      estimatedMinutes: 16,
+      estimatedMinutes: 22,
       xpReward: 150,
       unlockedKanaIds: [],
       unlockedVocabIds: [
@@ -286,7 +286,7 @@ export const MODULE_30: Module = {
       order: 2,
       title: 'Pessoas & Pronomes: かれ・かのじょ・みんな',
       subtitle: 'Ele, ela, nós, todos — e os tipos de pessoa da rua à loja',
-      estimatedMinutes: 17,
+      estimatedMinutes: 19,
       xpReward: 160,
       unlockedKanaIds: [],
       unlockedVocabIds: [
@@ -556,7 +556,7 @@ export const MODULE_30: Module = {
       order: 3,
       title: 'Vida Social: しょうかいします・やくそく・おじゃまします',
       subtitle: 'Apresentar, prometer, avisar, agradecer — e entrar na casa dos outros',
-      estimatedMinutes: 18,
+      estimatedMinutes: 21,
       xpReward: 165,
       unlockedKanaIds: [],
       unlockedVocabIds: [

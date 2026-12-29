@@ -16,7 +16,7 @@ export const MODULE_24: Module = {
       order: 1,
       title: 'Alimentos Básicos: にく・さかな・やさい',
       subtitle: 'Almoço, jantar e os ingredientes da cozinha japonesa',
-      estimatedMinutes: 17,
+      estimatedMinutes: 20,
       xpReward: 155,
       unlockedKanaIds: [],
       unlockedVocabIds: [
@@ -299,7 +299,7 @@ export const MODULE_24: Module = {
       order: 2,
       title: 'Pratos & Sabores: カレー・あまい・からい',
       subtitle: 'Katakana no cardápio, os cinco sabores e a fome que bate',
-      estimatedMinutes: 17,
+      estimatedMinutes: 20,
       xpReward: 160,
       unlockedKanaIds: [],
       unlockedVocabIds: [
@@ -582,7 +582,7 @@ export const MODULE_24: Module = {
       order: 3,
       title: 'No Restaurante: メニュー・おすすめ・おかいけい',
       subtitle: 'Pedir a recomendação, fazer o pedido e fechar a conta',
-      estimatedMinutes: 18,
+      estimatedMinutes: 20,
       xpReward: 165,
       unlockedKanaIds: [],
       unlockedVocabIds: [

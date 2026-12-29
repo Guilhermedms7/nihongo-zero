@@ -16,7 +16,7 @@ export const MODULE_29: Module = {
       order: 1,
       title: 'O Corpo Inteiro: かお・くち・せなか',
       subtitle: 'Rosto, nariz, dente, ombro, costas, joelho — e onde dói',
-      estimatedMinutes: 16,
+      estimatedMinutes: 19,
       xpReward: 150,
       unlockedKanaIds: [],
       unlockedVocabIds: [
@@ -286,7 +286,7 @@ export const MODULE_29: Module = {
       order: 2,
       title: 'Saúde no Médico: びょうき・せき・のど',
       subtitle: 'Doença, tosse, espirro, injeção — e a alta no fim',
-      estimatedMinutes: 17,
+      estimatedMinutes: 20,
       xpReward: 160,
       unlockedKanaIds: [],
       unlockedVocabIds: [
@@ -556,7 +556,7 @@ export const MODULE_29: Module = {
       order: 3,
       title: 'Rotina & Movimento: あらいます・はしります',
       subtitle: 'Lavar, escovar, vestir, correr, nadar — o corpo em ação',
-      estimatedMinutes: 18,
+      estimatedMinutes: 20,
       xpReward: 165,
       unlockedKanaIds: [],
       unlockedVocabIds: [

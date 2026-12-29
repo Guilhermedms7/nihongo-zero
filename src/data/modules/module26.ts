@@ -16,7 +16,7 @@ export const MODULE_26: Module = {
       order: 1,
       title: 'Lugares da Cidade: 〜かん・〜や',
       subtitle: 'Banco, correio, biblioteca — e a lojinha de cada coisa',
-      estimatedMinutes: 17,
+      estimatedMinutes: 20,
       xpReward: 160,
       unlockedKanaIds: [],
       unlockedVocabIds: [
@@ -286,7 +286,7 @@ export const MODULE_26: Module = {
       order: 2,
       title: 'Rua & Direções: みぎ・ひだり・まっすぐ',
       subtitle: 'Esquina, cruzamento, semáforo, ponte — e perto ou longe?',
-      estimatedMinutes: 17,
+      estimatedMinutes: 20,
       xpReward: 165,
       unlockedKanaIds: [],
       unlockedVocabIds: [
@@ -556,7 +556,7 @@ export const MODULE_26: Module = {
       order: 3,
       title: 'Transporte Urbano: きっぷ・かいさつ・ホーム',
       subtitle: 'Metrô, trem-bala, barco — embarcar, descer e chegar',
-      estimatedMinutes: 18,
+      estimatedMinutes: 20,
       xpReward: 165,
       unlockedKanaIds: [],
       unlockedVocabIds: [

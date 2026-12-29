@@ -49,9 +49,9 @@ describe('ttsService sem voz japonesa', () => {
     const { ttsService } = await import('./ttsService');
     // Texto propositalmente fora do manifesto (o conteúdo da trilha já tem MP3 embutido)
     ttsService.speak('むらさきのくも', 1.0);
-    await new Promise((r) => setTimeout(r, 20));
-
-    expect(FakeAudio.instances).toHaveLength(1);
+    // Espera condicionada (não sleep fixo): sob carga, 20 ms pode não bastar
+    // para a cadeia assíncrona do speak() criar o Audio.
+    await vi.waitFor(() => expect(FakeAudio.instances).toHaveLength(1));
     expect(FakeAudio.instances[0].src).toContain('translate_tts');
     expect(FakeAudio.instances[0].src).toContain(encodeURIComponent('むらさきのくも'));
     expect(synth.speak).not.toHaveBeenCalled();
@@ -63,9 +63,9 @@ describe('ttsService sem voz japonesa', () => {
 
     const { ttsService } = await import('./ttsService');
     ttsService.speak('そらをとぶ', 1.0);
-    await new Promise((r) => setTimeout(r, 20));
-
-    expect(FakeAudio.instances[0]?.src).toContain(encodeURIComponent('そらをとぶ'));
+    await vi.waitFor(() =>
+      expect(FakeAudio.instances[0]?.src).toContain(encodeURIComponent('そらをとぶ'))
+    );
   });
 
   it('texto do manifesto continua usando o MP3 embutido', async () => {
@@ -74,8 +74,8 @@ describe('ttsService sem voz japonesa', () => {
 
     const { ttsService } = await import('./ttsService');
     ttsService.speak('みず', 1.0);
-    await new Promise((r) => setTimeout(r, 20));
-
-    expect(FakeAudio.instances[0]?.src).toMatch(/^\/audio\/[a-f0-9]+\.mp3$/);
+    await vi.waitFor(() =>
+      expect(FakeAudio.instances[0]?.src).toMatch(/^\/audio\/[a-f0-9]+\.mp3$/)
+    );
   });
 });

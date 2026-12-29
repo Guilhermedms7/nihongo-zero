@@ -1,0 +1,382 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import {
+  Sparkles,
+  Puzzle,
+  Coffee,
+  Compass,
+  CheckCircle2,
+  Play,
+  MessageCircle,
+  Clock,
+  Zap,
+  BookOpen,
+  Languages,
+  ArrowRight,
+} from 'lucide-react';
+import { MODULES_LIST, ALL_LESSONS } from '../data/modulesData';
+import { useProgress } from '../context/ProgressContext';
+import { Module } from '../types';
+
+const MODULE_ICONS = {
+  Sparkles,
+  Puzzle,
+  Coffee,
+  Compass,
+};
+
+const ACCENT_STYLES: Record<
+  Module['accentColor'],
+  {
+    badge: string;
+    border: string;
+    headerBg: string;
+    iconBg: string;
+    btn: string;
+  }
+> = {
+  sakura: {
+    badge: 'bg-sakura-100 text-sakura-800 dark:bg-rose-950 dark:text-rose-200 border border-sakura-200 dark:border-rose-800',
+    border: 'border-slate-200 dark:border-slate-800',
+    headerBg: 'bg-gradient-to-r from-sakura-50/90 to-rose-50/30 dark:from-slate-900 dark:to-slate-900',
+    iconBg: 'bg-sakura-600 text-white',
+    btn: 'bg-sakura-600 hover:bg-sakura-700 text-white',
+  },
+  indigo: {
+    badge: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-200 border border-indigo-200 dark:border-indigo-800',
+    border: 'border-slate-200 dark:border-slate-800',
+    headerBg: 'bg-gradient-to-r from-indigo-50/90 to-purple-50/30 dark:from-slate-900 dark:to-slate-900',
+    iconBg: 'bg-indigo-600 text-white',
+    btn: 'bg-indigo-600 hover:bg-indigo-700 text-white',
+  },
+  amber: {
+    badge: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-200 border border-amber-200 dark:border-amber-800',
+    border: 'border-slate-200 dark:border-slate-800',
+    headerBg: 'bg-gradient-to-r from-amber-50/90 to-orange-50/30 dark:from-slate-900 dark:to-slate-900',
+    iconBg: 'bg-amber-500 text-white',
+    btn: 'bg-amber-500 hover:bg-amber-600 text-white',
+  },
+  emerald: {
+    badge: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800',
+    border: 'border-slate-200 dark:border-slate-800',
+    headerBg: 'bg-gradient-to-r from-emerald-50/90 to-teal-50/30 dark:from-slate-900 dark:to-slate-900',
+    iconBg: 'bg-emerald-600 text-white',
+    btn: 'bg-emerald-600 hover:bg-emerald-700 text-white',
+  },
+};
+
+export const TrailPage: React.FC = () => {
+  const { progress, setRomajiMode } = useProgress();
+
+  const totalLessons = ALL_LESSONS.length;
+  const completedCount = progress.completedLessons.length;
+  const overallPercent = Math.round((completedCount / totalLessons) * 100);
+
+  const nextLesson =
+    ALL_LESSONS.find((l) => !progress.completedLessons.includes(l.id)) ?? ALL_LESSONS[0];
+
+  return (
+    <div className="space-y-8">
+      {/* Hero de Boas-vindas & Progresso Geral */}
+      <section className="rounded-3xl bg-gradient-to-br from-sakura-600 via-rose-600 to-indigo-700 text-white p-6 sm:p-8 shadow-lg relative overflow-hidden">
+        <div className="absolute -right-6 -bottom-8 font-jp text-[150px] font-extrabold text-white/10 select-none pointer-events-none leading-none">
+          日本
+        </div>
+
+        <div className="relative z-10 max-w-2xl space-y-4">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-bold uppercase tracking-wider">
+            🌸 Curso 100% Gratuito • Para Iniciantes Absolutos
+          </span>
+
+          <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+            Aprenda Japonês do Absoluto Zero, passo a passo.
+          </h1>
+
+          <p className="text-sm sm:text-base text-rose-100 leading-relaxed">
+            Sem termos gramaticais assustadores. Aprenda os sons, memórias visuais dos caracteres e monte suas primeiras frases como peças de Lego!
+          </p>
+
+          <div className="pt-2 flex flex-wrap items-center gap-3">
+            <Link
+              to={`/licao/${nextLesson.id}`}
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white text-sakura-700 font-extrabold text-sm shadow-md hover:bg-rose-50 transition-all active:scale-95"
+            >
+              <Play size={17} className="fill-sakura-700" />
+              <span>
+                {completedCount === 0
+                  ? 'Começar Lição 1 Agora'
+                  : completedCount === totalLessons
+                    ? 'Revisar Trilha'
+                    : `Continuar: ${nextLesson.title}`}
+              </span>
+              <ArrowRight size={16} />
+            </Link>
+
+            <Link
+              to="/kana"
+              className="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm backdrop-blur-sm transition-colors"
+            >
+              <BookOpen size={17} />
+              <span>Explorar Quadro Kana</span>
+            </Link>
+          </div>
+        </div>
+
+        {/* Barra de Progresso e Resumo */}
+        <div className="relative z-10 mt-7 pt-5 border-t border-white/20 grid grid-cols-1 sm:grid-cols-4 gap-4 items-center">
+          <div className="sm:col-span-2 space-y-1.5">
+            <div className="flex justify-between text-xs font-bold">
+              <span>Progresso na Trilha Inicial</span>
+              <span>
+                {completedCount}/{totalLessons} lições ({overallPercent}%)
+              </span>
+            </div>
+            <div className="h-3 rounded-full bg-black/25 overflow-hidden">
+              <div
+                className="h-full rounded-full bg-emerald-400 transition-all duration-500"
+                style={{ width: `${overallPercent}%` }}
+              />
+            </div>
+          </div>
+
+          <div className="bg-white/10 rounded-2xl px-4 py-2.5 backdrop-blur-sm">
+            <div className="text-xs text-rose-100">Kanas Dominados</div>
+            <div className="text-lg font-extrabold">{progress.masteredKana.length} letras</div>
+          </div>
+
+          <div className="bg-white/10 rounded-2xl px-4 py-2.5 backdrop-blur-sm">
+            <div className="text-xs text-rose-100">Vocabulário</div>
+            <div className="text-lg font-extrabold">{progress.unlockedVocab.length} palavras</div>
+          </div>
+        </div>
+      </section>
+
+      {/* Seletor Rápido do Apoio de Romaji */}
+      <section className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+        <div className="flex items-start gap-3">
+          <div className="w-10 h-10 rounded-xl bg-sakura-50 dark:bg-slate-800 text-sakura-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+            <Languages size={20} />
+          </div>
+          <div>
+            <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+              Apoio de Leitura (Romaji)
+            </h2>
+            <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
+              Escolha ver sempre a leitura em letras latinas ou ocultar automaticamente nas palavras cujos Kanas você já aprendeu.
+            </p>
+          </div>
+        </div>
+
+        <div className="inline-flex rounded-xl p-1 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shrink-0 self-start sm:self-center">
+          <button
+            type="button"
+            onClick={() => setRomajiMode('always')}
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+              progress.romajiMode === 'always'
+                ? 'bg-white dark:bg-slate-900 text-sakura-600 dark:text-sakura-400 shadow-sm'
+                : 'text-slate-600 dark:text-slate-400'
+            }`}
+          >
+            Mostrar sempre
+          </button>
+          <button
+            type="button"
+            onClick={() => setRomajiMode('smart')}
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+              progress.romajiMode === 'smart'
+                ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-sm'
+                : 'text-slate-600 dark:text-slate-400'
+            }`}
+          >
+            Esconder Kanas aprendidos
+          </button>
+        </div>
+      </section>
+
+      {/* Trilha Visual dos 4 Módulos */}
+      <section className="space-y-8">
+        {MODULES_LIST.map((mod) => {
+          const Icon = MODULE_ICONS[mod.iconName];
+          const styles = ACCENT_STYLES[mod.accentColor];
+          const modCompletedCount = mod.lessons.filter((l) =>
+            progress.completedLessons.includes(l.id)
+          ).length;
+          const dialogueDone = progress.completedDialogues.includes(mod.miniDialogue.id);
+
+          return (
+            <div
+              key={mod.id}
+              className={`rounded-3xl bg-white dark:bg-slate-900 border ${styles.border} shadow-sm overflow-hidden`}
+            >
+              {/* Cabeçalho do Módulo */}
+              <div className={`${styles.headerBg} p-5 sm:p-6 border-b border-slate-100 dark:border-slate-800`}>
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div className="flex items-start gap-4">
+                    <div
+                      className={`w-12 h-12 rounded-2xl ${styles.iconBg} flex items-center justify-center shrink-0 shadow-sm`}
+                    >
+                      <Icon size={24} />
+                    </div>
+                    <div>
+                      <span className={`inline-block text-xs font-extrabold px-2.5 py-0.5 rounded-full ${styles.badge} mb-1.5`}>
+                        Módulo {mod.number} • {modCompletedCount}/{mod.lessons.length} lições
+                      </span>
+                      <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+                        {mod.title}
+                      </h2>
+                      <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-2xl">
+                        {mod.description}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Lista Passo a Passo de Lições + Mini-Diálogo Final */}
+              <div className="p-5 sm:p-6">
+                <div className="relative pl-6 sm:pl-8 space-y-4 before:content-[''] before:absolute before:left-2.5 sm:before:left-3.5 before:top-4 before:bottom-4 before:w-0.5 before:bg-slate-200 dark:before:bg-slate-800">
+                  {mod.lessons.map((lesson, idx) => {
+                    const isDone = progress.completedLessons.includes(lesson.id);
+                    const isNext = nextLesson.id === lesson.id && !isDone;
+                    const globalNumber =
+                      MODULES_LIST.slice(0, mod.number - 1).reduce(
+                        (acc, m) => acc + m.lessons.length,
+                        0
+                      ) +
+                      idx +
+                      1;
+
+                    return (
+                      <div key={lesson.id} className="relative">
+                        {/* Bolinha na linha da trilha */}
+                        <div
+                          className={`absolute -left-6 sm:-left-8 top-4 w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center border-2 ${
+                            isDone
+                              ? 'bg-emerald-500 border-emerald-500 text-white'
+                              : isNext
+                                ? 'bg-sakura-600 border-sakura-600 text-white ring-4 ring-sakura-500/20'
+                                : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-400'
+                          }`}
+                        >
+                          {isDone ? (
+                            <CheckCircle2 size={14} />
+                          ) : (
+                            <span className="text-[10px] font-extrabold">{globalNumber}</span>
+                          )}
+                        </div>
+
+                        {/* Card da Lição */}
+                        <Link
+                          to={`/licao/${lesson.id}`}
+                          className={`block rounded-2xl border p-4 sm:p-5 transition-all hover:shadow-md ${
+                            isNext
+                              ? 'border-sakura-400 dark:border-sakura-500 bg-sakura-50/30 dark:bg-slate-800/80 ring-1 ring-sakura-400/40'
+                              : isDone
+                                ? 'border-emerald-200/80 dark:border-emerald-900/50 bg-emerald-50/20 dark:bg-emerald-950/10'
+                                : 'border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-900/60 hover:border-slate-300 dark:hover:border-slate-700'
+                          }`}
+                        >
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div className="space-y-1">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
+                                  Lição {globalNumber}
+                                </span>
+                                {isNext && (
+                                  <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-sakura-600 text-white">
+                                    Próximo passo
+                                  </span>
+                                )}
+                                {isDone && (
+                                  <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
+                                    Concluída ✓
+                                  </span>
+                                )}
+                              </div>
+                              <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                                {lesson.title}
+                              </h3>
+                              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                                {lesson.subtitle}
+                              </p>
+                            </div>
+
+                            <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-200/60 dark:border-slate-800">
+                              <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+                                <span className="inline-flex items-center gap-1">
+                                  <Clock size={13} /> {lesson.estimatedMinutes} min
+                                </span>
+                                <span className="inline-flex items-center gap-1 font-semibold text-amber-600 dark:text-amber-400">
+                                  <Zap size={13} /> +{lesson.xpReward} XP
+                                </span>
+                              </div>
+
+                              <span
+                                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold ${
+                                  isDone
+                                    ? 'bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200'
+                                    : styles.btn
+                                }`}
+                              >
+                                <Play size={13} />
+                                <span>{isDone ? 'Revisar' : 'Iniciar'}</span>
+                              </span>
+                            </div>
+                          </div>
+                        </Link>
+                      </div>
+                    );
+                  })}
+
+                  {/* Mini-Diálogo Interativo de Fechamento do Módulo */}
+                  <div className="relative pt-1">
+                    <div
+                      className={`absolute -left-6 sm:-left-8 top-5 w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center border-2 ${
+                        dialogueDone
+                          ? 'bg-emerald-500 border-emerald-500 text-white'
+                          : 'bg-indigo-600 border-indigo-600 text-white'
+                      }`}
+                    >
+                      <MessageCircle size={13} />
+                    </div>
+
+                    <Link
+                      to={`/dialogo/${mod.id}`}
+                      className="block rounded-2xl border-2 border-dashed border-indigo-300 dark:border-indigo-800/80 bg-gradient-to-r from-indigo-50/60 to-purple-50/50 dark:from-indigo-950/30 dark:to-slate-900 p-4 sm:p-5 hover:border-indigo-400 transition-all"
+                    >
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                          <div className="flex items-center gap-2 mb-1">
+                            <span className="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                              💬 Mini-Diálogo Interativo • Módulo {mod.number}
+                            </span>
+                            {dialogueDone && (
+                              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
+                                Concluído ✓
+                              </span>
+                            )}
+                          </div>
+                          <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                            {mod.miniDialogue.title}
+                          </h3>
+                          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                            {mod.miniDialogue.settingDescription}
+                          </p>
+                        </div>
+
+                        <span className="inline-flex items-center self-start sm:self-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shrink-0 shadow-sm">
+                          <MessageCircle size={14} />
+                          <span>{dialogueDone ? 'Praticar Novamente' : 'Praticar Conversa'}</span>
+                        </span>
+                      </div>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </section>
+    </div>
+  );
+};

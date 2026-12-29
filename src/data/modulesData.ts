@@ -1,0 +1,17 @@
+import { Module, Lesson } from '../types';
+import { MODULE_1 } from './modules/module1';
+import { MODULE_2 } from './modules/module2';
+import { MODULE_3 } from './modules/module3';
+import { MODULE_4 } from './modules/module4';
+
+export const MODULES_LIST: Module[] = [MODULE_1, MODULE_2, MODULE_3, MODULE_4];
+
+export const ALL_LESSONS: Lesson[] = MODULES_LIST.flatMap((m) => m.lessons);
+
+export const LESSON_BY_ID: Record<string, Lesson> = Object.fromEntries(
+  ALL_LESSONS.map((l) => [l.id, l])
+);
+
+export const MODULE_BY_ID: Record<string, Module> = Object.fromEntries(
+  MODULES_LIST.map((m) => [m.id, m])
+);

@@ -1,0 +1,174 @@
+import React, { useState, useEffect } from 'react';
+import { CheckCircle2, XCircle, Headphones } from 'lucide-react';
+import { ChoiceOption } from '../types';
+import { AudioButtons } from './AudioButtons';
+import { useProgress } from '../context/ProgressContext';
+import { shouldDisplayRomaji } from '../utils/romajiHelper';
+import { ttsService } from '../services/ttsService';
+
+interface QuizExerciseProps {
+  exerciseId: string;
+  mode: 'multiple-choice' | 'audio-listen';
+  prompt: string;
+  highlightJp?: string;
+  highlightRomaji?: string;
+  audioText?: string;
+  options: ChoiceOption[];
+  explanation: string;
+  onSolved: () => void;
+}
+
+export const QuizExercise: React.FC<QuizExerciseProps> = ({
+  exerciseId,
+  mode,
+  prompt,
+  highlightJp,
+  highlightRomaji,
+  audioText,
+  options,
+  explanation,
+  onSolved,
+}) => {
+  const { progress } = useProgress();
+  const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
+  const [solved, setSolved] = useState(false);
+
+  useEffect(() => {
+    setSelectedOptionId(null);
+    setSolved(false);
+    if (mode === 'audio-listen' && audioText) {
+      // Reproduz suavemente ao entrar no exercício de escuta
+      const timer = window.setTimeout(() => {
+        ttsService.speak(audioText, 1.0);
+      }, 250);
+      return () => window.clearTimeout(timer);
+    }
+  }, [exerciseId, mode, audioText]);
+
+  const selectedOption = options.find((o) => o.id === selectedOptionId) ?? null;
+
+  const handleSelect = (opt: ChoiceOption) => {
+    if (solved) return;
+    setSelectedOptionId(opt.id);
+    if (opt.jp) {
+      ttsService.speak(opt.jp, 1.0);
+    }
+    if (opt.isCorrect) {
+      setSolved(true);
+      onSolved();
+    }
+  };
+
+  return (
+    <div className="space-y-5">
+      <p className="text-base sm:text-lg font-semibold text-slate-900 dark:text-white leading-relaxed">
+        {prompt}
+      </p>
+
+      {/* Destaque de Caractere / Palavra Clicável */}
+      {highlightJp && (
+        <button
+          type="button"
+          onClick={() => audioText && ttsService.speak(audioText, 1.0)}
+          title={audioText ? 'Clique para ouvir' : undefined}
+          className="w-full bg-slate-100/80 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 hover:border-sakura-400 dark:hover:border-sakura-400 rounded-2xl p-6 flex flex-col items-center justify-center gap-3 cursor-pointer group transition-all"
+        >
+          <span className="font-jp text-5xl sm:text-6xl font-bold text-slate-900 dark:text-white group-hover:scale-105 transition-transform">
+            {highlightJp}
+          </span>
+          {highlightRomaji &&
+            shouldDisplayRomaji(highlightJp, progress.romajiMode, progress.masteredKana) &&
+            solved && (
+              <span className="text-sm font-semibold text-sakura-600 dark:text-sakura-400">
+                {highlightRomaji}
+              </span>
+            )}
+          {audioText && <AudioButtons text={audioText} size="md" />}
+        </button>
+      )}
+
+      {/* Caixa de Escuta de Áudio */}
+      {mode === 'audio-listen' && audioText && (
+        <div className="bg-gradient-to-r from-sakura-50 to-indigo-50 dark:from-slate-800 dark:to-slate-800/70 border border-sakura-200/70 dark:border-slate-700 rounded-2xl p-6 flex flex-col items-center gap-3 text-center">
+          <div className="w-12 h-12 rounded-full bg-sakura-600 text-white flex items-center justify-center shadow">
+            <Headphones size={24} />
+          </div>
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+            Ouça em velocidade normal (1.0x) ou lenta (0.65x):
+          </p>
+          <AudioButtons text={audioText} size="lg" />
+        </div>
+      )}
+
+      {/* Opções de Múltipla Escolha */}
+      <div className="grid grid-cols-1 gap-3">
+        {options.map((opt) => {
+          const isSelected = selectedOptionId === opt.id;
+          const showRomaji =
+            opt.jp && opt.romaji
+              ? shouldDisplayRomaji(opt.jp, progress.romajiMode, progress.masteredKana)
+              : false;
+
+          let cardClass =
+            'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-sakura-400 dark:hover:border-sakura-500';
+          if (isSelected && opt.isCorrect) {
+            cardClass =
+              'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 ring-2 ring-emerald-500/30';
+          } else if (isSelected && !opt.isCorrect) {
+            cardClass =
+              'border-rose-500 bg-rose-50 dark:bg-rose-950/40 ring-2 ring-rose-500/30';
+          }
+
+          return (
+            <button
+              key={opt.id}
+              type="button"
+              onClick={() => handleSelect(opt)}
+              disabled={solved}
+              aria-pressed={isSelected}
+              aria-label={`${opt.label}${opt.romaji ? `, ${opt.romaji}` : ''}`}
+              className={`w-full text-left p-4 rounded-2xl border-2 transition-all flex items-center justify-between gap-3 ${cardClass}`}
+            >
+              <div className="flex flex-col">
+                <span className="font-jp font-bold text-base sm:text-lg text-slate-900 dark:text-white">
+                  {opt.label}
+                </span>
+                {showRomaji && opt.romaji && !opt.label.includes(opt.romaji) && (
+                  <span className="text-xs font-medium text-sakura-600 dark:text-sakura-400">
+                    {opt.romaji}
+                  </span>
+                )}
+              </div>
+
+              {isSelected && opt.isCorrect && (
+                <CheckCircle2 className="text-emerald-600 dark:text-emerald-400 shrink-0" size={22} />
+              )}
+              {isSelected && !opt.isCorrect && (
+                <XCircle className="text-rose-600 dark:text-rose-400 shrink-0" size={22} />
+              )}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Feedback Explicativo */}
+      {selectedOption && (
+        <div
+          className={`rounded-2xl p-4 border space-y-1.5 ${
+            selectedOption.isCorrect
+              ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200'
+              : 'bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-200'
+          }`}
+        >
+          <p className="font-bold text-sm">{selectedOption.feedback}</p>
+          <p className="text-xs sm:text-sm opacity-90">{explanation}</p>
+          {!selectedOption.isCorrect && (
+            <p className="text-xs font-semibold pt-1">
+              👉 Tente escolher outra alternativa acima!
+            </p>
+          )}
+        </div>
+      )}
+    </div>
+  );
+};

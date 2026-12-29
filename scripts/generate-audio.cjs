@@ -89,8 +89,12 @@ async function run() {
     await new Promise((r) => setTimeout(r, 60));
   }
 
-  const manifestPath = path.join(__dirname, '..', 'src', 'data', 'audioManifest.json');
-  fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2), 'utf8');
+  const manifestPath = path.join(__dirname, '..', 'src', 'data', 'audioManifest.ts');
+  const manifestTs =
+    'export const AUDIO_MANIFEST: Record<string, string> = ' +
+    JSON.stringify(manifest, null, 2) +
+    ';\n';
+  fs.writeFileSync(manifestPath, manifestTs, 'utf8');
   console.log(`Manifest salvo com sucesso em ${manifestPath}!`);
 }
 

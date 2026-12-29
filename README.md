@@ -3,16 +3,23 @@
 Aplicação web **100% estática, gratuita e sem backend** para ensinar Japonês do Absoluto Zero para falantes de Português Brasileiro, pronta para deploy gratuito no **Cloudflare Pages**.
 
 ## ✨ Funcionalidades Principais
-- **Trilha Guiada em 4 Módulos (12 Lições Completas + 4 Mini-Diálogos):**
+
+- **Trilha Guiada em 6 Módulos (18 Lições Completas + 6 Mini-Diálogos):**
   1. *Boas-vindas ao Japonês & Primeiros Sons* (Hiragana/Katakana/Kanji em 1 min, Vogais, Linha K e cumprimentos).
   2. *Quem Sou Eu & Peças de Lego* (Novos Hiraganas, `Watashi wa ... desu`, partículas `は` e `か`).
   3. *Katakana Descomplicado & Pedidos* (Palavras estrangeiras como `コーヒー`, `ゲーム`, `テレビ`, `ホテル`, `これ/それ` e `... ください`).
   4. *Primeiras Ações & Números* (Números 1–10, verbos `-masu` sem conjugação por pessoa e partícula `を`).
+  5. *Lugares, Direção & Transporte* (partículas `に`/`へ` de destino, `どこ/ここ/そこ/あそこ`, `で` de transporte e de local da ação).
+  6. *Tempo, Adjetivos & Passado* (horas e dias da semana, adjetivos `い`/`な`, passado educado `-ました`).
+- **96 palavras de vocabulário** desbloqueadas ao longo da trilha, com notas em português.
 - **Apoio Inteligente de Romaji:** Alterne globalmente entre *"Mostrar Romaji sempre"* e *"Esconder Romaji dos Kanas que já aprendi"*.
-- **Áudio Nativo Gratuito (`ja-JP`):** Web Speech API com reprodução em velocidade normal (`1.0x`) e lenta (`0.65x`), mais aviso amigável de fallback.
-- **Tabela Kana Completa (92 caracteres):** Todos os 46 Hiraganas e 46 Katakanas básicos com som, mnemônicos visuais criativos em português e palavra de exemplo.
-- **Construtor de Frases em Blocos, Quizzes Explicativos, Chat Simulado e Flashcards Frente/Verso.**
-- **Persistência Local + Backup JSON:** Salva progresso, XP, ofensiva diária e Kanas dominados no `localStorage`, com exportação e importação em `.json`.
+- **Áudio Nativo Gratuito (`ja-JP`):** Áudios pré-gerados + Web Speech API com reprodução em velocidade normal (`1.0x`) e lenta (`0.65x`), mais aviso amigável de fallback. Conteúdo sem arquivo de áudio usa a voz do navegador automaticamente.
+- **Tabela Kana Completa:** 92 caracteres básicos (46 Hiragana + 46 Katakana) com som, mnemônicos visuais em português e palavra de exemplo — **mais o kana avançado**: dakuten/handakuten (`が ざ だ ば ぱ...`), combinações yōon (`きゃ しゃ ちゃ...`) e os sons especiais `っ`, `ー` e vogais longas.
+- **Primeiros Kanji:** 20 kanji essenciais (números, dias da semana, natureza e `人`) com leituras on/kun, mnemônico e palavra de exemplo com áudio.
+- **Construtor de Frases em Blocos, Quizzes Explicativos e Chat Simulado.**
+- **Flashcards com Repetição Espaçada (SRS):** cada cartão é agendado (estilo SM-2 simplificado) conforme sua avaliação — *Errei / Difícil / Bom / Fácil* — com fila de vencidos, estatísticas, meta diária de revisões e XP sem farm. Progresso antigo é migrado automaticamente.
+- **Conquistas:** marcos de lições, kana, ofensiva, revisões e XP na página de configurações.
+- **Persistência Local + Backup JSON:** Salva progresso, XP, ofensiva diária, Kanas dominados e agendamento SRS no `localStorage`, com exportação e importação em `.json` (com sanitização dos dados importados).
 
 ## 🚀 Como Rodar Localmente
 
@@ -20,6 +27,16 @@ Aplicação web **100% estática, gratuita e sem backend** para ensinar Japonês
 npm install
 npm run dev
 ```
+
+## 🧪 Testes e Validação de Conteúdo
+
+```bash
+npm test          # testes unitários (SRS, ofensiva, migração de progresso) + validação
+npm run validate  # só a validação de conteúdo (ids referenciados, exercícios, diálogos)
+npm run build     # type-check + build de produção
+```
+
+A validação de conteúdo garante que lições, kana, vocabulário, exercícios e diálogos não tenham referências quebradas nem opções corretas duplicadas — rode antes de adicionar conteúdo novo. O CI (GitHub Actions) executa validação, testes e build a cada push/PR.
 
 ## ☁️ Deploy no Cloudflare Pages
 

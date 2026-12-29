@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  buildReviewQueue,
   createSrsCard,
   isDue,
   isMastered,
@@ -121,5 +122,40 @@ describe('computeNextStreak', () => {
   });
   it('pular um dia zera para 1', () => {
     expect(computeNextStreak(9, '2026-12-25', TODAY).streakDays).toBe(1);
+  });
+});
+
+describe('buildReviewQueue (teto de cartões novos/dia)', () => {
+  const dueCard = { ...createSrsCard(TODAY), dueDate: '2026-12-20', lastReviewedDate: '2026-12-19' };
+  const futureCard = { ...createSrsCard(TODAY), dueDate: '2027-01-05', lastReviewedDate: TODAY };
+  const entries = [
+    { id: 'novo-1', state: undefined },
+    { id: 'vencido', state: dueCard },
+    { id: 'novo-2', state: undefined },
+    { id: 'novo-3', state: undefined },
+    { id: 'futuro', state: futureCard },
+  ];
+
+  it('vencidos primeiro, novos só até o teto, futuros fora', () => {
+    expect(buildReviewQueue(entries, TODAY, { newCardsLimit: 2 })).toEqual([
+      'vencido',
+      'novo-1',
+      'novo-2',
+    ]);
+  });
+
+  it('desconta os novos já apresentados hoje', () => {
+    expect(
+      buildReviewQueue(entries, TODAY, { newCardsLimit: 2, newCardsIntroducedToday: 2 })
+    ).toEqual(['vencido']);
+    expect(
+      buildReviewQueue(entries, TODAY, { newCardsLimit: 2, newCardsIntroducedToday: 99 })
+    ).toEqual(['vencido']);
+  });
+
+  it('"praticar tudo" ignora vencimento e teto', () => {
+    const queue = buildReviewQueue(entries, TODAY, { practiceAll: true, newCardsLimit: 0 });
+    expect(queue).toHaveLength(5);
+    expect(queue).toContain('futuro');
   });
 });

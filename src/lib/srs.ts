@@ -122,3 +122,51 @@ export function sanitizeSrsCards(raw: unknown): Record<string, SrsCardState> {
   }
   return result;
 }
+
+/** Teto padrão de cartões NOVOS apresentados por dia. */
+export const DEFAULT_NEW_CARDS_PER_DAY = 20;
+
+export interface ReviewQueueEntry {
+  id: string;
+  state: SrsCardState | undefined;
+}
+
+export interface ReviewQueueOptions {
+  /** "Praticar tudo": ignora vencimento e o teto de novos (escolha explícita do aluno). */
+  practiceAll?: boolean;
+  /** Teto de cartões novos por dia (já ajustado à meta diária pela página). */
+  newCardsLimit?: number;
+  /** Cartões novos já apresentados hoje (progress.newCardsToday). */
+  newCardsIntroducedToday?: number;
+}
+
+/**
+ * Monta a fila de revisão do dia:
+ * 1. cartões vencidos (mais antigos primeiro) — sempre entram;
+ * 2. cartões novos, só até o teto diário restante
+ *    (limite − já apresentados hoje), para não inundar o aluno de
+ *    novidades que viram uma avalanche de vencimentos amanhã.
+ */
+export function buildReviewQueue(
+  entries: readonly ReviewQueueEntry[],
+  today: string = todayLocalISO(),
+  options: ReviewQueueOptions = {}
+): string[] {
+  const {
+    practiceAll = false,
+    newCardsLimit = DEFAULT_NEW_CARDS_PER_DAY,
+    newCardsIntroducedToday = 0,
+  } = options;
+
+  const byDueDate = [...entries].sort((a, b) =>
+    (a.state?.dueDate ?? '0000-00-00').localeCompare(b.state?.dueDate ?? '0000-00-00')
+  );
+
+  if (practiceAll) return byDueDate.map((e) => e.id);
+
+  const due = byDueDate.filter((e) => !isNewCard(e.state) && isDue(e.state, today));
+  const fresh = byDueDate.filter((e) => isNewCard(e.state));
+  const allowance = Math.max(0, newCardsLimit - newCardsIntroducedToday);
+
+  return [...due.map((e) => e.id), ...fresh.slice(0, allowance).map((e) => e.id)];
+}

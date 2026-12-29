@@ -10,7 +10,12 @@ import {
   Trophy,
   MessageCircle,
 } from 'lucide-react';
-import { LESSON_BY_ID, MODULE_BY_ID, ALL_LESSONS } from '../data/modulesData';
+import {
+  LESSON_BY_ID,
+  MODULE_BY_ID,
+  ALL_LESSONS,
+  moduleUnitLabel,
+} from '../data/modulesData';
 import { KANA_BY_ID } from '../data/kanaData';
 import { ADVANCED_KANA_BY_ID } from '../data/kanaAdvanced';
 import { VOCAB_BY_ID } from '../data/vocabularyData';
@@ -153,7 +158,10 @@ export const LessonPlayerPage: React.FC = () => {
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition-all"
             >
               <MessageCircle size={18} />
-              <span>Ir para o Mini-Diálogo do Módulo {moduleObj.number}</span>
+              <span>
+                Ir para o Mini-Diálogo • {moduleUnitLabel(moduleObj)} • Módulo{' '}
+                {moduleObj.number}
+              </span>
               <ArrowRight size={16} />
             </Link>
           ) : nextLesson ? (
@@ -190,7 +198,9 @@ export const LessonPlayerPage: React.FC = () => {
             className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-sakura-600 dark:hover:text-sakura-400"
           >
             <ArrowLeft size={16} />
-            <span>Trilha • Módulo {moduleObj.number}</span>
+            <span>
+              Trilha • {moduleUnitLabel(moduleObj)} • Módulo {moduleObj.number}
+            </span>
           </Link>
           <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
             Passo {stepIndex + 1} de {totalSteps}

@@ -33,7 +33,7 @@ import { MODULE_31 } from './modules/module31';
 import { MODULE_32 } from './modules/module32';
 import { MODULE_33 } from './modules/module33';
 
-export const MODULES_LIST: Module[] = [
+export const N5_MODULES_LIST: Module[] = [
   MODULE_1,
   MODULE_2,
   MODULE_3,
@@ -69,7 +69,23 @@ export const MODULES_LIST: Module[] = [
   MODULE_33,
 ];
 
+/** Unidade N4: ainda sem módulos nesta branch (entra em PR próprio). */
+export const N4_MODULES_LIST: Module[] = [];
+
+/** Trilha completa, em ordem de estudo: N5 inteiro, depois N4. */
+export const MODULES_LIST: Module[] = [...N5_MODULES_LIST, ...N4_MODULES_LIST];
+
+export const N5_LESSONS: Lesson[] = N5_MODULES_LIST.flatMap((m) => m.lessons);
+export const N4_LESSONS: Lesson[] = N4_MODULES_LIST.flatMap((m) => m.lessons);
+
 export const ALL_LESSONS: Lesson[] = MODULES_LIST.flatMap((m) => m.lessons);
+
+/** Unidade de um módulo ('n5' quando o campo está ausente, caso legado). */
+export const moduleUnit = (mod: Module): 'n5' | 'n4' => mod.unit ?? 'n5';
+
+/** Rótulo curto da unidade para selos/cabeçalhos: 'N5' | 'N4'. */
+export const moduleUnitLabel = (mod: Module): string =>
+  moduleUnit(mod).toUpperCase();
 
 export const LESSON_BY_ID: Record<string, Lesson> = Object.fromEntries(
   ALL_LESSONS.map((l) => [l.id, l])

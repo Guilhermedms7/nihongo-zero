@@ -3,7 +3,14 @@ import { ALL_KANA, KANA_BY_ID } from './kanaData';
 import { ADVANCED_KANA_BY_ID, ADVANCED_KANA_LIST } from './kanaAdvanced';
 import { KANJI_LIST } from './kanjiData';
 import { VOCABULARY_LIST, VOCAB_BY_ID } from './vocabularyData';
-import { ALL_LESSONS, MODULES_LIST } from './modulesData';
+import {
+  ALL_LESSONS,
+  MODULES_LIST,
+  N4_LESSONS,
+  N4_MODULES_LIST,
+  N5_LESSONS,
+  N5_MODULES_LIST,
+} from './modulesData';
 
 /**
  * Validação de conteúdo: roda com `npm run validate` (e faz parte de `npm test`).
@@ -23,19 +30,48 @@ function expectUnique(ids: string[], label: string) {
 }
 
 describe('estrutura geral', () => {
-  it('tem 33 módulos numerados em sequência, cada um com 3 lições e 1 diálogo', () => {
-    expect(MODULES_LIST).toHaveLength(33);
-    MODULES_LIST.forEach((mod, i) => {
-      expect(mod.number).toBe(i + 1);
-      expect(mod.lessons).toHaveLength(3);
-      expect(mod.miniDialogue.exchanges.length).toBeGreaterThanOrEqual(3);
-      mod.lessons.forEach((lesson, j) => {
-        expect(lesson.moduleId).toBe(mod.id);
-        expect(lesson.order).toBe(j + 1);
-        expect(lesson.steps.length).toBeGreaterThanOrEqual(4);
-        expect(lesson.xpReward).toBeGreaterThan(0);
+  it('Unidade N5: 33 módulos/99 lições; Unidade N4 ainda vazia nesta branch', () => {
+    expect(N5_MODULES_LIST).toHaveLength(33);
+    expect(N5_LESSONS).toHaveLength(99);
+    // N4 entra em PR próprio; nesta branch a unidade vem vazia.
+    expect(N4_MODULES_LIST).toHaveLength(0);
+    expect(N4_LESSONS).toHaveLength(N4_MODULES_LIST.length * 3);
+    expect(MODULES_LIST).toHaveLength(N5_MODULES_LIST.length + N4_MODULES_LIST.length);
+    expect(ALL_LESSONS).toHaveLength(N5_LESSONS.length + N4_LESSONS.length);
+
+    // Numeração em sequência DENTRO de cada unidade (N4 recomeça do 1).
+    for (const unitModules of [N5_MODULES_LIST, N4_MODULES_LIST]) {
+      unitModules.forEach((mod, i) => {
+        expect(mod.number, `${mod.id} fora de sequência na unidade`).toBe(i + 1);
+        expect(mod.lessons).toHaveLength(3);
+        expect(mod.miniDialogue.exchanges.length).toBeGreaterThanOrEqual(3);
+        mod.lessons.forEach((lesson, j) => {
+          expect(lesson.moduleId).toBe(mod.id);
+          expect(lesson.order).toBe(j + 1);
+          expect(lesson.steps.length).toBeGreaterThanOrEqual(4);
+          expect(lesson.xpReward).toBeGreaterThan(0);
+        });
       });
-    });
+    }
+  });
+
+  it('convenção de unidade e ids: N5 legado sem prefixo, N4 com prefixo n4', () => {
+    for (const mod of N5_MODULES_LIST) {
+      expect(mod.unit ?? 'n5').toBe('n5');
+      expect(mod.id).toBe(`mod-${mod.number}`);
+      mod.lessons.forEach((lesson, j) => {
+        expect(lesson.id).toBe(`m${mod.number}-l${j + 1}`);
+      });
+      expect(mod.miniDialogue.id).toBe(`diag-mod-${mod.number}`);
+    }
+    for (const mod of N4_MODULES_LIST) {
+      expect(mod.unit).toBe('n4');
+      expect(mod.id).toBe(`mod-n4-${mod.number}`);
+      mod.lessons.forEach((lesson, j) => {
+        expect(lesson.id).toBe(`n4-m${mod.number}-l${j + 1}`);
+      });
+      expect(mod.miniDialogue.id).toBe(`dlg-n4-m${mod.number}`);
+    }
   });
 
   it('ids de módulos, lições, diálogos, kana, vocabulário e kanji são únicos', () => {
@@ -130,7 +166,7 @@ describe('exercícios e diálogos', () => {
       for (const exchange of mod.miniDialogue.exchanges) {
         const correct = exchange.choices.filter((c) => c.isCorrect);
         expect(correct, `${exchange.id} deve ter 1 escolha correta`).toHaveLength(1);
-        expect(exchange.choices.length).toBeGreaterThanOrEqual(2);
+        expect(exchange.choices.length).toBeGreaterThanOrEqual(3);
         for (const choice of exchange.choices) {
           expect(choice.feedback.length).toBeGreaterThan(0);
           expect(choice.jp.length).toBeGreaterThan(0);

@@ -203,9 +203,20 @@ export interface Lesson {
   steps: Step[];
 }
 
+export type ModuleUnit = 'n5' | 'n4';
+
 export interface Module {
+  /**
+   * Ids (progresso salvo depende deles — nunca renomear):
+   * - N5 (legado): módulo 'mod-<n>', lições 'm<n>-l<k>', diálogo 'diag-mod-<n>'.
+   * - N4: módulo 'mod-n4-<n>', lições 'n4-m<n>-l<k>', diálogo 'dlg-n4-m<n>'.
+   * O prefixo da unidade evita colisão, já que `number` recomeça do 1 no N4.
+   */
   id: string;
+  /** Número DENTRO da unidade (N5: 1–33; N4: recomeça do 1). Não é único global. */
   number: number;
+  /** Unidade do módulo. Ausente = 'n5' (compatível com os 33 módulos legados). */
+  unit?: ModuleUnit;
   title: string;
   subtitle: string;
   description: string;

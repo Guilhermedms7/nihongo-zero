@@ -21,15 +21,17 @@ export interface KanjiCharacter {
     | 'lugar'
     | 'qualidade'
     | 'posicao';
-  // 'n5': está na lista padrão de kanji do JLPT N5. 'extra': fora dessa lista,
-  // mas vocabulário útil de iniciante (família, estações, cores...), mantido de propósito.
-  level: 'n5' | 'extra';
+  // 'n5'/'n4': está na lista padrão de kanji do JLPT N5/N4. 'extra': fora
+  // dessas listas, mas vocabulário útil de iniciante (família, estações,
+  // cores...), mantido de propósito.
+  level: 'n5' | 'n4' | 'extra';
 }
 
 // Primeiros kanji: números (一 a 万 e o 円 do dinheiro), os sete da semana/natureza
 // (日月火水木金土), 人・山・川, a dupla 本・語 (de 日本語), posições e direções e
-// o restante da lista padrão do JLPT N5 — 126 no total: os 103 kanji do N5 mais
-// 23 extras úteis fora dessa lista (level: 'extra'), como 兄・姉・春・海・黒.
+// o restante da lista padrão do JLPT N5: 126 no total, sendo os 103 kanji
+// do N5 e 23 extras úteis fora
+// dessas listas (level: 'extra'), como 兄・姉・春・海・黒.
 //
 // IDs: números pelo som mais comum ao contar (yon, nana, kyuu) e os demais pelo
 // kunyomi, que é a palavra quando o kanji aparece sozinho (yama, kawa, hito).

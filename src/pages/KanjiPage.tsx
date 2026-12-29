@@ -20,11 +20,13 @@ const CATEGORIES: { key: KanjiCharacter['category'] | 'all'; label: string }[] =
 type LevelFilter = 'all' | KanjiCharacter['level'];
 
 const N5_COUNT = KANJI_LIST.filter((k) => k.level === 'n5').length;
-const EXTRA_COUNT = KANJI_LIST.length - N5_COUNT;
+const N4_COUNT = KANJI_LIST.filter((k) => k.level === 'n4').length;
+const EXTRA_COUNT = KANJI_LIST.filter((k) => k.level === 'extra').length;
 
 const LEVELS: { key: LevelFilter; label: string }[] = [
   { key: 'all', label: `Todos (${KANJI_LIST.length})` },
   { key: 'n5', label: `N5 (${N5_COUNT})` },
+  ...(N4_COUNT > 0 ? [{ key: 'n4' as LevelFilter, label: `N4 (${N4_COUNT})` }] : []),
   { key: 'extra', label: `Extras (${EXTRA_COUNT})` },
 ];
 
@@ -73,11 +75,19 @@ const LevelBadge: React.FC<{ level: KanjiCharacter['level']; className?: string 
     className={`text-[10px] leading-none px-1.5 py-1 rounded-full font-extrabold uppercase tracking-wide ${
       level === 'n5'
         ? 'bg-sakura-100 text-sakura-700 dark:bg-sakura-900 dark:text-sakura-300'
-        : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
+        : level === 'n4'
+          ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900 dark:text-indigo-300'
+          : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
     } ${className}`}
-    title={level === 'n5' ? 'Da lista padrão do JLPT N5' : 'Extra útil, fora da lista do N5'}
+    title={
+      level === 'n5'
+        ? 'Da lista padrão do JLPT N5'
+        : level === 'n4'
+          ? 'Da lista padrão do JLPT N4'
+          : 'Extra útil, fora das listas do N5 e do N4'
+    }
   >
-    {level === 'n5' ? 'N5' : 'Extra'}
+    {level === 'n5' ? 'N5' : level === 'n4' ? 'N4' : 'Extra'}
   </span>
 );
 
@@ -136,15 +146,16 @@ export const KanjiPage: React.FC = () => {
       <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
         <div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
-            Primeiros Kanji
+            {N4_COUNT > 0 ? 'Kanji N5 e N4' : 'Kanji do N5'}
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
             Kanji são os caracteres de origem chinesa: cada um carrega um significado. Aqui são{' '}
             {KANJI_LIST.length} no total — os {N5_COUNT} da lista padrão do JLPT N5 (selo{' '}
-            <strong>N5</strong>) mais {EXTRA_COUNT} extras úteis fora dessa lista (selo{' '}
-            <strong>Extra</strong>), como os irmãos mais velhos, as estações do ano e as cores.
-            Toque em um kanji para ouvir uma palavra de exemplo, ou treine a leitura no quiz
-            abaixo.
+            <strong>N5</strong>){N4_COUNT > 0 ? <> e {N4_COUNT} do JLPT N4 (selo <strong>N4</strong>), quase os
+            cerca de 300 kanji acumulados dos dois níveis,</> : null} mais{' '}
+            {EXTRA_COUNT} extras úteis fora dessas listas (selo <strong>Extra</strong>), como os
+            irmãos mais velhos, as estações do ano e as cores. Toque em um kanji para ouvir uma
+            palavra de exemplo, ou treine a leitura no quiz abaixo.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -337,8 +348,9 @@ export const KanjiPage: React.FC = () => {
 
       {visible.length === 0 ? (
         <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 text-sm text-slate-600 dark:text-slate-300">
-          Nenhum kanji {level === 'extra' ? 'extra' : 'do N5'} nesta categoria — troque o filtro
-          de nível ou de categoria para ver mais.
+          Nenhum kanji{' '}
+          {level === 'extra' ? 'extra' : level === 'n4' ? 'do N4' : 'do N5'} nesta categoria —
+          troque o filtro de nível ou de categoria para ver mais.
         </div>
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">

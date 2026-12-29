@@ -9,7 +9,7 @@ import {
   Trophy,
   Languages,
 } from 'lucide-react';
-import { MODULE_BY_ID, MODULES_LIST } from '../data/modulesData';
+import { MODULE_BY_ID, MODULES_LIST, moduleUnitLabel } from '../data/modulesData';
 import { DialogueChoice } from '../types';
 import { useProgress } from '../context/ProgressContext';
 import { AudioButtons } from '../components/AudioButtons';
@@ -92,7 +92,9 @@ export const DialoguePage: React.FC = () => {
     }
   };
 
-  const nextModule = MODULES_LIST.find((m) => m.number === moduleObj.number + 1);
+  // Próximo pela posição na trilha (N5→N4): `number` recomeça do 1 no N4,
+  // então buscar por number+1 pegaria o módulo errado de outra unidade.
+  const nextModule = MODULES_LIST[MODULES_LIST.findIndex((m) => m.id === moduleObj.id) + 1];
 
   return (
     <div className="max-w-3xl mx-auto space-y-6">
@@ -120,7 +122,10 @@ export const DialoguePage: React.FC = () => {
       <div className="rounded-3xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white p-5 sm:p-6 shadow-md">
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-200 mb-1">
           <MessageCircle size={15} />
-          <span>Mini-Diálogo Interativo • Módulo {moduleObj.number}</span>
+          <span>
+            Mini-Diálogo Interativo • {moduleUnitLabel(moduleObj)} • Módulo{' '}
+            {moduleObj.number}
+          </span>
         </div>
         <h1 className="text-xl sm:text-2xl font-extrabold">{dialogue.title}</h1>
         <p className="text-xs sm:text-sm text-indigo-100 mt-1">{dialogue.settingDescription}</p>
@@ -267,7 +272,8 @@ export const DialoguePage: React.FC = () => {
                 Conversa Concluída! (+{xpEarned} XP)
               </h2>
               <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
-                Você completou o desafio de conversação do Módulo {moduleObj.number}!
+                Você completou o desafio de conversação do {moduleUnitLabel(moduleObj)} • Módulo{' '}
+              {moduleObj.number}!
               </p>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -276,7 +282,9 @@ export const DialoguePage: React.FC = () => {
                   to={`/licao/${nextModule.lessons[0].id}`}
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-sakura-600 hover:bg-sakura-700 text-white font-bold text-sm shadow-sm"
                 >
-                  <span>Começar Módulo {nextModule.number}</span>
+                  <span>
+                    Começar {moduleUnitLabel(nextModule)} • Módulo {nextModule.number}
+                  </span>
                   <ArrowRight size={16} />
                 </Link>
               )}

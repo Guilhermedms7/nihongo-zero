@@ -116,7 +116,7 @@ export const QuizExercise: React.FC<QuizExerciseProps> = ({
       {(examSection || secondsLeft !== null) && (
         <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
           {examSection && (
-            <span className="px-2.5 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
+            <span className="px-2.5 py-1 rounded-full bg-sakura-100 dark:bg-sakura-950 text-sakura-700 dark:text-sakura-300">
               Seção: {examSection}
             </span>
           )}
@@ -191,7 +191,7 @@ export const QuizExercise: React.FC<QuizExerciseProps> = ({
 
       {/* Caixa de Escuta de Áudio */}
       {mode === 'audio-listen' && audioText && (
-        <div className="bg-gradient-to-r from-sakura-50 to-indigo-50 dark:from-slate-800 dark:to-slate-800/70 border border-sakura-200/70 dark:border-slate-700 rounded-2xl p-6 flex flex-col items-center gap-3 text-center">
+        <div className="bg-gradient-to-r from-sakura-50 to-sakura-50 dark:from-slate-800 dark:to-slate-800/70 border border-sakura-200/70 dark:border-slate-700 rounded-2xl p-6 flex flex-col items-center gap-3 text-center">
           <div className="w-12 h-12 rounded-full bg-sakura-600 text-white flex items-center justify-center shadow">
             <Headphones size={24} />
           </div>

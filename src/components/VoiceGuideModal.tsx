@@ -61,7 +61,7 @@ export const VoiceGuideModal: React.FC<VoiceGuideModalProps> = ({
         {/* Conteúdo */}
         <div className="p-5 sm:p-6 space-y-6">
           {/* Card de Alívio: Já Funciona Direto! */}
-          <div className="rounded-2xl bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-indigo-500/10 border border-emerald-500/30 p-4 sm:p-5 flex items-start gap-3.5">
+          <div className="rounded-2xl bg-gradient-to-r from-emerald-500/10 via-sakura-500/10 to-sakura-500/10 border border-emerald-500/30 p-4 sm:p-5 flex items-start gap-3.5">
             <Sparkles className="text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" size={22} />
             <div className="space-y-1 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
               <p className="font-extrabold text-emerald-800 dark:text-emerald-300">

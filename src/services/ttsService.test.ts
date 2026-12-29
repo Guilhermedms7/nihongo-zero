@@ -47,12 +47,13 @@ describe('ttsService sem voz japonesa', () => {
     const synth = stubSpeechSynthesis([{ name: 'Microsoft Maria', lang: 'pt-BR' }]);
 
     const { ttsService } = await import('./ttsService');
-    ttsService.speak('が', 1.0);
+    // Texto propositalmente fora do manifesto (o conteúdo da trilha já tem MP3 embutido)
+    ttsService.speak('むらさきのくも', 1.0);
     await new Promise((r) => setTimeout(r, 20));
 
     expect(FakeAudio.instances).toHaveLength(1);
     expect(FakeAudio.instances[0].src).toContain('translate_tts');
-    expect(FakeAudio.instances[0].src).toContain(encodeURIComponent('が'));
+    expect(FakeAudio.instances[0].src).toContain(encodeURIComponent('むらさきのくも'));
     expect(synth.speak).not.toHaveBeenCalled();
   });
 
@@ -61,10 +62,10 @@ describe('ttsService sem voz japonesa', () => {
     stubSpeechSynthesis([]);
 
     const { ttsService } = await import('./ttsService');
-    ttsService.speak('ひとつ', 1.0);
+    ttsService.speak('そらをとぶ', 1.0);
     await new Promise((r) => setTimeout(r, 20));
 
-    expect(FakeAudio.instances[0]?.src).toContain(encodeURIComponent('ひとつ'));
+    expect(FakeAudio.instances[0]?.src).toContain(encodeURIComponent('そらをとぶ'));
   });
 
   it('texto do manifesto continua usando o MP3 embutido', async () => {

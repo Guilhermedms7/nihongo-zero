@@ -1,4 +1,26 @@
-import { AUDIO_MANIFEST } from '../data/audioManifest';
+// O manifesto de áudio (milhares de entradas) é carregado sob demanda,
+// fora do bundle inicial: ele só é necessário no primeiro clique de áudio
+// (ou quando alguém assina o status). Ver docs no PR de code-splitting.
+type AudioManifest = Record<string, string>;
+let manifestCache: AudioManifest | null = null;
+let manifestPromise: Promise<AudioManifest> | null = null;
+
+function loadManifest(): Promise<AudioManifest> {
+  if (manifestCache) return Promise.resolve(manifestCache);
+  if (!manifestPromise) {
+    manifestPromise = import('../data/audioManifest')
+      .then((mod) => {
+        manifestCache = mod.AUDIO_MANIFEST;
+        return manifestCache;
+      })
+      .catch(() => {
+        // Sem manifesto (ex.: chunk falhou), o fallback online/TTS cobre.
+        manifestPromise = null;
+        return {};
+      });
+  }
+  return manifestPromise;
+}
 
 export type SpeechSpeed = 1.0 | 0.65;
 
@@ -66,13 +88,18 @@ class TTSService {
       hasJapaneseVoice: Boolean(this.japaneseVoice),
       voicesLoaded: this.voicesLoaded,
       voiceName: this.japaneseVoice?.name ?? 'Pacote de Áudio Nativo Integrado (MP3)',
-      bundledAudioCount: Object.keys(AUDIO_MANIFEST).length,
+      bundledAudioCount: manifestCache ? Object.keys(manifestCache).length : 0,
     };
   }
 
   public subscribe(listener: (status: TTSStatus) => void): () => void {
     this.listeners.add(listener);
     listener(this.getStatus());
+    // Quem assina o status (banner/configurações) quer a contagem de
+    // áudios embutidos: carrega o manifesto em segundo plano e avisa.
+    if (!manifestCache) {
+      void loadManifest().then(() => this.notifyListeners());
+    }
     return () => {
       this.listeners.delete(listener);
     };
@@ -131,12 +158,14 @@ class TTSService {
    *    sem voz ja-JP, onde o TTS local ficaria em silêncio.
    * 4. TTS local mesmo sem voz japonesa (último recurso).
    */
-  private playOne(
+  private async playOne(
     cleanText: string,
     rate: SpeechSpeed,
     requestId: number
   ): Promise<void> {
-    const localAudioPath = AUDIO_MANIFEST[cleanText];
+    const manifest = await loadManifest();
+    if (requestId !== this.requestId) return;
+    const localAudioPath = manifest[cleanText];
     if (localAudioPath) {
       return this.playAudioUrl(localAudioPath, rate, requestId, () =>
         this.playWithoutBundledAudio(cleanText, rate, requestId)

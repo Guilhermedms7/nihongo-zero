@@ -89,11 +89,16 @@ async function fetchAudio(text) {
   }
 
   const arrayBuffer = await res.arrayBuffer();
-  fs.writeFileSync(filePath, Buffer.from(arrayBuffer));
+  const buffer = Buffer.from(arrayBuffer);
+  if (buffer.length <= 100) {
+    throw new Error(`Download suspeito para "${text}": só ${buffer.length} bytes`);
+  }
+  fs.writeFileSync(filePath, buffer);
 }
 
 async function run() {
   let completed = 0;
+  const failures = [];
   for (let i = 0; i < textList.length; i += 5) {
     const chunk = textList.slice(i, i + 5);
     await Promise.all(
@@ -102,6 +107,7 @@ async function run() {
           await fetchAudio(text);
           completed++;
         } catch (err) {
+          failures.push(err.message);
           console.warn(`Aviso: ${err.message}`);
         }
       })
@@ -113,6 +119,19 @@ async function run() {
     await new Promise((r) => setTimeout(r, 60));
   }
 
+  if (failures.length > 0) {
+    // Nunca sobrescrever o manifesto com um conjunto incompleto: o app
+    // passaria a apontar para MP3 que não existem. Falha alto e claro.
+    console.error(
+      `\nERRO: ${failures.length} de ${textList.length} áudios falharam. ` +
+        'O manifesto NÃO foi atualizado. Rode de novo (os já baixados são reaproveitados).'
+    );
+    for (const failure of failures.slice(0, 20)) console.error(`  - ${failure}`);
+    if (failures.length > 20) console.error(`  ... e mais ${failures.length - 20}`);
+    process.exitCode = 1;
+    return;
+  }
+
   const manifestPath = path.join(__dirname, '..', 'src', 'data', 'audioManifest.ts');
   const manifestTs =
     'export const AUDIO_MANIFEST: Record<string, string> = ' +
@@ -122,4 +141,7 @@ async function run() {
   console.log(`Manifest salvo com sucesso em ${manifestPath}!`);
 }
 
-run().catch(console.error);
+run().catch((err) => {
+  console.error(err);
+  process.exitCode = 1;
+});

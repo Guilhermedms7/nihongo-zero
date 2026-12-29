@@ -20,12 +20,15 @@
   vocabulário e kanji básicos, e ouvir conversas do dia a dia faladas
   devagar, captando a maior parte do conteúdo.
 - **Formato da prova N4**: 115 minutos no total, só múltipla escolha, em
-  três frentes — conhecimento da língua (vocabulário/gramática), leitura
-  e listening. **Não há prova de fala nem de escrita** (produção livre não
-  é cobrada pelo exame, embora seja parte de aprender a língua).
+  três seções de prova — conhecimento da língua (vocabulário, 25 min),
+  conhecimento da língua (gramática) e leitura (55 min) e listening
+  (35 min) — agrupadas em duas seções de pontuação (conhecimento da
+  língua/leitura 0–120 e listening 0–60). **Não há prova de fala nem de
+  escrita** (produção livre não é cobrada pelo exame, embora seja parte
+  de aprender a língua).
 - **Cursos de referência até o N4**: Minna no Nihongo fecha o básico em
   50 lições; Genki, em 23 lições (dois volumes). A trilha do Nihongo Zero
-  tem 58 módulos / 174 lições — granularidade menor por lição, mesma
+  tem 61 módulos / 183 lições — granularidade menor por lição, mesma
   ordem de grandeza de conteúdo.
 
 ## Lacunas encontradas no app (antes do fechamento) e como fecharam
@@ -33,7 +36,9 @@
 1. **Vocabulário**: o acumulado de conteúdo estava ~360 palavras abaixo da
    estimativa de ~1.500. Fechado com os módulos temáticos 16–24
    (378 palavras de conteúdo novas, ensinadas em contexto e recicladas),
-   removidos os 15 cartões duplicados do N5 que inflavam a contagem.
+   removidos os 15 cartões duplicados do N5 que inflavam a contagem; e o
+   reforço dos módulos-ponte 34–36 do N5 (+120 palavras de conteúdo)
+   levou o acumulado a ~1.620.
 2. **Gramática de ligação/explicação**: faltavam のに, 〜ても,
    〜かどうか, 〜かもしれない, 〜にくい/〜やすい, 〜すぎる, ので,
    〜んです (e し〜し e o volitivo). Cada um ganhou módulo próprio
@@ -45,19 +50,22 @@
    mais kanji com SRS e desbloqueio por módulo.
 4. **Listening cronometrado e simulado final**: fechado no módulo 25 —
    escuta com áudio uma única vez e cronômetro, leitura cronometrada e
-   simulado de 20 questões nas quatro seções (vocabulário em uso,
-   gramática, leitura, escuta), com tempos declarados e placar da
-   primeira tentativa por seção, sem prometer nota oficial.
+   simulado de 20 questões em quatro categorias de prática (vocabulário
+   em uso, gramática, leitura, escuta — divisão de estudo do app; a
+   prova real tem três seções e duas de pontuação, ver acima), com
+   tempos declarados e placar da primeira tentativa por categoria, sem
+   prometer nota oficial.
 
 ## Selo resultante (honesto)
 
 **Curso de japonês básico completo do zero ao N4**: gramática do nível
 ensinada e praticada, vocabulário acumulado na faixa estimada das
-~1.500 palavras de conteúdo, 297 kanji apresentados (104 N5 + 193 N4)
+~1.620 palavras de conteúdo, 297 kanji apresentados (104 N5 + 193 N4)
 para reconhecimento e leitura em kanji misto, listening cronometrado e
-simulado no formato da prova. Ressalvas reais: nenhuma lista é oficial
-do JLPT; produção livre (fala/texto) não é corrigida pelo app; áudio novo
-usa a voz do navegador até a regeneração dos MP3; o simulado é amostra
+simulado inspirado no formato da prova. Ressalvas reais: nenhuma lista é
+oficial do JLPT; produção livre (fala/texto) não é corrigida pelo app;
+conteúdo futuro sem MP3 usa a voz do navegador até a regeneração (os
+MP3 do conteúdo atual já foram gerados); o simulado é amostra
 de estudo, não a prova de 115 minutos.
 
 ## Fontes
@@ -85,11 +93,11 @@ honesto no mapa/README.
    módulo e SRS. Incorporado: regras gerais da **ordem dos traços** na
    página de kanji. Limite: ordem exata traço a traço de cada kanji e
    treino de escrita à mão (a prova não cobra escrita).
-2. **Vocabulário** — Temos: ~1.500 palavras de conteúdo acumuladas
+2. **Vocabulário** — Temos: ~1.620 palavras de conteúdo acumuladas
    (faixa estimada), contadores em contexto (módulo 32 do N5 e uso ao
    longo da trilha) e expressões idiomáticas básicas (きをつけて,
    おつかれさまでした, しかたがない no uso, despedidas e favores).
-3. **Gramática** — Temos: partículas a fundo ao longo dos 58 módulos
+3. **Gramática** — Temos: partículas a fundo ao longo dos 61 módulos
    (は/が/を/に/で/へ/と/や/も/から/まで/より/しか〜ない);
    conjugação dos grupos 1/2/irregulares em todas as formas do básico
    (ます, dicionário, て, ない, た, potencial, volitiva, os quatro
@@ -108,7 +116,7 @@ honesto no mapa/README.
 6. **Metodologia** — Temos: SRS integrado (kana, vocabulário e kanji),
    produção por digitação e frases próprias guiadas, simulados
    cronometrados do N5 (módulo 33, incorporado o cronômetro) e do N4
-   (módulo 25, quatro seções). Incorporado: **shadowing guiado**
+   (módulo 25, quatro categorias de prática). Incorporado: **shadowing guiado**
    (ouvir lento/normal, repetir, revelar, autoavaliar). Limite: sem
    correção automática de fala/texto livre — a prova também não cobra
    produção; quem quer conversação precisa de prática com pessoas.

@@ -47,9 +47,9 @@ export function computeAchievements(progress: UserProgress): Achievement[] {
       id: 'trinta-licoes',
       emoji: '🏯',
       title: 'Quase um sensei',
-      description: 'Complete todas as 87 lições',
+      description: 'Complete todas as 96 lições',
       current: lessons,
-      target: 87,
+      target: 96,
     },
     {
       id: 'dialogos',

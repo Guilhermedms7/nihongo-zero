@@ -11,6 +11,9 @@ const CATEGORIES: { key: KanjiCharacter['category'] | 'all'; label: string }[] =
   { key: 'natureza', label: 'Natureza' },
   { key: 'pessoa', label: 'Pessoa' },
   { key: 'lingua', label: 'Língua e livros' },
+  { key: 'acao', label: 'Ações' },
+  { key: 'lugar', label: 'Lugares' },
+  { key: 'qualidade', label: 'Qualidades e posições' },
 ];
 
 export const KanjiPage: React.FC = () => {

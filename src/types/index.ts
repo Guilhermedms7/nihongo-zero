@@ -163,7 +163,7 @@ export interface Module {
   title: string;
   subtitle: string;
   description: string;
-  iconName: 'Sparkles' | 'Puzzle' | 'Coffee' | 'Compass' | 'MapPin' | 'Clock' | 'Home' | 'Hand' | 'Heart' | 'Sun' | 'HeartPulse' | 'ShoppingBag' | 'Coins' | 'Briefcase' | 'ListChecks' | 'Camera' | 'Ban' | 'Gift' | 'Plane' | 'GraduationCap';
+  iconName: 'Sparkles' | 'Puzzle' | 'Coffee' | 'Compass' | 'MapPin' | 'Clock' | 'Home' | 'Hand' | 'Heart' | 'Sun' | 'HeartPulse' | 'ShoppingBag' | 'Coins' | 'Briefcase' | 'ListChecks' | 'Camera' | 'Ban' | 'Gift' | 'Plane' | 'GraduationCap' | 'Scale' | 'Hourglass' | 'BookOpen' | 'UtensilsCrossed' | 'Trees' | 'TrainFront' | 'ShoppingCart' | 'Dumbbell' | 'Palette' | 'Globe' | 'Users' | 'CalendarDays';
   accentColor: 'sakura' | 'indigo' | 'amber' | 'emerald' | 'sky' | 'violet' | 'teal' | 'rose' | 'fuchsia' | 'orange' | 'red' | 'lime' | 'cyan' | 'blue' | 'purple' | 'pink' | 'yellow' | 'stone' | 'green' | 'slate';
   lessons: Lesson[];
   miniDialogue: MiniDialogue;

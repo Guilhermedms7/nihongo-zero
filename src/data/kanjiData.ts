@@ -11,7 +11,7 @@ export interface KanjiCharacter {
     pt: string;
   };
   mnemonic: string; // Dica visual criativa em português
-  category: 'numero' | 'tempo' | 'natureza' | 'pessoa' | 'lingua';
+  category: 'numero' | 'tempo' | 'natureza' | 'pessoa' | 'lingua' | 'acao' | 'lugar' | 'qualidade';
 }
 
 // Primeiros kanji: números de 1 a 10, os sete da semana/natureza (日月火水木金土),

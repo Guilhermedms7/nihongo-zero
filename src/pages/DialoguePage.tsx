@@ -39,6 +39,7 @@ export const DialoguePage: React.FC = () => {
   // diferente numa próxima visita (a correta nem sempre é a 1ª).
   const [sessionSeed] = useState(createSessionSeed);
   const [xpEarned, setXpEarned] = useState<number | null>(null);
+  const [mistakeCount, setMistakeCount] = useState(0);
 
   useEffect(() => {
     setTurnIndex(0);
@@ -46,6 +47,7 @@ export const DialoguePage: React.FC = () => {
     setSelectedWrongChoice(null);
     setShowTranslations(false);
     setXpEarned(null);
+    setMistakeCount(0);
     if (dialogue?.exchanges[0]) {
       const timer = window.setTimeout(() => {
         ttsService.speak(dialogue.exchanges[0].npcJp, 1.0);
@@ -73,6 +75,7 @@ export const DialoguePage: React.FC = () => {
   const handleChoose = (choice: DialogueChoice) => {
     if (!choice.isCorrect) {
       ttsService.speak(choice.jp, 1.0);
+      if (selectedWrongChoice?.id !== choice.id) setMistakeCount((n) => n + 1);
       setSelectedWrongChoice(choice);
       return;
     }
@@ -87,7 +90,7 @@ export const DialoguePage: React.FC = () => {
       setTurnIndex((prev) => prev + 1);
     } else {
       ttsService.speak(choice.jp, 1.0);
-      const res = completeDialogue(dialogue.id);
+      const res = completeDialogue(dialogue.id, mistakeCount);
       setXpEarned(res.xpGained);
     }
   };

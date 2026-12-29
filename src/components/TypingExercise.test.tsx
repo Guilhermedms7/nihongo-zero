@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 
 afterEach(cleanup);
 import { TypingExercise } from './TypingExercise';
+import { ProgressProvider } from '../context/ProgressContext';
 
 vi.mock('../services/ttsService', () => ({
   ttsService: { speak: vi.fn(), playSequence: vi.fn() },
@@ -10,6 +11,7 @@ vi.mock('../services/ttsService', () => ({
 
 function renderExercise(onSolved = vi.fn()) {
   render(
+    <ProgressProvider>
     <TypingExercise
       exerciseId="ex-teste"
       prompt='Como se diz "obrigado(a)" em japonês?'
@@ -21,6 +23,7 @@ function renderExercise(onSolved = vi.fn()) {
       explanation="ありがとう é o obrigado do dia a dia."
       onSolved={onSolved}
     />
+    </ProgressProvider>
   );
   return onSolved;
 }

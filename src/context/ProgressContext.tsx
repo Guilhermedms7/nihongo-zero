@@ -16,6 +16,12 @@ function getDefaultTheme(): ThemeMode {
   return 'light';
 }
 
+/** XP com custo de erro: cada erro tira 10% da recompensa, piso de 50%. */
+export function xpAfterMistakes(baseXp: number, mistakes: number): number {
+  const safeMistakes = Math.max(0, Math.floor(mistakes) || 0);
+  return Math.max(Math.ceil(baseXp / 2), Math.round(baseXp * (1 - 0.1 * safeMistakes)));
+}
+
 export function createDefaultProgress(): UserProgress {
   return {
     version: 2,
@@ -28,6 +34,7 @@ export function createDefaultProgress(): UserProgress {
     lastStudyDate: null,
     // Novo usuário começa no Inteligente: romaji some conforme domina os kana.
     romajiMode: 'smart',
+    romajiModeChosen: true,
     theme: getDefaultTheme(),
     reviewedFlashcardsCount: 0,
     srsCards: {},
@@ -92,12 +99,16 @@ export function sanitizeProgress(raw: unknown): UserProgress | null {
     xp: nonNegativeInteger(obj.xp),
     streakDays: nonNegativeInteger(obj.streakDays),
     lastStudyDate,
-    // Preserva a preferência salva ('always' de quem já usava continua);
-    // valor ausente/inválido cai no novo padrão 'smart'.
+    // Migração única: progresso antigo com 'always' (padrão herdado, sem
+    // escolha registrada) passa para 'smart'. Quem escolher 'always'
+    // depois disso tem a escolha preservada (romajiModeChosen).
     romajiMode:
-      obj.romajiMode === 'always' || obj.romajiMode === 'never'
-        ? obj.romajiMode
-        : 'smart',
+      obj.romajiMode === 'never'
+        ? 'never'
+        : obj.romajiMode === 'always' && obj.romajiModeChosen === true
+          ? 'always'
+          : 'smart',
+    romajiModeChosen: true,
     theme: obj.theme === 'dark' ? 'dark' : 'light',
     reviewedFlashcardsCount: nonNegativeInteger(obj.reviewedFlashcardsCount),
     // Migração v1 -> v2: progresso antigo não tem SRS/meta; começa vazio.
@@ -110,8 +121,8 @@ export function sanitizeProgress(raw: unknown): UserProgress | null {
 
 interface ProgressContextValue {
   progress: UserProgress;
-  completeLesson: (lessonId: string) => { xpGained: number; newlyUnlockedKana: string[] };
-  completeDialogue: (dialogueId: string) => { xpGained: number };
+  completeLesson: (lessonId: string, mistakes?: number) => { xpGained: number; newlyUnlockedKana: string[] };
+  completeDialogue: (dialogueId: string, mistakes?: number) => { xpGained: number };
   toggleMasteredKana: (kanaChar: string) => void;
   setRomajiMode: (mode: RomajiMode) => void;
   toggleRomajiMode: () => void;
@@ -156,12 +167,12 @@ export const ProgressProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     }
   }, [progress.theme]);
 
-  const completeLesson = useCallback((lessonId: string) => {
+  const completeLesson = useCallback((lessonId: string, mistakes = 0) => {
     const lesson = LESSON_BY_ID[lessonId];
     if (!lesson) return { xpGained: 0, newlyUnlockedKana: [] };
 
     const alreadyDone = progress.completedLessons.includes(lessonId);
-    const xpGained = alreadyDone ? 15 : lesson.xpReward;
+    const xpGained = xpAfterMistakes(alreadyDone ? 15 : lesson.xpReward, mistakes);
     const kanaCharsFromLesson = lesson.unlockedKanaIds
       .map((id) => (KANA_BY_ID[id] ?? ADVANCED_KANA_BY_ID[id])?.char)
       .filter((c): c is string => Boolean(c));
@@ -171,7 +182,7 @@ export const ProgressProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
     setProgress((prev) => {
       const lessonAlreadyDone = prev.completedLessons.includes(lessonId);
-      const gained = lessonAlreadyDone ? 15 : lesson.xpReward;
+      const gained = xpAfterMistakes(lessonAlreadyDone ? 15 : lesson.xpReward, mistakes);
       const nextMasteredKana = Array.from(new Set([...prev.masteredKana, ...kanaCharsFromLesson]));
       const nextVocab = Array.from(new Set([...prev.unlockedVocab, ...lesson.unlockedVocabIds]));
       const nextCompleted = lessonAlreadyDone
@@ -194,11 +205,11 @@ export const ProgressProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     return { xpGained, newlyUnlockedKana };
   }, [progress.completedLessons, progress.masteredKana]);
 
-  const completeDialogue = useCallback((dialogueId: string) => {
-    const xpGained = progress.completedDialogues.includes(dialogueId) ? 15 : 80;
+  const completeDialogue = useCallback((dialogueId: string, mistakes = 0) => {
+    const xpGained = xpAfterMistakes(progress.completedDialogues.includes(dialogueId) ? 15 : 80, mistakes);
     setProgress((prev) => {
       const alreadyDone = prev.completedDialogues.includes(dialogueId);
-      const gained = alreadyDone ? 15 : 80;
+      const gained = xpAfterMistakes(alreadyDone ? 15 : 80, mistakes);
       const streakInfo = computeNextStreak(prev.streakDays, prev.lastStudyDate);
       return {
         ...prev,
@@ -227,13 +238,14 @@ export const ProgressProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   }, []);
 
   const setRomajiMode = useCallback((mode: RomajiMode) => {
-    setProgress((prev) => ({ ...prev, romajiMode: mode }));
+    setProgress((prev) => ({ ...prev, romajiMode: mode, romajiModeChosen: true }));
   }, []);
 
   const toggleRomajiMode = useCallback(() => {
     setProgress((prev) => ({
       ...prev,
       // Ciclo do botão do topo: Sempre -> Inteligente -> Nunca -> Sempre.
+      romajiModeChosen: true,
       romajiMode:
         prev.romajiMode === 'always'
           ? 'smart'

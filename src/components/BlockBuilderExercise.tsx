@@ -16,7 +16,7 @@ interface BlockBuilderExerciseProps {
   fullJp: string;
   fullRomaji: string;
   explanation: string;
-  onSolved: () => void;
+  onSolved: (mistakes: number) => void;
 }
 
 export const BlockBuilderExercise: React.FC<BlockBuilderExerciseProps> = ({
@@ -35,6 +35,7 @@ export const BlockBuilderExercise: React.FC<BlockBuilderExerciseProps> = ({
   const [status, setStatus] = useState<'idle' | 'correct' | 'wrong'>('idle');
   const [showTip, setShowTip] = useState(false);
   const [revealedHintIds, setRevealedHintIds] = useState<Set<string>>(new Set());
+  const [wrongAttempts, setWrongAttempts] = useState(0);
   // Seed por entrada na lição: banco embaralhado estável durante a questão.
   const [sessionSeed] = useState(createSessionSeed);
 
@@ -43,6 +44,7 @@ export const BlockBuilderExercise: React.FC<BlockBuilderExerciseProps> = ({
     setStatus('idle');
     setShowTip(false);
     setRevealedHintIds(new Set());
+    setWrongAttempts(0);
   }, [exerciseId]);
 
   const shuffledBlocks = useMemo(() => {
@@ -103,9 +105,10 @@ export const BlockBuilderExercise: React.FC<BlockBuilderExerciseProps> = ({
     if (isExactMatch) {
       setStatus('correct');
       ttsService.speak(fullJp, 1.0);
-      onSolved();
+      onSolved(wrongAttempts);
     } else {
       setStatus('wrong');
+      setWrongAttempts((n) => n + 1);
     }
   };
 
@@ -294,10 +297,12 @@ export const BlockBuilderExercise: React.FC<BlockBuilderExerciseProps> = ({
                   Mandou muito bem! Ordem japonesa perfeita!
                 </p>
                 <p className="font-jp font-bold text-lg text-slate-900 dark:text-white mt-0.5">
-                  {fullJp}{' '}
-                  <span className="font-sans text-xs font-medium text-emerald-700 dark:text-emerald-300">
-                    ({fullRomaji})
-                  </span>
+                  {fullJp}
+                  {progress.romajiMode !== 'never' && (
+                    <span className="font-sans text-xs font-medium text-emerald-700 dark:text-emerald-300">
+                      {' '}({fullRomaji})
+                    </span>
+                  )}
                 </p>
               </div>
             </div>

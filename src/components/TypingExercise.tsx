@@ -3,6 +3,7 @@ import { CheckCircle2, Eye, Lightbulb, PenLine, XCircle } from 'lucide-react';
 import { AudioButtons } from './AudioButtons';
 import { isAcceptedAnswer } from '../lib/typing';
 import { ttsService } from '../services/ttsService';
+import { useProgress } from '../context/ProgressContext';
 
 interface TypingExerciseProps {
   exerciseId: string;
@@ -15,7 +16,7 @@ interface TypingExerciseProps {
   answerPt?: string;
   hint?: string;
   explanation: string;
-  onSolved: () => void;
+  onSolved: (mistakes: number) => void;
 }
 
 /**
@@ -37,6 +38,8 @@ export const TypingExercise: React.FC<TypingExerciseProps> = ({
   explanation,
   onSolved,
 }) => {
+  const { progress } = useProgress();
+  const hideRomaji = progress.romajiMode === 'never';
   const [value, setValue] = useState('');
   const [status, setStatus] = useState<'idle' | 'wrong' | 'correct'>('idle');
   const [attempts, setAttempts] = useState(0);
@@ -57,7 +60,7 @@ export const TypingExercise: React.FC<TypingExerciseProps> = ({
     if (isAcceptedAnswer(value, acceptedAnswers)) {
       setStatus('correct');
       ttsService.speak(answerJp, 1.0);
-      onSolved();
+      onSolved(attempts);
     } else {
       setStatus('wrong');
       setAttempts((n) => n + 1);
@@ -75,7 +78,7 @@ export const TypingExercise: React.FC<TypingExerciseProps> = ({
           <span className="font-jp text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
             {promptJp}
           </span>
-          {promptRomaji && (
+          {promptRomaji && !hideRomaji && (
             <span className="text-sm font-medium text-sakura-600 dark:text-sakura-400">
               {promptRomaji}
             </span>
@@ -168,7 +171,7 @@ export const TypingExercise: React.FC<TypingExerciseProps> = ({
             <p className="font-jp font-bold text-xl text-slate-900 dark:text-white">
               {answerJp}{' '}
               <span className="font-sans text-sm font-medium text-sakura-600 dark:text-sakura-400">
-                ({answerRomaji}){answerPt ? ` — ${answerPt}` : ''}
+                {hideRomaji ? '' : `(${answerRomaji})`}{answerPt ? ` — ${answerPt}` : ''}
               </span>
             </p>
           </div>
@@ -201,7 +204,7 @@ export const TypingExercise: React.FC<TypingExerciseProps> = ({
                 <p className="font-jp font-bold text-lg text-slate-900 dark:text-white mt-0.5">
                   {answerJp}{' '}
                   <span className="font-sans text-xs font-medium text-emerald-700 dark:text-emerald-300">
-                    ({answerRomaji}){answerPt ? ` — ${answerPt}` : ''}
+                    {hideRomaji ? '' : `(${answerRomaji})`}{answerPt ? ` — ${answerPt}` : ''}
                   </span>
                 </p>
               </div>

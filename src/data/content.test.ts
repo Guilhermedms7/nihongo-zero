@@ -30,7 +30,7 @@ function expectUnique(ids: string[], label: string) {
 }
 
 describe('estrutura geral', () => {
-  it('Unidade N5: 36 módulos/108 lições; Unidade N4: 25 módulos numerados do 1', () => {
+  it('Seção 1 · N5: 36 módulos/108 lições; Seção 2 · N4: 25 módulos numerados do 1', () => {
     expect(N5_MODULES_LIST).toHaveLength(36);
     expect(N5_LESSONS).toHaveLength(108);
     // N4 completo: 15 módulos de núcleo/temas + 9 temáticos de vocabulário
@@ -43,7 +43,7 @@ describe('estrutura geral', () => {
     // Numeração em sequência DENTRO de cada unidade (N4 recomeça do 1).
     for (const unitModules of [N5_MODULES_LIST, N4_MODULES_LIST]) {
       unitModules.forEach((mod, i) => {
-        expect(mod.number, `${mod.id} fora de sequência na unidade`).toBe(i + 1);
+        expect(mod.number, `${mod.id} fora de sequência na seção`).toBe(i + 1);
         expect(mod.lessons).toHaveLength(3);
         expect(mod.miniDialogue.exchanges.length).toBeGreaterThanOrEqual(3);
         mod.lessons.forEach((lesson, j) => {
@@ -56,7 +56,7 @@ describe('estrutura geral', () => {
     }
   });
 
-  it('convenção de unidade e ids: N5 legado sem prefixo, N4 com prefixo n4', () => {
+  it('convenção de seção e ids: N5 legado sem prefixo, N4 com prefixo n4', () => {
     for (const mod of N5_MODULES_LIST) {
       expect(mod.unit ?? 'n5').toBe('n5');
       expect(mod.id).toBe(`mod-${mod.number}`);
@@ -313,7 +313,7 @@ describe('fechamento do N4 (módulos 16–25)', () => {
   it('gramática de ligação/explicação está ensinada e praticada', () => {
     const text = JSON.stringify(N4_MODULES_LIST);
     for (const pattern of ['のに', 'ので', 'ても', 'かどうか', 'かもしれない', 'にくい', 'やすい', 'すぎる', 'んです', 'だし', 'ようとおもう']) {
-      expect(text.includes(pattern), `padrão ${pattern} ausente da Unidade N4`).toBe(true);
+      expect(text.includes(pattern), `padrão ${pattern} ausente da Seção 2 · N4`).toBe(true);
     }
   });
 
@@ -415,7 +415,7 @@ describe('documentação alinhada com o código', () => {
       expect(doc).toContain(fmt(VOCABULARY_LIST.length));
       expect(doc).toContain(`${KANJI_LIST.length} kanji`);
     }
-    // Unidade N5 no mapa próprio.
+    // Seção 1 · N5 no mapa próprio.
     expect(mapaN5).toContain(`${N5_MODULES_LIST.length} módulos`);
     expect(mapaN5).toContain(`${N5_LESSONS.length} lições`);
     expect(mapaN5).toContain(fmt(n5Exercises));
@@ -424,6 +424,36 @@ describe('documentação alinhada com o código', () => {
     for (const doc of [readme, mapaN4]) {
       expect(doc).not.toContain('quatro seções da prova');
       expect(doc).toContain('três seções');
+    }
+  });
+
+  it('tempos estimados calibrados pela carga real da lição', () => {
+    // Fórmula documentada em docs/tempos.md: base + teoria + exemplos +
+    // vocabulário/kana novos + exercícios por tipo. Tolerância de 1 min
+    // para arredondamento editorial; fora disso, recalibrar.
+    const weights: Record<string, number> = {
+      'multiple-choice': 0.8,
+      'audio-listen': 1.0,
+      'block-builder': 1.2,
+      typing: 1.5,
+      shadowing: 1.5,
+    };
+    for (const lesson of ALL_LESSONS) {
+      let minutes = 1;
+      for (const step of lesson.steps) {
+        if (step.type === 'theory') {
+          minutes += step.paragraphs.join(' ').length / 1000;
+          minutes += (step.tipBox?.text.length ?? 0) / 1000;
+          minutes += (step.examples?.length ?? 0) * 0.3;
+        } else if (step.type === 'vocab-intro') minutes += step.vocabIds.length * 0.5;
+        else if (step.type === 'kana-intro') minutes += step.kanaIds.length * 0.5;
+        else if (step.type === 'exercise') minutes += weights[step.exercise.type] ?? 1;
+      }
+      const expected = Math.max(5, Math.round(minutes));
+      expect(
+        Math.abs(lesson.estimatedMinutes - expected),
+        `${lesson.id}: estimado ${lesson.estimatedMinutes} min, fórmula ${expected} min`
+      ).toBeLessThanOrEqual(1);
     }
   });
 });

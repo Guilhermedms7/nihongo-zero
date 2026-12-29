@@ -13,7 +13,7 @@ export const VOCABULARY_LIST: VocabularyItem[] = [
   ...VOCABULARY_N5_2,
   ...VOCABULARY_N5_3,
   ...VOCABULARY_N5_4,
-  // ===== Unidade N4 (arquivos vocabularyN4Data*.ts) =====
+  // ===== Seção 2 · N4 (arquivos vocabularyN4Data*.ts) =====
   ...VOCABULARY_N4_1,
   ...VOCABULARY_N4_2,
   ...VOCABULARY_N4_3,

@@ -16,9 +16,9 @@ describe('kanjiUnlock', () => {
     expect(all).toHaveLength(KANJI_LIST.length);
   });
 
-  it('rótulo de apresentação nomeia unidade e módulo', () => {
+  it('rótulo de apresentação nomeia seção e módulo', () => {
     for (const kanji of KANJI_LIST) {
-      expect(kanjiUnlockLabel(kanji)).toMatch(/^N[45] · Módulo \d+$/);
+      expect(kanjiUnlockLabel(kanji)).toMatch(/^Seção [12] · N[45] · Módulo \d+$/);
     }
   });
 });

@@ -16,7 +16,7 @@ export const MODULE_32: Module = {
       order: 1,
       title: 'O Calendário Inteiro: ことし・こんげつ・こんしゅう',
       subtitle: 'Este ano, mês passado, semana que vem — e a rotina do まい〜',
-      estimatedMinutes: 16,
+      estimatedMinutes: 20,
       xpReward: 150,
       unlockedKanaIds: [],
       unlockedVocabIds: [
@@ -286,7 +286,7 @@ export const MODULE_32: Module = {
       order: 2,
       title: 'Datas & Duração: ついたち・はつか・〜かげつ',
       subtitle: 'Meses, dias do mês com leitura própria — e quanto tempo dura',
-      estimatedMinutes: 17,
+      estimatedMinutes: 20,
       xpReward: 160,
       unlockedKanaIds: [],
       unlockedVocabIds: [
@@ -556,7 +556,7 @@ export const MODULE_32: Module = {
       order: 3,
       title: 'Contadores & Idade: 〜ほん・〜まい・〜さい',
       subtitle: 'Cada coisa com seu contador — e a idade com はたち no fim',
-      estimatedMinutes: 18,
+      estimatedMinutes: 21,
       xpReward: 165,
       unlockedKanaIds: [],
       unlockedVocabIds: [

@@ -1,6 +1,6 @@
 import { VocabularyItem } from '../types';
 
-// Unidade N4, módulos 16–20: vocabulário temático de conteúdo +
+// Seção 2 · N4, módulos 16–20: vocabulário temático de conteúdo +
 // cartões dos padrões gramaticais novos (〜のに/〜ので, 〜ても,
 // 〜かどうか, 〜かもしれない, 〜やすい/〜にくい).
 export const VOCABULARY_N4_3: VocabularyItem[] = [
@@ -14,7 +14,7 @@ export const VOCABULARY_N4_3: VocabularyItem[] = [
     category: 'expressao',
     moduleId: 'mod-n4-16',
     lessonId: 'n4-m16-l1',
-    note: 'Padrão do módulo 16 da Unidade N4: 〜のに × 〜ので. Veja os exemplos da lição.',
+    note: 'Padrão do módulo 16 da Seção 2 · N4: 〜のに × 〜ので. Veja os exemplos da lição.',
   },
   {
     id: 'v-n4-node-padrao',
@@ -24,7 +24,7 @@ export const VOCABULARY_N4_3: VocabularyItem[] = [
     category: 'expressao',
     moduleId: 'mod-n4-16',
     lessonId: 'n4-m16-l1',
-    note: 'Padrão do módulo 16 da Unidade N4: 〜のに × 〜ので. Veja os exemplos da lição.',
+    note: 'Padrão do módulo 16 da Seção 2 · N4: 〜のに × 〜ので. Veja os exemplos da lição.',
   },
   {
     id: 'v-n4-douro',
@@ -460,7 +460,7 @@ export const VOCABULARY_N4_3: VocabularyItem[] = [
     category: 'expressao',
     moduleId: 'mod-n4-17',
     lessonId: 'n4-m17-l1',
-    note: 'Padrão do módulo 17 da Unidade N4: 〜ても (concessão). Veja os exemplos da lição.',
+    note: 'Padrão do módulo 17 da Seção 2 · N4: 〜ても (concessão). Veja os exemplos da lição.',
   },
   {
     id: 'v-n4-yachin',
@@ -896,7 +896,7 @@ export const VOCABULARY_N4_3: VocabularyItem[] = [
     category: 'expressao',
     moduleId: 'mod-n4-18',
     lessonId: 'n4-m18-l1',
-    note: 'Padrão do módulo 18 da Unidade N4: 〜かどうか. Veja os exemplos da lição.',
+    note: 'Padrão do módulo 18 da Seção 2 · N4: 〜かどうか. Veja os exemplos da lição.',
   },
   {
     id: 'v-n4-kamoku',
@@ -1332,7 +1332,7 @@ export const VOCABULARY_N4_3: VocabularyItem[] = [
     category: 'expressao',
     moduleId: 'mod-n4-19',
     lessonId: 'n4-m19-l1',
-    note: 'Padrão do módulo 19 da Unidade N4: 〜かもしれない. Veja os exemplos da lição.',
+    note: 'Padrão do módulo 19 da Seção 2 · N4: 〜かもしれない. Veja os exemplos da lição.',
   },
   {
     id: 'v-n4-shokuzai',
@@ -1768,7 +1768,7 @@ export const VOCABULARY_N4_3: VocabularyItem[] = [
     category: 'expressao',
     moduleId: 'mod-n4-20',
     lessonId: 'n4-m20-l1',
-    note: 'Padrão do módulo 20 da Unidade N4: 〜やすい × 〜にくい. Veja os exemplos da lição.',
+    note: 'Padrão do módulo 20 da Seção 2 · N4: 〜やすい × 〜にくい. Veja os exemplos da lição.',
   },
   {
     id: 'v-n4-nikui-padrao',
@@ -1778,7 +1778,7 @@ export const VOCABULARY_N4_3: VocabularyItem[] = [
     category: 'expressao',
     moduleId: 'mod-n4-20',
     lessonId: 'n4-m20-l1',
-    note: 'Padrão do módulo 20 da Unidade N4: 〜やすい × 〜にくい. Veja os exemplos da lição.',
+    note: 'Padrão do módulo 20 da Seção 2 · N4: 〜やすい × 〜にくい. Veja os exemplos da lição.',
   },
   {
     id: 'v-n4-kansetsu',

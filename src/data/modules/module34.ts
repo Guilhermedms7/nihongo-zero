@@ -350,7 +350,7 @@ export const MODULE_34: Module = {
       order: 3,
       title: 'Descrever Pessoas, Lugares e Sensações',
       subtitle: 'ながい・みじかい・ひろい・かわいい — os adjetivos que faltavam',
-      estimatedMinutes: 16,
+      estimatedMinutes: 15,
       xpReward: 170,
       unlockedKanaIds: [],
       unlockedVocabIds: ['v-shikkari', 'v-nakanaka', 'v-sorosoro', 'v-dondon', 'v-totemo', 'v-sukunai', 'v-oozei', 'v-shikaku', 'v-takasa', 'v-chikara', 'v-iro', 'v-kage'],

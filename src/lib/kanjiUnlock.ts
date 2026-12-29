@@ -4,7 +4,7 @@ import { N4_MODULES_LIST, N5_MODULES_LIST } from '../data/modulesData';
 /**
  * Desbloqueio de kanji por módulo: os kanji de cada nível são distribuídos
  * em ordem pela unidade correspondente (N5 pelos 33 módulos do N5, N4 pelos
- * módulos da Unidade N4). Um kanji está desbloqueado quando o aluno concluiu
+ * módulos da Seção 2 · N4). Um kanji está desbloqueado quando o aluno concluiu
  * ao menos uma lição do módulo em que ele é apresentado — ou qualquer módulo
  * posterior da trilha. Nada é cobrado antes de apresentado, e o SRS de kanji
  * só recebe cartões já desbloqueados.
@@ -37,13 +37,14 @@ export function kanjiUnlockModuleId(kanji: KanjiCharacter): string | undefined {
   return UNLOCK_MODULE.get(kanji.id);
 }
 
-/** Rótulo curto do módulo de apresentação, ex.: "N4 · Módulo 7". */
+/** Rótulo curto do módulo de apresentação, ex.: "Seção 2 · N4 · Módulo 7". */
 export function kanjiUnlockLabel(kanji: KanjiCharacter): string {
   const id = kanjiUnlockModuleId(kanji);
   if (!id) return '';
   const mod = [...N5_MODULES_LIST, ...N4_MODULES_LIST].find((m) => m.id === id);
   if (!mod) return '';
-  return `${(mod.unit ?? 'n5').toUpperCase()} · Módulo ${mod.number}`;
+  const secao = (mod.unit ?? 'n5') === 'n4' ? 'Seção 2 · N4' : 'Seção 1 · N5';
+  return `${secao} · Módulo ${mod.number}`;
 }
 
 /**

@@ -1,7 +1,7 @@
-# Mapa JLPT N4 — cobertura da Unidade N4 (25 módulos, fechada)
+# Mapa JLPT N4 — cobertura da Seção 2 · N4 (25 módulos, fechada)
 
-> Estado final desta etapa, com selo honesto: a Unidade N4 tem 25 módulos
-> (numerados do 1 dentro da unidade, depois dos 36 do N5) e fecha o
+> Estado final desta etapa, com selo honesto: a Seção 2 · N4 tem 25 módulos
+> (numerados do 1 dentro da seção, depois dos 36 do N5) e fecha o
 > **curso de japonês básico completo do zero ao N4** — gramática do nível
 > ensinada e praticada, vocabulário acumulado na faixa estimada das
 > ~1.620 palavras de conteúdo, 297 kanji apresentados, leitura em kanji
@@ -13,10 +13,10 @@
 
 ## Números (contados no código)
 
-| Critério | N4 acumulado (referência aprox.) | Trilha (N5 + Unidade N4) |
+| Critério | N4 acumulado (referência aprox.) | Trilha (N5 + Seção 2 · N4) |
 |---|---|---|
 | Módulos / lições | — | 61 módulos (36 N5 + 25 N4), 183 lições (108 + 75), 61 mini-diálogos (138 + 100 = 238 trocas) |
-| Exercícios | — | **1.135** (568 N5 + 567 N4). Na Unidade N4: 262 múltipla escolha, 87 escuta, 71 construtor em blocos, 144 digitação (produção) e 3 shadowing (produção oral guiada) |
+| Exercícios | — | **1.135** (568 N5 + 567 N4). Na Seção 2 · N4: 262 múltipla escolha, 87 escuta, 71 construtor em blocos, 144 digitação (produção) e 3 shadowing (produção oral guiada) |
 | Cartões de vocabulário | ~1.500 palavras acumuladas | **1.835 cartões** (948 N5 + 887 novos no N4), ~1.620 de conteúdo (estimativa abaixo) |
 | Kanji | ~300 acumulados | **297 apresentados**: 104 da lista padrão do N5 + 193 do N4, nenhum extra |
 | Gramática | lista padrão N4 | coberta (abaixo), com parcial declarado |

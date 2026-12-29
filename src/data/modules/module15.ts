@@ -16,7 +16,7 @@ export const MODULE_15: Module = {
       order: 1,
       title: 'Depois de Fazer: 〜てから',
       subtitle: 'Sua manhã em ordem: acordar, banho, café da manhã e sair',
-      estimatedMinutes: 13,
+      estimatedMinutes: 15,
       xpReward: 140,
       unlockedKanaIds: [],
       unlockedVocabIds: ['v-te-kara', 'v-asa-gohan', 'v-shawaa', 'v-abimasu', 'v-uchi', 'v-kono', 'v-sono', 'v-ano', 'v-dono', 'v-dore', 'v-part-to', 'v-migakimasu'],

@@ -10,7 +10,7 @@ export const MODULE_36: Module = {
   title: 'Reforço N5: Verbos e Expressões',
   subtitle: 'でかけます・もどります・いってきます・ひさしぶり — falar como gente',
   description:
-    'Módulo-ponte do reforço N5: verbos do dia a dia e as expressões sociais da lista padrão que faltavam (saudações de ida e volta, agradecimentos e reações), ensinados em contexto e reciclando forma て, pedidos e o passado. É a ponte de vocabulário para a Unidade N4.',
+    'Módulo-ponte do reforço N5: verbos do dia a dia e as expressões sociais da lista padrão que faltavam (saudações de ida e volta, agradecimentos e reações), ensinados em contexto e reciclando forma て, pedidos e o passado. É a ponte de vocabulário para a Seção 2 · N4.',
   iconName: 'Users',
   accentColor: 'green',
   lessons: [
@@ -185,7 +185,7 @@ export const MODULE_36: Module = {
       order: 2,
       title: 'Saudações de Ida e Volta',
       subtitle: 'でかけます・もどります・いってきます・ひさしぶり — falar como gente',
-      estimatedMinutes: 16,
+      estimatedMinutes: 17,
       xpReward: 170,
       unlockedKanaIds: [],
       unlockedVocabIds: ['v-ittekimasu', 'v-itterasshai', 'v-okaerinasai', 'v-douitashimashite', 'v-ohayou', 'v-konbanwa', 'v-oyasuminasai', 'v-sayounara', 'v-mataashita', 'v-hajimemashite', 'v-ogenkidesuka', 'v-okagesamade', 'v-hisashiburi', 'v-naruhodo'],
@@ -350,7 +350,7 @@ export const MODULE_36: Module = {
       order: 3,
       title: 'Reações e Expressões Sociais',
       subtitle: 'でかけます・もどります・いってきます・ひさしぶり — falar como gente',
-      estimatedMinutes: 16,
+      estimatedMinutes: 15,
       xpReward: 170,
       unlockedKanaIds: [],
       unlockedVocabIds: ['v-soudesune', 'v-soudesuka', 'v-hontoudesuka', 'v-yatta', 'v-shikataganai', 'v-yoroshiku', 'v-ganbatte', 'v-matane', 'v-gomennasai', 'v-onegaishimasu', 'v-gochisousama', 'v-ohayougozaimasu'],

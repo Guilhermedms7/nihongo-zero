@@ -101,7 +101,7 @@ export const N5_MODULES_LIST: Module[] = [
 ];
 
 /**
- * Unidade N4: módulos numerados do 1 dentro da unidade (unit: 'n4',
+ * Seção 2 · N4: módulos numerados do 1 dentro da seção (unit: 'n4',
  * ids 'mod-n4-<n>' / 'n4-m<n>-l<k>' / 'dlg-n4-m<n>').
  */
 export const N4_MODULES_LIST: Module[] = [
@@ -143,9 +143,9 @@ export const ALL_LESSONS: Lesson[] = MODULES_LIST.flatMap((m) => m.lessons);
 /** Unidade de um módulo ('n5' quando o campo está ausente, caso legado). */
 export const moduleUnit = (mod: Module): 'n5' | 'n4' => mod.unit ?? 'n5';
 
-/** Rótulo curto da unidade para selos/cabeçalhos: 'N5' | 'N4'. */
+/** Rótulo da seção para selos/cabeçalhos: 'Seção 1 · N5' | 'Seção 2 · N4'. */
 export const moduleUnitLabel = (mod: Module): string =>
-  moduleUnit(mod).toUpperCase();
+  moduleUnit(mod) === 'n4' ? 'Seção 2 · N4' : 'Seção 1 · N5';
 
 export const LESSON_BY_ID: Record<string, Lesson> = Object.fromEntries(
   ALL_LESSONS.map((l) => [l.id, l])

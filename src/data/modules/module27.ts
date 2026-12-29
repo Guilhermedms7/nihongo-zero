@@ -16,7 +16,7 @@ export const MODULE_27: Module = {
       order: 1,
       title: 'Na Escola: きょうしつ・じゅぎょう・しけん',
       subtitle: 'Sala, quadro, aula, prova — e as três escritas',
-      estimatedMinutes: 17,
+      estimatedMinutes: 20,
       xpReward: 160,
       unlockedKanaIds: [],
       unlockedVocabIds: [
@@ -286,7 +286,7 @@ export const MODULE_27: Module = {
       order: 2,
       title: 'Verbos de Estudo: わかります・しらべます・なおします',
       subtitle: 'Entender, pesquisar, corrigir — e entrar e sair da sala',
-      estimatedMinutes: 18,
+      estimatedMinutes: 20,
       xpReward: 165,
       unlockedKanaIds: [],
       unlockedVocabIds: [
@@ -556,7 +556,7 @@ export const MODULE_27: Module = {
       order: 3,
       title: 'No Trabalho: じむしょ・かいぎ・きゅうりょう',
       subtitle: 'Escritório, reunião, hora extra — e as profissões',
-      estimatedMinutes: 17,
+      estimatedMinutes: 20,
       xpReward: 160,
       unlockedKanaIds: [],
       unlockedVocabIds: [

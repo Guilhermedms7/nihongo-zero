@@ -1,6 +1,6 @@
 import { VocabularyItem } from '../types';
 
-// Unidade N4, módulos 21–24: vocabulário temático de conteúdo +
+// Seção 2 · N4, módulos 21–24: vocabulário temático de conteúdo +
 // cartões dos padrões gramaticais novos (〜すぎる, 〜んです,
 // 〜し〜し, volitivo 〜よう/〜ようとおもう).
 export const VOCABULARY_N4_4: VocabularyItem[] = [
@@ -14,7 +14,7 @@ export const VOCABULARY_N4_4: VocabularyItem[] = [
     category: 'expressao',
     moduleId: 'mod-n4-21',
     lessonId: 'n4-m21-l1',
-    note: 'Padrão do módulo 21 da Unidade N4: 〜すぎる (excesso). Veja os exemplos da lição.',
+    note: 'Padrão do módulo 21 da Seção 2 · N4: 〜すぎる (excesso). Veja os exemplos da lição.',
   },
   {
     id: 'v-n4-kozeni',
@@ -450,7 +450,7 @@ export const VOCABULARY_N4_4: VocabularyItem[] = [
     category: 'expressao',
     moduleId: 'mod-n4-22',
     lessonId: 'n4-m22-l1',
-    note: 'Padrão do módulo 22 da Unidade N4: 〜んです. Veja os exemplos da lição.',
+    note: 'Padrão do módulo 22 da Seção 2 · N4: 〜んです. Veja os exemplos da lição.',
   },
   {
     id: 'v-n4-seikaku',
@@ -886,7 +886,7 @@ export const VOCABULARY_N4_4: VocabularyItem[] = [
     category: 'expressao',
     moduleId: 'mod-n4-23',
     lessonId: 'n4-m23-l1',
-    note: 'Padrão do módulo 23 da Unidade N4: 〜し〜し (lista de motivos). Veja os exemplos da lição.',
+    note: 'Padrão do módulo 23 da Seção 2 · N4: 〜し〜し (lista de motivos). Veja os exemplos da lição.',
   },
   {
     id: 'v-n4-tanbo',
@@ -1322,7 +1322,7 @@ export const VOCABULARY_N4_4: VocabularyItem[] = [
     category: 'expressao',
     moduleId: 'mod-n4-24',
     lessonId: 'n4-m24-l1',
-    note: 'Padrão do módulo 24 da Unidade N4: Volitivo 〜よう / 〜ようとおもう. Veja os exemplos da lição.',
+    note: 'Padrão do módulo 24 da Seção 2 · N4: Volitivo 〜よう / 〜ようとおもう. Veja os exemplos da lição.',
   },
   {
     id: 'v-n4-youtoomou-padrao',
@@ -1332,7 +1332,7 @@ export const VOCABULARY_N4_4: VocabularyItem[] = [
     category: 'expressao',
     moduleId: 'mod-n4-24',
     lessonId: 'n4-m24-l1',
-    note: 'Padrão do módulo 24 da Unidade N4: Volitivo 〜よう / 〜ようとおもう. Veja os exemplos da lição.',
+    note: 'Padrão do módulo 24 da Seção 2 · N4: Volitivo 〜よう / 〜ようとおもう. Veja os exemplos da lição.',
   },
   {
     id: 'v-n4-butai',

@@ -98,21 +98,31 @@ export const Layout: React.FC = () => {
               onClick={toggleRomajiMode}
               title={
                 progress.romajiMode === 'always'
-                  ? 'Modo atual: Mostrar Romaji sempre. Clique para esconder o Romaji dos Kanas já aprendidos!'
-                  : 'Modo atual: Esconder Romaji dos Kanas já aprendidos. Clique para mostrar Romaji sempre!'
+                  ? 'Modo atual: Mostrar Romaji sempre. Clique para o modo Inteligente (esconde o Romaji dos Kanas já aprendidos).'
+                  : progress.romajiMode === 'smart'
+                    ? 'Modo atual: Inteligente. Clique para o modo Nunca (Romaji só ao clicar em "ver romaji").'
+                    : 'Modo atual: Nunca mostrar Romaji automaticamente. Clique para mostrar Romaji sempre.'
               }
               className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all ${
-                progress.romajiMode === 'smart'
+                progress.romajiMode !== 'always'
                   ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-300'
                   : 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200'
               }`}
             >
               <Languages size={15} />
               <span className="hidden lg:inline">
-                {progress.romajiMode === 'always' ? 'Romaji: Sempre' : 'Romaji: Inteligente'}
+                {progress.romajiMode === 'always'
+                  ? 'Romaji: Sempre'
+                  : progress.romajiMode === 'smart'
+                    ? 'Romaji: Inteligente'
+                    : 'Romaji: Nunca'}
               </span>
               <span className="lg:hidden">
-                {progress.romajiMode === 'always' ? 'ABC' : 'あ/A'}
+                {progress.romajiMode === 'always'
+                  ? 'ABC'
+                  : progress.romajiMode === 'smart'
+                    ? 'あ/A'
+                    : 'あ'}
               </span>
             </button>
 

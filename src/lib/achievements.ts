@@ -1,4 +1,5 @@
 import { UserProgress } from '../types';
+import { ALL_LESSONS, N4_LESSONS, N5_LESSONS } from '../data/modulesData';
 
 export interface Achievement {
   id: string;
@@ -14,6 +15,11 @@ export interface Achievement {
 /** Conquistas derivadas do progresso — sem estado próprio para salvar. */
 export function computeAchievements(progress: UserProgress): Achievement[] {
   const lessons = progress.completedLessons.length;
+  // Contagens por unidade/total só contam ids que existem na trilha atual
+  // (progresso salvo antigo continua válido: ids N5 não mudaram).
+  const completed = new Set(progress.completedLessons);
+  const n5Done = N5_LESSONS.filter((l) => completed.has(l.id)).length;
+  const allDone = ALL_LESSONS.filter((l) => completed.has(l.id)).length;
   const dialogues = progress.completedDialogues.length;
   const kana = progress.masteredKana.length;
   const reviews = progress.reviewedFlashcardsCount;
@@ -44,13 +50,29 @@ export function computeAchievements(progress: UserProgress): Achievement[] {
       target: 12,
     },
     {
+      // Id legado mantido (não quebrar conquistas já exibidas); a meta deixou
+      // de ser o 99 fixo e deriva da Unidade N5.
       id: 'trinta-licoes',
       emoji: '🏯',
       title: 'Quase um sensei',
-      description: 'Complete todas as 42 lições',
-      current: lessons,
-      target: 42,
+      description: `Complete todas as ${N5_LESSONS.length} lições da Unidade N5`,
+      current: n5Done,
+      target: N5_LESSONS.length,
     },
+    // Conquista da trilha inteira (N5+N4): só aparece quando o N4 entra,
+    // para não duplicar a de cima enquanto a trilha é só N5.
+    ...(N4_LESSONS.length > 0
+      ? [
+          {
+            id: 'todas-licoes',
+            emoji: '🗾',
+            title: 'Trilha completa',
+            description: `Complete todas as ${ALL_LESSONS.length} lições (N5 + N4)`,
+            current: allDone,
+            target: ALL_LESSONS.length,
+          },
+        ]
+      : []),
     {
       id: 'dialogos',
       emoji: '💬',

@@ -16,7 +16,7 @@ export const MODULE_7: Module = {
       order: 1,
       title: 'Existe ou Não Existe? あります e います',
       subtitle: 'Coisas usam あります, seres vivos usam います — e a partícula に marca o lugar',
-      estimatedMinutes: 9,
+      estimatedMinutes: 10,
       xpReward: 110,
       unlockedKanaIds: ['h-hi', 'h-ho', 'k-u', 'k-e', 'k-o', 'k-ka'],
       unlockedVocabIds: ['v-arimasu', 'v-imasu', 'v-heya', 'v-tsukue', 'v-isu', 'v-hon'],
@@ -29,13 +29,7 @@ export const MODULE_7: Module = {
           paragraphs: [
             'Para dizer que algo existe ou está em um lugar, o japonês usa dois verbos: あります (arimasu) para coisas e plantas, e います (imasu) para pessoas e animais. A pergunta-chave é só uma: respira e se mexe sozinho? Se sim, います. Se não, あります.',
             'A estrutura é: [lugar] に [coisa] が あります。 (lugar ni coisa ga arimasu). O に (ni) aqui marca o lugar onde algo está — é o mesmo に de destino do Módulo 5, agora como "em/no/na". E o が (ga) apresenta a coisa que existe, parecido com o が de すき que você viu no Módulo 6.',
-            'Exemplos: へや に つくえ が あります。(Heya ni tsukue ga arimasu. = No quarto há uma mesa.) へや に ねこ が います。(Heya ni neko ga imasu. = No quarto há um gato.) Repare: o gato, que você conhece desde o Módulo 2, usa います!',
-            'Para perguntar, o か de sempre: へや に テレビ が あります か？ (Heya ni terebi ga arimasu ka? = Tem TV no quarto?) — reciclando a テレビ do Módulo 3.',
           ],
-          tipBox: {
-            title: 'Arimasu × Imasu sem confundir',
-            text: 'Pense assim: あります é para o que fica parado esperando (mesa, livro, TV). います é para quem pode sair andando (gato, cachorro, pessoa). Planta? あります — ela não sai andando!',
-          },
           examples: [
             {
               jp: 'へや に つくえ が あります。',
@@ -48,11 +42,6 @@ export const MODULE_7: Module = {
               romaji: 'Heya ni neko ga imasu.',
               pt: 'No quarto há um gato.',
               literalPt: 'Quarto [em] gato [existe-ser-vivo].',
-            },
-            {
-              jp: 'ホテル に レストラン が あります か？',
-              romaji: 'Hoteru ni resutoran ga arimasu ka?',
-              pt: 'Tem restaurante no hotel?',
             },
           ],
         },
@@ -72,6 +61,27 @@ export const MODULE_7: Module = {
           vocabIds: ['v-arimasu', 'v-imasu', 'v-heya', 'v-tsukue', 'v-isu', 'v-hon'],
         },
         {
+          id: 'm7-l1-s1-parte2',
+          type: 'theory',
+          title: 'Continuando: Há / Existe: Dois Verbos, Uma Pergunta-Chave',
+          subtitle: 'Segunda parte, depois de conhecer as palavras da lição',
+          paragraphs: [
+            'Exemplos: へや に つくえ が あります。(Heya ni tsukue ga arimasu. = No quarto há uma mesa.) へや に ねこ が います。(Heya ni neko ga imasu. = No quarto há um gato.) Repare: o gato, que você conhece desde o Módulo 2, usa います!',
+            'Para perguntar, o か de sempre: へや に テレビ が あります か？ (Heya ni terebi ga arimasu ka? = Tem TV no quarto?) — reciclando a テレビ do Módulo 3.',
+          ],
+          tipBox: {
+            title: 'Arimasu × Imasu sem confundir',
+            text: 'Pense assim: あります é para o que fica parado esperando (mesa, livro, TV). います é para quem pode sair andando (gato, cachorro, pessoa). Planta? あります — ela não sai andando!',
+          },
+          examples: [
+            {
+              jp: 'ホテル に レストラン が あります か？',
+              romaji: 'Hoteru ni resutoran ga arimasu ka?',
+              pt: 'Tem restaurante no hotel?',
+            },
+          ],
+        },
+        {
           id: 'm7-l1-s3',
           type: 'exercise',
           title: 'Coisa ou Ser Vivo?',
@@ -81,11 +91,10 @@ export const MODULE_7: Module = {
             prompt: 'いぬ が ___。(Inu ga ___. = Há um cachorro.) Qual verbo completa?',
             highlightJp: 'いぬ',
             highlightRomaji: 'inu',
-            audioText: 'いぬがいます',
             options: [
               {
                 id: 'opt-imasu',
-                label: 'います (imasu)',
+                label: 'います',
                 jp: 'います',
                 romaji: 'imasu',
                 isCorrect: true,
@@ -93,7 +102,7 @@ export const MODULE_7: Module = {
               },
               {
                 id: 'opt-arimasu',
-                label: 'あります (arimasu)',
+                label: 'あります',
                 jp: 'あります',
                 romaji: 'arimasu',
                 isCorrect: false,
@@ -101,7 +110,7 @@ export const MODULE_7: Module = {
               },
               {
                 id: 'opt-ikimasu',
-                label: 'いきます (ikimasu)',
+                label: 'いきます',
                 jp: 'いきます',
                 romaji: 'ikimasu',
                 isCorrect: false,
@@ -124,7 +133,7 @@ export const MODULE_7: Module = {
             options: [
               {
                 id: 'opt-hon',
-                label: 'Um livro (ほん)',
+                label: 'Um livro',
                 jp: 'ほん',
                 romaji: 'hon',
                 isCorrect: true,
@@ -132,7 +141,7 @@ export const MODULE_7: Module = {
               },
               {
                 id: 'opt-neko',
-                label: 'Um gato (ねこ)',
+                label: 'Um gato',
                 jp: 'ねこ',
                 romaji: 'neko',
                 isCorrect: false,
@@ -140,7 +149,7 @@ export const MODULE_7: Module = {
               },
               {
                 id: 'opt-isu',
-                label: 'Uma cadeira (いす)',
+                label: 'Uma cadeira',
                 jp: 'いす',
                 romaji: 'isu',
                 isCorrect: false,
@@ -153,24 +162,24 @@ export const MODULE_7: Module = {
         {
           id: 'm7-l1-s5',
           type: 'exercise',
-          title: 'Construtor: Tem TV no Hotel?',
+          title: 'Construtor: Tem Livro na Loja?',
           exercise: {
             id: 'ex-m7-l1-3',
             type: 'block-builder',
-            promptPt: 'Tem restaurante no hotel?',
-            contextTip: 'Monte: [hotel + em] + [restaurante + が] + [existe] + [pergunta]:',
+            promptPt: 'Tem livro na loja?',
+            contextTip: 'Monte: [loja + em] + [livro + が] + [existe] + [pergunta]:',
             availableBlocks: [
               { id: 'b-arimasu', jp: 'あります', romaji: 'arimasu', ptHint: 'existe / tem' },
-              { id: 'b-hoteru-ni', jp: 'ホテル に', romaji: 'hoteru ni', ptHint: 'no hotel' },
+              { id: 'b-hoteru-ni', jp: 'みせ に', romaji: 'mise ni', ptHint: 'na loja' },
               { id: 'b-ka', jp: 'か？', romaji: 'ka?', ptHint: 'pergunta' },
-              { id: 'b-resutoran-ga', jp: 'レストラン が', romaji: 'resutoran ga', ptHint: 'restaurante' },
+              { id: 'b-resutoran-ga', jp: 'ほん が', romaji: 'hon ga', ptHint: 'livro' },
               { id: 'b-imasu', jp: 'います', romaji: 'imasu', ptHint: 'existe (ser vivo)' },
             ],
             correctOrderIds: ['b-hoteru-ni', 'b-resutoran-ga', 'b-arimasu', 'b-ka'],
-            fullJp: 'ホテル に レストラン が あります か？',
-            fullRomaji: 'Hoteru ni resutoran ga arimasu ka?',
+            fullJp: 'みせ に ほん が あります か？',
+            fullRomaji: 'Mise ni hon ga arimasu ka?',
             explanation:
-              'Sensacional! Você reciclou ホテル e レストラン e montou a pergunta de existência completa. Restaurante é coisa: あります, não います.',
+              'Sensacional! Você reciclou みせ e ほん e montou a pergunta de existência completa. Livro é coisa: あります, não います.',
           },
         },
         {
@@ -221,7 +230,7 @@ export const MODULE_7: Module = {
       order: 2,
       title: 'Onde Está? うえ・した・まえ・うしろ',
       subtitle: 'Posições com a partícula の: つくえのうえ (em cima da mesa)',
-      estimatedMinutes: 9,
+      estimatedMinutes: 10,
       xpReward: 110,
       unlockedKanaIds: ['k-ki', 'k-ke', 'k-sa', 'k-se'],
       unlockedVocabIds: ['v-ue', 'v-shita', 'v-mae', 'v-ushiro', 'v-tonari', 'v-naka', 'v-part-no'],
@@ -234,13 +243,7 @@ export const MODULE_7: Module = {
           paragraphs: [
             'Em português dizemos "em cima da mesa": posição primeiro, referência depois. Em japonês é o inverso: つくえ の うえ (tsukue no ue) = mesa [の] cima. A partícula の (no) liga as duas palavras, como um "de" que cola: つくえのうえ = "cima da mesa".',
             'As posições essenciais: うえ (ue = cima), した (shita = baixo/embaixo), まえ (mae = frente), うしろ (ushiro = trás), となり (tonari = ao lado) e なか (naka = dentro). Todas funcionam do mesmo jeito: [referência] の [posição].',
-            'Juntando com a lição anterior: つくえ の うえ に ほん が あります。(Tsukue no ue ni hon ga arimasu. = Em cima da mesa há um livro.) E para perguntar onde algo está, você já sabe: ほん は どこ です か？ (Hon wa doko desu ka? = Onde está o livro?) — o どこ do Módulo 5!',
-            'O の também serve para posse: わたし の ほん (watashi no hon = meu livro). Mesma colinha, dois usos: posição e posse.',
           ],
-          tipBox: {
-            title: 'A fórmula da posição',
-            text: '[coisa de referência] の [posição] に [o que existe] が あります/います. Ex.: いす の した に ねこ が います (embaixo da cadeira há um gato).',
-          },
           examples: [
             {
               jp: 'つくえ の うえ に ほん が あります。',
@@ -252,11 +255,6 @@ export const MODULE_7: Module = {
               jp: 'いす の した に ねこ が います。',
               romaji: 'Isu no shita ni neko ga imasu.',
               pt: 'Embaixo da cadeira há um gato.',
-            },
-            {
-              jp: 'わたし の ほん は どこ です か？',
-              romaji: 'Watashi no hon wa doko desu ka?',
-              pt: 'Onde está o meu livro?',
             },
           ],
         },
@@ -274,6 +272,27 @@ export const MODULE_7: Module = {
           title: 'Palavras de Posição',
           introText: 'Toque em cada palavra para ouvir as seis posições e a partícula の:',
           vocabIds: ['v-ue', 'v-shita', 'v-mae', 'v-ushiro', 'v-tonari', 'v-naka', 'v-part-no'],
+        },
+        {
+          id: 'm7-l2-s1-parte2',
+          type: 'theory',
+          title: 'Continuando: Posição em Japonês: Referência + の + Posição',
+          subtitle: 'Segunda parte, depois de conhecer as palavras da lição',
+          paragraphs: [
+            'Juntando com a lição anterior: つくえ の うえ に ほん が あります。(Tsukue no ue ni hon ga arimasu. = Em cima da mesa há um livro.) E para perguntar onde algo está, você já sabe: ほん は どこ です か？ (Hon wa doko desu ka? = Onde está o livro?) — o どこ do Módulo 5!',
+            'O の também serve para posse: わたし の ほん (watashi no hon = meu livro). Mesma colinha, dois usos: posição e posse.',
+          ],
+          tipBox: {
+            title: 'A fórmula da posição',
+            text: '[coisa de referência] の [posição] に [o que existe] が あります/います. Ex.: いす の した に ねこ が います (embaixo da cadeira há um gato).',
+          },
+          examples: [
+            {
+              jp: 'わたし の ほん は どこ です か？',
+              romaji: 'Watashi no hon wa doko desu ka?',
+              pt: 'Onde está o meu livro?',
+            },
+          ],
         },
         {
           id: 'm7-l2-s3',
@@ -328,7 +347,7 @@ export const MODULE_7: Module = {
             options: [
               {
                 id: 'opt-dentro',
-                label: 'Dentro do quarto (へやのなか)',
+                label: 'Dentro do quarto',
                 jp: 'へや の なか',
                 romaji: 'heya no naka',
                 isCorrect: true,
@@ -336,7 +355,7 @@ export const MODULE_7: Module = {
               },
               {
                 id: 'opt-frente',
-                label: 'Na frente do quarto (へやのまえ)',
+                label: 'Na frente do quarto',
                 jp: 'へや の まえ',
                 romaji: 'heya no mae',
                 isCorrect: false,
@@ -344,7 +363,7 @@ export const MODULE_7: Module = {
               },
               {
                 id: 'opt-tras',
-                label: 'Atrás do quarto (へやのうしろ)',
+                label: 'Atrás do quarto',
                 jp: 'へや の うしろ',
                 romaji: 'heya no ushiro',
                 isCorrect: false,
@@ -357,22 +376,22 @@ export const MODULE_7: Module = {
         {
           id: 'm7-l2-s5',
           type: 'exercise',
-          title: 'Construtor: Livro em Cima da Mesa',
+          title: 'Construtor: Livro em Cima da Cadeira',
           exercise: {
             id: 'ex-m7-l2-3',
             type: 'block-builder',
-            promptPt: 'Em cima da mesa há um livro.',
-            contextTip: 'Monte: [mesa + の + cima + に] + [livro + が] + [existe]:',
+            promptPt: 'Em cima da cadeira há um livro.',
+            contextTip: 'Monte: [cadeira + の + cima + に] + [livro + が] + [existe]:',
             availableBlocks: [
               { id: 'b-hon-ga', jp: 'ほん が', romaji: 'hon ga', ptHint: 'livro' },
-              { id: 'b-tsukue-ue-ni', jp: 'つくえ の うえ に', romaji: 'tsukue no ue ni', ptHint: 'em cima da mesa' },
+              { id: 'b-tsukue-ue-ni', jp: 'いす の うえ に', romaji: 'isu no ue ni', ptHint: 'em cima da cadeira' },
               { id: 'b-arimasu', jp: 'あります。', romaji: 'arimasu.', ptHint: 'existe / há' },
-              { id: 'b-shita-ni', jp: 'つくえ の した に', romaji: 'tsukue no shita ni', ptHint: 'embaixo da mesa' },
+              { id: 'b-shita-ni', jp: 'いす の した に', romaji: 'isu no shita ni', ptHint: 'embaixo da cadeira' },
               { id: 'b-imasu', jp: 'います。', romaji: 'imasu.', ptHint: 'existe (ser vivo)' },
             ],
             correctOrderIds: ['b-tsukue-ue-ni', 'b-hon-ga', 'b-arimasu'],
-            fullJp: 'つくえ の うえ に ほん が あります。',
-            fullRomaji: 'Tsukue no ue ni hon ga arimasu.',
+            fullJp: 'いす の うえ に ほん が あります。',
+            fullRomaji: 'Isu no ue ni hon ga arimasu.',
             explanation:
               'Frase completa de localização! Referência + の + posição + に, depois o que existe com が e あります.',
           },
@@ -385,13 +404,10 @@ export const MODULE_7: Module = {
             id: 'ex-m7-l2-4',
             type: 'multiple-choice',
             prompt: 'Como dizer "meu livro" usando a partícula の?',
-            highlightJp: 'わたし の ほん',
-            highlightRomaji: 'watashi no hon',
-            audioText: 'わたしのほん',
             options: [
               {
                 id: 'opt-watashi-no-hon',
-                label: 'わたし の ほん (watashi no hon)',
+                label: 'わたし の ほん',
                 jp: 'わたし の ほん',
                 romaji: 'watashi no hon',
                 isCorrect: true,
@@ -399,7 +415,7 @@ export const MODULE_7: Module = {
               },
               {
                 id: 'opt-hon-no-watashi',
-                label: 'ほん の わたし (hon no watashi)',
+                label: 'ほん の わたし',
                 jp: 'ほん の わたし',
                 romaji: 'hon no watashi',
                 isCorrect: false,
@@ -407,7 +423,7 @@ export const MODULE_7: Module = {
               },
               {
                 id: 'opt-watashi-wa-hon',
-                label: 'わたし は ほん (watashi wa hon)',
+                label: 'わたし は ほん',
                 jp: 'わたし は ほん',
                 romaji: 'watashi wa hon',
                 isCorrect: false,
@@ -424,8 +440,8 @@ export const MODULE_7: Module = {
       moduleId: 'mod-7',
       order: 3,
       title: 'Minha Família & Aquele Ali (あれ)',
-      subtitle: 'かぞく, おかあさん, おとうさん — e o trio これ・それ・あれ completo',
-      estimatedMinutes: 9,
+      subtitle: 'かぞく, はは・ちち e おかあさん・おとうさん — e o trio これ・それ・あれ completo',
+      estimatedMinutes: 11,
       xpReward: 115,
       unlockedKanaIds: ['k-so', 'k-chi', 'k-tsu', 'k-na', 'k-nu', 'k-ne'],
       unlockedVocabIds: [
@@ -442,18 +458,12 @@ export const MODULE_7: Module = {
         {
           id: 'm7-l3-s1',
           type: 'theory',
-          title: 'Família em Japonês: Palavras com Carinho',
+          title: 'Família em Japonês: Minha Família × Família dos Outros',
           subtitle: 'E a pergunta だれ (dare = quem?)',
           paragraphs: [
-            'Família é かぞく (kazoku). Para falar da sua mãe e do seu pai com carinho e respeito: おかあさん (okaasan = mãe) e おとうさん (otousan = pai). Irmã mais nova é いもうと (imouto) e irmão mais novo é おとうと (otouto) — repare que os dois terminam em うと!',
+            'Família é かぞく (kazoku) — e aqui o japonês tem um carinho especial: existem dois jeitos de falar da família, e a escolha depende de quem é a família. Falando da SUA própria família com outras pessoas, use as formas humildes: はは (haha = minha mãe), ちち (chichi = meu pai), あね (ane = minha irmã mais velha), あに (ani = meu irmão mais velho), いもうと (imouto = minha irmã mais nova) e おとうと (otouto = meu irmão mais novo). Já おかあさん (okaasan), おとうさん (otousan), おねえさん (oneesan = irmã mais velha) e おにいさん (oniisan = irmão mais velho) são as formas respeitosas: servem para chamar sua mãe ou seu pai em casa e para falar da família de outra pessoa. Não é que uma esteja errada: é etiqueta — a gente "abaixa" um degrauzinho a própria família ao falar com os outros, e levanta a família deles.',
             'Para perguntar quem é alguém: だれ です か？ (Dare desu ka? = Quem é?). E para apresentar: わたし の かぞく です。(Watashi no kazoku desu. = É a minha família.) — usando o の de posse da lição anterior.',
-            'Família também usa います, porque são pessoas: いえ に かぞく が います。(Ie ni kazoku ga imasu. = Em casa está a família.) Reciclando o いえ (casa) lá do Módulo 1!',
-            'E completando um trio antigo: これ (kore = isto, perto de mim), それ (sore = isso, perto de você) e agora あれ (are = aquilo, longe dos dois). O mesmo desenho de ここ・そこ・あそこ do Módulo 5!',
           ],
-          tipBox: {
-            title: 'Que dia da semana é hoje?',
-            text: 'なんようび (nan-youbi) pergunta o dia da semana: きょう は なんようび です か？ (Kyou wa nan-youbi desu ka?) — o par do なんじ (que horas) do Módulo 6.',
-          },
           examples: [
             {
               jp: 'わたし の かぞく です。',
@@ -461,15 +471,10 @@ export const MODULE_7: Module = {
               pt: 'É a minha família.',
             },
             {
-              jp: 'おかあさん は げんき です。',
-              romaji: 'Okaasan wa genki desu.',
-              pt: 'Minha mãe está bem.',
-              literalPt: 'Mãe [tópico] bem/disposta é.',
-            },
-            {
-              jp: 'あれ は なん です か？',
-              romaji: 'Are wa nan desu ka?',
-              pt: 'O que é aquilo (longe dos dois)?',
+              jp: 'はは は げんき です。',
+              romaji: 'Haha wa genki desu.',
+              pt: 'Minha mãe está bem. (contando para outra pessoa)',
+              literalPt: 'Minha mãe [tópico] bem/disposta é.',
             },
           ],
         },
@@ -485,7 +490,7 @@ export const MODULE_7: Module = {
           id: 'm7-l3-s2',
           type: 'vocab-intro',
           title: 'Palavras da Família',
-          introText: 'Toque em cada palavra para ouvir a família inteira, mais だれ, あれ e なんようび:',
+          introText: 'Toque em cada palavra para ouvir a família inteira, mais だれ, あれ e なんようび. Repare: os cartões trazem as formas respeitosas おかあさん・おとうさん; para falar da sua própria família com os outros, use はは・ちち, da teoria:',
           vocabIds: [
             'v-kazoku',
             'v-okaasan',
@@ -498,13 +503,40 @@ export const MODULE_7: Module = {
           ],
         },
         {
+          id: 'm7-l3-s1-parte2',
+          type: 'theory',
+          title: 'Continuando: Família em Japonês: Minha Família × Família dos Outros',
+          subtitle: 'Segunda parte, depois de conhecer as palavras da lição',
+          paragraphs: [
+            'Família também usa います, porque são pessoas: いえ に かぞく が います。(Ie ni kazoku ga imasu. = Em casa está a família.) Reciclando o いえ (casa) lá do Módulo 1!',
+            'E completando um trio antigo: これ (kore = isto, perto de mim), それ (sore = isso, perto de você) e agora あれ (are = aquilo, longe dos dois). O mesmo desenho de ここ・そこ・あそこ do Módulo 5!',
+          ],
+          tipBox: {
+            title: 'Que dia da semana é hoje?',
+            text: 'なんようび (nan-youbi) pergunta o dia da semana: きょう は なんようび です か？ (Kyou wa nan-youbi desu ka?) — o par do なんじ (que horas) do Módulo 6.',
+          },
+          examples: [
+            {
+              jp: 'ゆみさん の おかあさん は げんき です。',
+              romaji: 'Yumi-san no okaasan wa genki desu.',
+              pt: 'A mãe da Yumi está bem.',
+              literalPt: 'Da Yumi mãe [tópico] bem/disposta é.',
+            },
+            {
+              jp: 'あれ は なん です か？',
+              romaji: 'Are wa nan desu ka?',
+              pt: 'O que é aquilo (longe dos dois)?',
+            },
+          ],
+        },
+        {
           id: 'm7-l3-s3',
           type: 'exercise',
           title: 'Quem é Quem na Família?',
           exercise: {
             id: 'ex-m7-l3-1',
             type: 'multiple-choice',
-            prompt: 'おとうさん (otousan) é quem na família?',
+            prompt: 'A Yumi fala do pai dela com respeito: おとうさん. Quem é ele?',
             highlightJp: 'おとうさん',
             highlightRomaji: 'otousan',
             audioText: 'おとうさん',
@@ -515,7 +547,7 @@ export const MODULE_7: Module = {
                 jp: 'おとうさん',
                 romaji: 'otousan',
                 isCorrect: true,
-                feedback: 'Isso! おとうさん é o pai. E おかあさん, com かあ, é a mãe.',
+                feedback: 'Isso! おとうさん é o pai (forma respeitosa). Falando do seu próprio pai com os outros, você diria ちち.',
               },
               {
                 id: 'opt-mae',
@@ -534,7 +566,7 @@ export const MODULE_7: Module = {
                 feedback: 'Irmão mais novo é おとうと (otouto) — parecido, mas sem o さん no fim. おとうさん é o pai!',
               },
             ],
-            explanation: 'おかあさん (okaasan = mãe), おとうさん (otousan = pai), いもうと (imouto = irmã mais nova), おとうと (otouto = irmão mais novo).',
+            explanation: 'Formas respeitosas: おかあさん (mãe), おとうさん (pai), おねえさん (irmã mais velha), おにいさん (irmão mais velho). Da sua própria família, falando com os outros: はは・ちち・あね・あに・いもうと・おとうと.',
           },
         },
         {
@@ -579,24 +611,24 @@ export const MODULE_7: Module = {
         {
           id: 'm7-l3-s5',
           type: 'exercise',
-          title: 'Construtor: A Família Está em Casa',
+          title: 'Construtor: O Professor Está na Escola',
           exercise: {
             id: 'ex-m7-l3-3',
             type: 'block-builder',
-            promptPt: 'Em casa está a minha família.',
-            contextTip: 'Monte: [casa + em] + [minha família + が] + [está — ser vivo!]:',
+            promptPt: 'Na escola está o professor.',
+            contextTip: 'Monte: [escola + em] + [professor + が] + [está — ser vivo!]:',
             availableBlocks: [
               { id: 'b-imasu', jp: 'います。', romaji: 'imasu.', ptHint: 'está (pessoas)' },
-              { id: 'b-ie-ni', jp: 'いえ に', romaji: 'ie ni', ptHint: 'em casa' },
-              { id: 'b-kazoku-ga', jp: 'わたし の かぞく が', romaji: 'watashi no kazoku ga', ptHint: 'minha família' },
+              { id: 'b-ie-ni', jp: 'がっこう に', romaji: 'gakkou ni', ptHint: 'na escola' },
+              { id: 'b-kazoku-ga', jp: 'せんせい が', romaji: 'sensei ga', ptHint: 'professor' },
               { id: 'b-arimasu', jp: 'あります。', romaji: 'arimasu.', ptHint: 'existe (coisa)' },
-              { id: 'b-gakkou-ni', jp: 'がっこう に', romaji: 'gakkou ni', ptHint: 'na escola' },
+              { id: 'b-gakkou-ni', jp: 'いえ に', romaji: 'ie ni', ptHint: 'em casa' },
             ],
             correctOrderIds: ['b-ie-ni', 'b-kazoku-ga', 'b-imasu'],
-            fullJp: 'いえ に わたし の かぞく が います。',
-            fullRomaji: 'Ie ni watashi no kazoku ga imasu.',
+            fullJp: 'がっこう に せんせい が います。',
+            fullRomaji: 'Gakkou ni sensei ga imasu.',
             explanation:
-              'Você juntou いえ (Módulo 1), posse com の e existência de pessoas com います. Frase de quem já mora no idioma!',
+              'Você juntou がっこう, せんせい e existência de pessoas com います. Frase de quem já mora no idioma!',
           },
         },
         {
@@ -607,13 +639,10 @@ export const MODULE_7: Module = {
             id: 'ex-m7-l3-4',
             type: 'multiple-choice',
             prompt: 'Um prédio bem longe de você e do seu amigo. Como apontar para ele?',
-            highlightJp: 'あれ',
-            highlightRomaji: 'are',
-            audioText: 'あれはホテルです',
             options: [
               {
                 id: 'opt-are',
-                label: 'あれ (are) — aquilo, longe dos dois',
+                label: 'あれ — aquilo, longe dos dois',
                 jp: 'あれ',
                 romaji: 'are',
                 isCorrect: true,
@@ -621,7 +650,7 @@ export const MODULE_7: Module = {
               },
               {
                 id: 'opt-kore',
-                label: 'これ (kore) — isto, perto de mim',
+                label: 'これ — isto, perto de mim',
                 jp: 'これ',
                 romaji: 'kore',
                 isCorrect: false,
@@ -629,7 +658,7 @@ export const MODULE_7: Module = {
               },
               {
                 id: 'opt-sore',
-                label: 'それ (sore) — isso, perto de você',
+                label: 'それ — isso, perto de você',
                 jp: 'それ',
                 romaji: 'sore',
                 isCorrect: false,
@@ -644,9 +673,9 @@ export const MODULE_7: Module = {
   ],
   miniDialogue: {
     id: 'diag-mod-7',
-    title: 'Visita na Casa da Yumi',
+    title: 'Primeira Visita à Casa da Yumi',
     settingDescription:
-      'A Yumi te convidou para conhecer a casa dela. Cumprimente a família, pergunte onde as coisas estão e elogie a casa!',
+      'Sábado à tarde: a Yumi te convidou para conhecer a casa dela pela primeira vez. Repare nos detalhes — a mãe dela no quarto, o gato e o livro novo em cima da mesa — porque esta casa vai reaparecer na sua vida em Osaka!',
     exchanges: [
       {
         id: 'd7-e1',
@@ -673,16 +702,24 @@ export const MODULE_7: Module = {
             isCorrect: false,
             feedback: 'たかい (caro/alto) soa como comentário sobre preço. Para elogiar, きれいですね！',
           },
+          {
+            id: 'd7-e1-c3',
+            jp: 'こんにちは！へやはきれいですね！',
+            romaji: 'Konnichiwa! Heya wa kirei desu ne!',
+            pt: 'Olá! O quarto é bonito, né!',
+            isCorrect: false,
+            feedback: 'Você ainda nem viu o quarto! Elogie a casa que está na sua frente: いえはきれいですね！',
+          },
         ],
       },
       {
         id: 'd7-e2',
         speakerName: 'Yumi',
         speakerAvatar: '👩🏻‍🎓',
-        npcJp: 'おかあさん は へや の なか に います。ねこ も います。',
-        npcRomaji: 'Okaasan wa heya no naka ni imasu. Neko mo imasu yo.',
+        npcJp: 'はは は へや の なか に います。ねこ も います。',
+        npcRomaji: 'Haha wa heya no naka ni imasu. Neko mo imasu.',
         npcPt: 'Minha mãe está dentro do quarto. O gato também está.',
-        promptPt: 'Responda que você também gosta de gatos (すき):',
+        promptPt: 'Repare: a Yumi disse はは, a forma humilde para a própria mãe falando com você. Responda que você também gosta de gatos (すき):',
         choices: [
           {
             id: 'd7-e2-c1',
@@ -694,11 +731,19 @@ export const MODULE_7: Module = {
           },
           {
             id: 'd7-e2-c2',
-            jp: 'わたし は ねこ です。',
-            romaji: 'Watashi wa neko desu.',
-            pt: 'Eu sou um gato.',
+            jp: 'ねこ が すき です。',
+            romaji: 'Neko ga suki desu.',
+            pt: 'Gosto de gatos.',
             isCorrect: false,
-            feedback: 'Haha! Isso diz que você É um gato. Para gostar: わたしもねこがすきです！',
+            feedback: 'Quase! Faltou o も de "também": a Yumi gosta, e você também — わたしもねこがすきです！',
+          },
+          {
+            id: 'd7-e2-c3',
+            jp: 'わたしもねこがいます。',
+            romaji: 'Watashi mo neko ga imasu.',
+            pt: 'Eu também tenho um gato.',
+            isCorrect: false,
+            feedback: 'Isso diz que você TEM um gato. Para dizer que gosta: ねこがすきです.',
           },
         ],
       },
@@ -717,15 +762,58 @@ export const MODULE_7: Module = {
             romaji: 'Arigatou! Hon wa atarashii desu ne.',
             pt: 'Obrigado(a)! O livro é novo, né.',
             isCorrect: true,
-            feedback: 'Excelente! Você entendeu a posição, agradeceu e comentou com adjetivo. Módulo 7 dominado!',
+            feedback: 'Excelente! Livro novo em cima da mesa, gato por perto e a mãe da Yumi no quarto: primeira visita guardada na memória.',
           },
           {
             id: 'd7-e3-c2',
-            jp: 'ありがとう！ほん は つくえ の した です。',
-            romaji: 'Arigatou! Hon wa tsukue no shita desu.',
-            pt: 'Obrigado(a)! O livro é embaixo da mesa.',
+            jp: 'ありがとう！ほん は ふるい です ね。',
+            romaji: 'Arigatou! Hon wa furui desu ne.',
+            pt: 'Obrigado(a)! O livro é velho, né.',
             isCorrect: false,
-            feedback: 'A Yumi disse うえ (cima), não した (embaixo) — e livro não "é" a posição, ele está nela: あります.',
+            feedback: 'ふるい é velho (para coisas) — o contrário do elogio! O livro dela é novo: あたらしいですね.',
+          },
+          {
+            id: 'd7-e3-c3',
+            jp: 'ありがとう！ほんはおおきいですね。',
+            romaji: 'Arigatou! Hon wa ookii desu ne.',
+            pt: 'Obrigado(a)! O livro é grande, né.',
+            isCorrect: false,
+            feedback: 'Elogio válido, mas o combinado era reparar que o livro é novo: あたらしいです.',
+          },
+        ],
+      },
+      {
+        id: 'd7-e4',
+        speakerName: 'Mãe da Yumi',
+        speakerAvatar: '👩🏻',
+        npcJp: 'こんにちは！ゆみのははです。',
+        npcRomaji: 'Konnichiwa! Yumi no haha desu.',
+        npcPt: 'Olá! Sou a mãe da Yumi.',
+        promptPt: 'A mãe da Yumi saiu do quarto para te conhecer — repare: ela se apresentou com はは, a forma humilde. Cumprimente e agradeça a visita:',
+        choices: [
+          {
+            id: 'd7-e4-c1',
+            jp: 'こんにちは！ありがとう！',
+            romaji: 'Konnichiwa! Arigatou!',
+            pt: 'Olá! Obrigado(a)!',
+            isCorrect: true,
+            feedback: 'Visita fechada com educação: cumprimento e agradecimento. Casa, gato, livro novo e a mãe da Yumi — você vai reconhecer tudo quando voltar aqui!',
+          },
+          {
+            id: 'd7-e4-c2',
+            jp: 'こんにちは！ねこがすきです。',
+            romaji: 'Konnichiwa! Neko ga suki desu.',
+            pt: 'Olá! Eu gosto de gatos.',
+            isCorrect: false,
+            feedback: 'Cumprimento feito, mas faltou agradecer a visita: ありがとう！',
+          },
+          {
+            id: 'd7-e4-c3',
+            jp: 'わたしのははです。',
+            romaji: 'Watashi no haha desu.',
+            pt: 'Sou a minha mãe.',
+            isCorrect: false,
+            feedback: 'Essa é a apresentação dela, não a sua! Cumprimente e agradeça: こんにちは！ありがとう！',
           },
         ],
       },

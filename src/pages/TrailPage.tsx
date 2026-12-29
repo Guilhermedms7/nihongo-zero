@@ -18,12 +18,34 @@ import {
   ShoppingBag,
   Coins,
   Briefcase,
+  ListChecks,
+  Camera,
+  Ban,
+  Gift,
+  Plane,
+  GraduationCap,
+  Scale,
+  Hourglass,
+  UtensilsCrossed,
+  Trees,
+  TrainFront,
+  ShoppingCart,
+  Dumbbell,
+  Palette,
+  Globe,
+  Users,
+  CalendarDays,
   Zap,
   BookOpen,
   Languages,
   ArrowRight,
 } from 'lucide-react';
-import { MODULES_LIST, ALL_LESSONS } from '../data/modulesData';
+import {
+  ALL_LESSONS,
+  N4_MODULES_LIST,
+  N5_MODULES_LIST,
+  moduleUnitLabel,
+} from '../data/modulesData';
 import { useProgress } from '../context/ProgressContext';
 import { Module } from '../types';
 
@@ -42,6 +64,24 @@ const MODULE_ICONS = {
   ShoppingBag,
   Coins,
   Briefcase,
+  ListChecks,
+  Camera,
+  Ban,
+  Gift,
+  Plane,
+  GraduationCap,
+  Scale,
+  Hourglass,
+  BookOpen,
+  UtensilsCrossed,
+  Trees,
+  TrainFront,
+  ShoppingCart,
+  Dumbbell,
+  Palette,
+  Globe,
+  Users,
+  CalendarDays,
 };
 
 const ACCENT_STYLES: Record<
@@ -152,13 +192,75 @@ const ACCENT_STYLES: Record<
     iconBg: 'bg-blue-600 text-white',
     btn: 'bg-blue-600 hover:bg-blue-700 text-white',
   },
+  purple: {
+    badge: 'bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-200 border border-purple-200 dark:border-purple-800',
+    border: 'border-slate-200 dark:border-slate-800',
+    headerBg: 'bg-gradient-to-r from-purple-50/90 to-fuchsia-50/30 dark:from-slate-900 dark:to-slate-900',
+    iconBg: 'bg-purple-600 text-white',
+    btn: 'bg-purple-600 hover:bg-purple-700 text-white',
+  },
+  pink: {
+    badge: 'bg-pink-100 text-pink-800 dark:bg-pink-950 dark:text-pink-200 border border-pink-200 dark:border-pink-800',
+    border: 'border-slate-200 dark:border-slate-800',
+    headerBg: 'bg-gradient-to-r from-pink-50/90 to-rose-50/30 dark:from-slate-900 dark:to-slate-900',
+    iconBg: 'bg-pink-600 text-white',
+    btn: 'bg-pink-600 hover:bg-pink-700 text-white',
+  },
+  yellow: {
+    badge: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-950 dark:text-yellow-200 border border-yellow-200 dark:border-yellow-800',
+    border: 'border-slate-200 dark:border-slate-800',
+    headerBg: 'bg-gradient-to-r from-yellow-50/90 to-amber-50/30 dark:from-slate-900 dark:to-slate-900',
+    iconBg: 'bg-yellow-500 text-white',
+    btn: 'bg-yellow-500 hover:bg-yellow-600 text-white',
+  },
+  stone: {
+    badge: 'bg-stone-100 text-stone-800 dark:bg-stone-900 dark:text-stone-200 border border-stone-200 dark:border-stone-700',
+    border: 'border-slate-200 dark:border-slate-800',
+    headerBg: 'bg-gradient-to-r from-stone-50/90 to-amber-50/30 dark:from-slate-900 dark:to-slate-900',
+    iconBg: 'bg-stone-600 text-white',
+    btn: 'bg-stone-600 hover:bg-stone-700 text-white',
+  },
+  green: {
+    badge: 'bg-green-100 text-green-800 dark:bg-green-950 dark:text-green-200 border border-green-200 dark:border-green-800',
+    border: 'border-slate-200 dark:border-slate-800',
+    headerBg: 'bg-gradient-to-r from-green-50/90 to-emerald-50/30 dark:from-slate-900 dark:to-slate-900',
+    iconBg: 'bg-green-600 text-white',
+    btn: 'bg-green-600 hover:bg-green-700 text-white',
+  },
+  slate: {
+    badge: 'bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700',
+    border: 'border-slate-200 dark:border-slate-800',
+    headerBg: 'bg-gradient-to-r from-slate-50/90 to-indigo-50/30 dark:from-slate-900 dark:to-slate-900',
+    iconBg: 'bg-slate-700 text-white',
+    btn: 'bg-slate-700 hover:bg-slate-800 text-white',
+  },
 };
 
 export const TrailPage: React.FC = () => {
   const { progress, setRomajiMode } = useProgress();
 
   const totalLessons = ALL_LESSONS.length;
-  const completedCount = progress.completedLessons.length;
+  // Só ids existentes na trilha (progresso salvo antigo segue válido).
+  const completedCount = ALL_LESSONS.filter((l) =>
+    progress.completedLessons.includes(l.id)
+  ).length;
+
+  // Trilha agrupada por unidade: N5 (33 módulos) e N4 (numeração recomeça
+  // do 1). Unidade vazia (N4 antes da integração do conteúdo) não aparece.
+  const units = [
+    {
+      key: 'n5' as const,
+      label: 'Unidade N5',
+      subtitle: 'Do zero absoluto ao básico completo: kana, frases do dia a dia e os primeiros kanji.',
+      modules: N5_MODULES_LIST,
+    },
+    {
+      key: 'n4' as const,
+      label: 'Unidade N4',
+      subtitle: 'O próximo nível: gramática intermediária inicial, mais vocabulário e kanji.',
+      modules: N4_MODULES_LIST,
+    },
+  ].filter((unit) => unit.modules.length > 0);
   const overallPercent = Math.round((completedCount / totalLessons) * 100);
 
   const nextLesson =
@@ -215,7 +317,7 @@ export const TrailPage: React.FC = () => {
         <div className="relative z-10 mt-7 pt-5 border-t border-white/20 grid grid-cols-1 sm:grid-cols-4 gap-4 items-center">
           <div className="sm:col-span-2 space-y-1.5">
             <div className="flex justify-between text-xs font-bold">
-              <span>Progresso na Trilha Inicial</span>
+              <span>Progresso geral da trilha</span>
               <span>
                 {completedCount}/{totalLessons} lições ({overallPercent}%)
               </span>
@@ -279,12 +381,66 @@ export const TrailPage: React.FC = () => {
           >
             Esconder Kanas aprendidos
           </button>
+          <button
+            type="button"
+            onClick={() => setRomajiMode('never')}
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+              progress.romajiMode === 'never'
+                ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm'
+                : 'text-slate-600 dark:text-slate-400'
+            }`}
+          >
+            Nunca mostrar
+          </button>
         </div>
       </section>
 
-      {/* Trilha Visual dos 4 Módulos */}
-      <section className="space-y-8">
-        {MODULES_LIST.map((mod) => {
+      {/* Trilha visual agrupada por unidade (N5, depois N4) */}
+      {units.map((unit) => {
+        const unitLessons = unit.modules.flatMap((m) => m.lessons);
+        const unitDone = unitLessons.filter((l) =>
+          progress.completedLessons.includes(l.id)
+        ).length;
+        const unitPercent =
+          unitLessons.length > 0 ? Math.round((unitDone / unitLessons.length) * 100) : 0;
+        return (
+          <section key={unit.key} className="space-y-8" aria-label={unit.label}>
+            {/* Cabeçalho da unidade */}
+            <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 shadow-sm">
+              <div className="flex flex-wrap items-end justify-between gap-3">
+                <div>
+                  <span
+                    className={`inline-block text-xs font-extrabold px-2.5 py-0.5 rounded-full mb-1.5 ${
+                      unit.key === 'n4'
+                        ? 'bg-indigo-600 text-white'
+                        : 'bg-sakura-600 text-white'
+                    }`}
+                  >
+                    {unit.key.toUpperCase()}
+                  </span>
+                  <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+                    {unit.label}
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-2xl">
+                    {unit.subtitle}
+                  </p>
+                </div>
+                <div className="text-right">
+                  <div className="text-xs font-bold text-slate-500 dark:text-slate-400">
+                    {unit.modules.length} módulos • {unitDone}/{unitLessons.length} lições (
+                    {unitPercent}%)
+                  </div>
+                  <div className="mt-1.5 h-2.5 w-44 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                    <div
+                      className="h-full rounded-full bg-emerald-500 transition-all duration-500"
+                      style={{ width: `${unitPercent}%` }}
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {unit.modules.map((mod, modIdx) => {
           const Icon = MODULE_ICONS[mod.iconName];
           const styles = ACCENT_STYLES[mod.accentColor];
           const modCompletedCount = mod.lessons.filter((l) =>
@@ -308,7 +464,7 @@ export const TrailPage: React.FC = () => {
                     </div>
                     <div>
                       <span className={`inline-block text-xs font-extrabold px-2.5 py-0.5 rounded-full ${styles.badge} mb-1.5`}>
-                        Módulo {mod.number} • {modCompletedCount}/{mod.lessons.length} lições
+                        {moduleUnitLabel(mod)} • Módulo {mod.number} • {modCompletedCount}/{mod.lessons.length} lições
                       </span>
                       <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
                         {mod.title}
@@ -327,11 +483,11 @@ export const TrailPage: React.FC = () => {
                   {mod.lessons.map((lesson, idx) => {
                     const isDone = progress.completedLessons.includes(lesson.id);
                     const isNext = nextLesson.id === lesson.id && !isDone;
-                    const globalNumber =
-                      MODULES_LIST.slice(0, mod.number - 1).reduce(
-                        (acc, m) => acc + m.lessons.length,
-                        0
-                      ) +
+                    // Número da lição dentro da unidade (N5: 1–99; N4 recomeça do 1).
+                    const unitLessonNumber =
+                      unit.modules
+                        .slice(0, modIdx)
+                        .reduce((acc, m) => acc + m.lessons.length, 0) +
                       idx +
                       1;
 
@@ -350,7 +506,7 @@ export const TrailPage: React.FC = () => {
                           {isDone ? (
                             <CheckCircle2 size={14} />
                           ) : (
-                            <span className="text-[10px] font-extrabold">{globalNumber}</span>
+                            <span className="text-[10px] font-extrabold">{unitLessonNumber}</span>
                           )}
                         </div>
 
@@ -369,7 +525,7 @@ export const TrailPage: React.FC = () => {
                             <div className="space-y-1">
                               <div className="flex flex-wrap items-center gap-2">
                                 <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
-                                  Lição {globalNumber}
+                                  Lição {unitLessonNumber}
                                 </span>
                                 {isNext && (
                                   <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-sakura-600 text-white">
@@ -437,7 +593,7 @@ export const TrailPage: React.FC = () => {
                         <div>
                           <div className="flex items-center gap-2 mb-1">
                             <span className="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-                              💬 Mini-Diálogo Interativo • Módulo {mod.number}
+                              💬 Mini-Diálogo Interativo • {moduleUnitLabel(mod)} • Módulo {mod.number}
                             </span>
                             {dialogueDone && (
                               <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
@@ -463,9 +619,11 @@ export const TrailPage: React.FC = () => {
                 </div>
               </div>
             </div>
-          );
-        })}
-      </section>
+              );
+            })}
+          </section>
+        );
+      })}
     </div>
   );
 };

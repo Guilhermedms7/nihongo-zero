@@ -13,8 +13,27 @@ import { MODULE_11 } from './modules/module11';
 import { MODULE_12 } from './modules/module12';
 import { MODULE_13 } from './modules/module13';
 import { MODULE_14 } from './modules/module14';
+import { MODULE_15 } from './modules/module15';
+import { MODULE_16 } from './modules/module16';
+import { MODULE_17 } from './modules/module17';
+import { MODULE_18 } from './modules/module18';
+import { MODULE_19 } from './modules/module19';
+import { MODULE_20 } from './modules/module20';
+import { MODULE_21 } from './modules/module21';
+import { MODULE_22 } from './modules/module22';
+import { MODULE_23 } from './modules/module23';
+import { MODULE_24 } from './modules/module24';
+import { MODULE_25 } from './modules/module25';
+import { MODULE_26 } from './modules/module26';
+import { MODULE_27 } from './modules/module27';
+import { MODULE_28 } from './modules/module28';
+import { MODULE_29 } from './modules/module29';
+import { MODULE_30 } from './modules/module30';
+import { MODULE_31 } from './modules/module31';
+import { MODULE_32 } from './modules/module32';
+import { MODULE_33 } from './modules/module33';
 
-export const MODULES_LIST: Module[] = [
+export const N5_MODULES_LIST: Module[] = [
   MODULE_1,
   MODULE_2,
   MODULE_3,
@@ -29,9 +48,44 @@ export const MODULES_LIST: Module[] = [
   MODULE_12,
   MODULE_13,
   MODULE_14,
+  MODULE_15,
+  MODULE_16,
+  MODULE_17,
+  MODULE_18,
+  MODULE_19,
+  MODULE_20,
+  MODULE_21,
+  MODULE_22,
+  MODULE_23,
+  MODULE_24,
+  MODULE_25,
+  MODULE_26,
+  MODULE_27,
+  MODULE_28,
+  MODULE_29,
+  MODULE_30,
+  MODULE_31,
+  MODULE_32,
+  MODULE_33,
 ];
 
+/** Unidade N4: ainda sem módulos nesta branch (entra em PR próprio). */
+export const N4_MODULES_LIST: Module[] = [];
+
+/** Trilha completa, em ordem de estudo: N5 inteiro, depois N4. */
+export const MODULES_LIST: Module[] = [...N5_MODULES_LIST, ...N4_MODULES_LIST];
+
+export const N5_LESSONS: Lesson[] = N5_MODULES_LIST.flatMap((m) => m.lessons);
+export const N4_LESSONS: Lesson[] = N4_MODULES_LIST.flatMap((m) => m.lessons);
+
 export const ALL_LESSONS: Lesson[] = MODULES_LIST.flatMap((m) => m.lessons);
+
+/** Unidade de um módulo ('n5' quando o campo está ausente, caso legado). */
+export const moduleUnit = (mod: Module): 'n5' | 'n4' => mod.unit ?? 'n5';
+
+/** Rótulo curto da unidade para selos/cabeçalhos: 'N5' | 'N4'. */
+export const moduleUnitLabel = (mod: Module): string =>
+  moduleUnit(mod).toUpperCase();
 
 export const LESSON_BY_ID: Record<string, Lesson> = Object.fromEntries(
   ALL_LESSONS.map((l) => [l.id, l])

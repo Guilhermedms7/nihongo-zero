@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createDefaultProgress, sanitizeProgress } from './ProgressContext';
+import { createDefaultProgress, sanitizeProgress, xpAfterMistakes } from './ProgressContext';
 
 describe('sanitizeProgress', () => {
   it('migra progresso v1 (sem SRS/meta) sem quebrar', () => {
@@ -66,13 +66,51 @@ describe('sanitizeProgress', () => {
     expect(result!.xp).toBe(0);
     expect(result!.streakDays).toBe(0);
     expect(result!.lastStudyDate).toBeNull();
-    expect(result!.romajiMode).toBe('always');
+    expect(result!.romajiMode).toBe('smart'); // novo padrão p/ valor inválido
     expect(result!.dailyReviewGoal).toBe(10);
+  });
+
+  it('novo usuário começa no romaji Inteligente; preferência salva é mantida', () => {
+    expect(createDefaultProgress().romajiMode).toBe('smart');
+    const base = {
+      completedLessons: [],
+      masteredKana: [],
+    };
+    // 'always' herdado sem escolha registrada migra para 'smart' uma vez;
+    // 'always' escolhido explicitamente é preservado.
+    expect(sanitizeProgress({ ...base, romajiMode: 'always' })!.romajiMode).toBe('smart');
+    expect(
+      sanitizeProgress({ ...base, romajiMode: 'always', romajiModeChosen: true })!.romajiMode
+    ).toBe('always');
+    expect(sanitizeProgress({ ...base, romajiMode: 'never' })!.romajiMode).toBe('never');
+    expect(sanitizeProgress({ ...base })!.romajiMode).toBe('smart');
+  });
+
+  it('migra progresso sem newCardsToday e sanitiza o campo quando presente', () => {
+    const base = { completedLessons: [], masteredKana: [] };
+    expect(sanitizeProgress(base)!.newCardsToday).toBeNull();
+    expect(
+      sanitizeProgress({ ...base, newCardsToday: { date: '2026-12-28', count: 5 } })!
+        .newCardsToday
+    ).toEqual({ date: '2026-12-28', count: 5 });
+    expect(
+      sanitizeProgress({ ...base, newCardsToday: { date: 'lixo', count: 5 } })!.newCardsToday
+    ).toBeNull();
   });
 
   it('retorna null para lixo', () => {
     expect(sanitizeProgress(null)).toBeNull();
     expect(sanitizeProgress('progresso')).toBeNull();
     expect(sanitizeProgress({})).toBeNull();
+  });
+});
+
+describe('xpAfterMistakes', () => {
+  it('sem erro mantém o XP; cada erro tira 10% com piso de 50%', () => {
+    expect(xpAfterMistakes(100, 0)).toBe(100);
+    expect(xpAfterMistakes(100, 1)).toBe(90);
+    expect(xpAfterMistakes(100, 3)).toBe(70);
+    expect(xpAfterMistakes(100, 9)).toBe(50);
+    expect(xpAfterMistakes(15, 2)).toBe(12);
   });
 });

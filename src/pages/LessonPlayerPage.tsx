@@ -10,7 +10,12 @@ import {
   Trophy,
   MessageCircle,
 } from 'lucide-react';
-import { LESSON_BY_ID, MODULE_BY_ID, ALL_LESSONS } from '../data/modulesData';
+import {
+  LESSON_BY_ID,
+  MODULE_BY_ID,
+  ALL_LESSONS,
+  moduleUnitLabel,
+} from '../data/modulesData';
 import { KANA_BY_ID } from '../data/kanaData';
 import { ADVANCED_KANA_BY_ID } from '../data/kanaAdvanced';
 import { VOCAB_BY_ID } from '../data/vocabularyData';
@@ -20,6 +25,7 @@ import { JapaneseText } from '../components/JapaneseText';
 import { AudioButtons } from '../components/AudioButtons';
 import { QuizExercise } from '../components/QuizExercise';
 import { BlockBuilderExercise } from '../components/BlockBuilderExercise';
+import { TypingExercise } from '../components/TypingExercise';
 
 export const LessonPlayerPage: React.FC = () => {
   const { lessonId } = useParams<{ lessonId: string }>();
@@ -31,6 +37,7 @@ export const LessonPlayerPage: React.FC = () => {
 
   const [stepIndex, setStepIndex] = useState(0);
   const [solvedExerciseIds, setSolvedExerciseIds] = useState<Set<string>>(() => new Set());
+  const [exerciseMistakes, setExerciseMistakes] = useState<Record<string, number>>({});
   const [finishedStats, setFinishedStats] = useState<{
     xpGained: number;
     newlyUnlockedKana: string[];
@@ -39,6 +46,7 @@ export const LessonPlayerPage: React.FC = () => {
   useEffect(() => {
     setStepIndex(0);
     setSolvedExerciseIds(new Set());
+    setExerciseMistakes({});
     setFinishedStats(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [lessonId]);
@@ -79,7 +87,8 @@ export const LessonPlayerPage: React.FC = () => {
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
-      const result = completeLesson(lesson.id);
+      const totalMistakes = Object.values(exerciseMistakes).reduce((a, b) => a + b, 0);
+      const result = completeLesson(lesson.id, totalMistakes);
       setFinishedStats(result);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -152,7 +161,10 @@ export const LessonPlayerPage: React.FC = () => {
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition-all"
             >
               <MessageCircle size={18} />
-              <span>Ir para o Mini-Diálogo do Módulo {moduleObj.number}</span>
+              <span>
+                Ir para o Mini-Diálogo • {moduleUnitLabel(moduleObj)} • Módulo{' '}
+                {moduleObj.number}
+              </span>
               <ArrowRight size={16} />
             </Link>
           ) : nextLesson ? (
@@ -189,7 +201,9 @@ export const LessonPlayerPage: React.FC = () => {
             className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-sakura-600 dark:hover:text-sakura-400"
           >
             <ArrowLeft size={16} />
-            <span>Trilha • Módulo {moduleObj.number}</span>
+            <span>
+              Trilha • {moduleUnitLabel(moduleObj)} • Módulo {moduleObj.number}
+            </span>
           </Link>
           <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
             Passo {stepIndex + 1} de {totalSteps}
@@ -364,9 +378,31 @@ export const LessonPlayerPage: React.FC = () => {
                 audioText={currentStep.exercise.audioText}
                 options={currentStep.exercise.options}
                 explanation={currentStep.exercise.explanation}
-                onSolved={() => {
+                onSolved={(mistakes) => {
                   if (currentExerciseId) {
                     setSolvedExerciseIds((prev) => new Set(prev).add(currentExerciseId));
+                    setExerciseMistakes((prev) => ({ ...prev, [currentExerciseId]: mistakes }));
+                  }
+                }}
+              />
+            )}
+
+            {currentStep.exercise.type === 'typing' && (
+              <TypingExercise
+                exerciseId={currentStep.exercise.id}
+                prompt={currentStep.exercise.prompt}
+                promptJp={currentStep.exercise.promptJp}
+                promptRomaji={currentStep.exercise.promptRomaji}
+                acceptedAnswers={currentStep.exercise.acceptedAnswers}
+                answerJp={currentStep.exercise.answerJp}
+                answerRomaji={currentStep.exercise.answerRomaji}
+                answerPt={currentStep.exercise.answerPt}
+                hint={currentStep.exercise.hint}
+                explanation={currentStep.exercise.explanation}
+                onSolved={(mistakes) => {
+                  if (currentExerciseId) {
+                    setSolvedExerciseIds((prev) => new Set(prev).add(currentExerciseId));
+                    setExerciseMistakes((prev) => ({ ...prev, [currentExerciseId]: mistakes }));
                   }
                 }}
               />
@@ -382,9 +418,10 @@ export const LessonPlayerPage: React.FC = () => {
                 fullJp={currentStep.exercise.fullJp}
                 fullRomaji={currentStep.exercise.fullRomaji}
                 explanation={currentStep.exercise.explanation}
-                onSolved={() => {
+                onSolved={(mistakes) => {
                   if (currentExerciseId) {
                     setSolvedExerciseIds((prev) => new Set(prev).add(currentExerciseId));
+                    setExerciseMistakes((prev) => ({ ...prev, [currentExerciseId]: mistakes }));
                   }
                 }}
               />

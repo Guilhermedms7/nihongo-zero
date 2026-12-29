@@ -45,30 +45,18 @@ export const MODULE_6: Module = {
           paragraphs: [
             'Para dizer as horas, basta pegar o número que você já conhece e colar じ (ji) depois dele: いちじ (ichiji = 1 hora), にじ (niji = 2 horas), さんじ (sanji = 3 horas), ごじ (goji = 5 horas), じゅうじ (juuji = 10 horas)!',
             'Para dizer "e meia", coloque はん (han) depois da hora: しちじはん (shichiji han = 7 e meia). E para perguntar as horas, use なんじ (nanji = que horas?): いま は なんじ です か？ (Ima wa nanji desu ka? = Que horas são agora?).',
-            'Três horinhas têm leitura especial e vale decorar: 4 horas é よじ (yoji), 7 horas é しちじ (shichiji) e 9 horas é くじ (kuji). Todas as outras seguem o padrão normal!',
-            'E para marcar o horário de um compromisso, use a partícula に (ni) que você já conhece: あした、くじ に えき へ いきます。(Ashita, kuji ni eki e ikimasu. = Amanhã, vou à estação às nove.)',
           ],
-          tipBox: {
-            title: 'Hoje, amanhã e ontem: o trio do tempo!',
-            text: 'きょう (kyou = hoje), あした (ashita = amanhã) e きのう (kinou = ontem) geralmente abrem a frase, como um carimbo de data: きょう は げつようび です。(Kyou wa getsuyoubi desu. = Hoje é segunda-feira.)',
-          },
           examples: [
             {
-              jp: 'いま は なんじ です か？',
-              romaji: 'Ima wa nanji desu ka?',
-              pt: 'Que horas são agora?',
+              jp: 'いま は ごじ です。',
+              romaji: 'Ima wa goji desu.',
+              pt: 'Agora são cinco horas.',
               literalPt: 'Agora [tópico] que-horas é?',
             },
             {
               jp: 'しちじはん です。',
               romaji: 'Shichiji han desu.',
               pt: 'São sete e meia.',
-            },
-            {
-              jp: 'あした、くじ に えき へ いきます。',
-              romaji: 'Ashita, kuji ni eki e ikimasu.',
-              pt: 'Amanhã, vou à estação às nove.',
-              literalPt: 'Amanhã, às nove [horário] estação [direção] vou.',
             },
           ],
         },
@@ -104,16 +92,37 @@ export const MODULE_6: Module = {
           ],
         },
         {
+          id: 'm6-l1-s1-parte2',
+          type: 'theory',
+          title: 'Continuando: Horas em Japonês: Número + じ (ji)!',
+          subtitle: 'Segunda parte, depois de conhecer as palavras da lição',
+          paragraphs: [
+            'Três horinhas têm leitura especial e vale decorar: 4 horas é よじ (yoji), 7 horas é しちじ (shichiji) e 9 horas é くじ (kuji). Todas as outras seguem o padrão normal!',
+            'E para marcar o horário de um compromisso, use a partícula に (ni) que você já conhece: あした、くじ に えき へ いきます。(Ashita, kuji ni eki e ikimasu. = Amanhã, vou à estação às nove.)',
+          ],
+          tipBox: {
+            title: 'Hoje, amanhã e ontem: o trio do tempo!',
+            text: 'きょう (kyou = hoje), あした (ashita = amanhã) e きのう (kinou = ontem) geralmente abrem a frase, como um carimbo de data: きょう は げつようび です。(Kyou wa getsuyoubi desu. = Hoje é segunda-feira.)',
+          },
+          examples: [
+            {
+              jp: 'あした、くじ に えき へ いきます。',
+              romaji: 'Ashita, kuji ni eki e ikimasu.',
+              pt: 'Amanhã, vou à estação às nove.',
+              literalPt: 'Amanhã, às nove [horário] estação [direção] vou.',
+            },
+          ],
+        },
+        {
           id: 'm6-l1-s4',
           type: 'exercise',
           title: 'Hora Especial: くじ (kuji)',
           exercise: {
             id: 'ex-m6-l1-1',
             type: 'multiple-choice',
-            prompt: 'Como se lê くじ (kuji), uma das três horas com leitura especial?',
+            prompt: 'Como se lê くじ, uma das três horas com leitura especial?',
             highlightJp: 'くじ',
             highlightRomaji: 'kuji',
-            audioText: 'くじ',
             options: [
               {
                 id: 'opt-kuji-9',
@@ -156,7 +165,7 @@ export const MODULE_6: Module = {
             options: [
               {
                 id: 'opt-730',
-                label: '7 e meia (しちじはん)',
+                label: '7 e meia',
                 jp: 'しちじはん',
                 romaji: 'shichiji han',
                 isCorrect: true,
@@ -164,7 +173,7 @@ export const MODULE_6: Module = {
               },
               {
                 id: 'opt-700',
-                label: '7 horas em ponto (しちじ)',
+                label: '7 horas em ponto',
                 jp: 'しちじ',
                 romaji: 'shichiji',
                 isCorrect: false,
@@ -172,7 +181,7 @@ export const MODULE_6: Module = {
               },
               {
                 id: 'opt-430',
-                label: '4 e meia (よじはん)',
+                label: '4 e meia',
                 jp: 'よじはん',
                 romaji: 'yoji han',
                 isCorrect: false,
@@ -185,46 +194,46 @@ export const MODULE_6: Module = {
         {
           id: 'm6-l1-s6',
           type: 'exercise',
-          title: 'Construtor: Compromisso Amanhã às Nove',
+          title: 'Construtor: Compromisso Amanhã às Sete',
           exercise: {
             id: 'ex-m6-l1-3',
             type: 'block-builder',
-            promptPt: 'Amanhã, vou à estação às nove.',
-            contextTip: 'Monte na ordem japonesa: [amanhã] + [às nove] + [estação + direção] + [vou no fim!]:',
+            promptPt: 'Amanhã, vou à escola às sete.',
+            contextTip: 'Monte na ordem japonesa: [amanhã] + [às sete] + [escola + direção] + [vou no fim!]:',
             availableBlocks: [
               { id: 'b-ikimasu', jp: 'いきます。', romaji: 'ikimasu.', ptHint: 'vou' },
               { id: 'b-kinou', jp: 'きのう', romaji: 'kinou', ptHint: 'ontem' },
-              { id: 'b-kuji-ni', jp: 'くじ に', romaji: 'kuji ni', ptHint: 'às nove' },
+              { id: 'b-kuji-ni', jp: 'しちじ に', romaji: 'shichiji ni', ptHint: 'às sete' },
               { id: 'b-ashita', jp: 'あした', romaji: 'ashita', ptHint: 'amanhã' },
-              { id: 'b-eki-e', jp: 'えき へ', romaji: 'eki e', ptHint: 'à estação' },
+              { id: 'b-eki-e', jp: 'がっこう へ', romaji: 'gakkou e', ptHint: 'à escola' },
             ],
             correctOrderIds: ['b-ashita', 'b-kuji-ni', 'b-eki-e', 'b-ikimasu'],
-            fullJp: 'あした、くじ に えき へ いきます。',
-            fullRomaji: 'Ashita, kuji ni eki e ikimasu.',
+            fullJp: 'あした、しちじ に がっこう へ いきます。',
+            fullRomaji: 'Ashita, shichiji ni gakkou e ikimasu.',
             explanation:
-              'Sensacional! Você juntou dia (あした), horário com に (くじに), destino com へ (えきへ) e o verbo no final. Frase de viajante experiente!',
+              'Sensacional! Você juntou dia (あした), horário com に (しちじに), destino com へ (がっこうへ) e o verbo no final. Frase de quem já vive a rotina!',
           },
         },
         {
           id: 'm6-l1-s6b',
           type: 'exercise',
-          title: 'Perguntando as Horas e o Dia',
+          title: 'Perguntando o Dia da Semana',
           exercise: {
             id: 'ex-m6-l1-5',
             type: 'block-builder',
-            promptPt: 'Que horas são agora?',
-            contextTip: 'Monte: [agora] + [tópico は] + [que horas] + [é] + [pergunta か]:',
+            promptPt: 'Que dia da semana é hoje?',
+            contextTip: 'Monte: [hoje] + [tópico は] + [que dia da semana] + [é] + [pergunta か]:',
             availableBlocks: [
               { id: 'b-ka', jp: 'か？', romaji: 'ka?', ptHint: 'pergunta' },
-              { id: 'b-nanji', jp: 'なんじ', romaji: 'nanji', ptHint: 'que horas' },
-              { id: 'b-ima-wa', jp: 'いま は', romaji: 'ima wa', ptHint: 'agora (tópico)' },
+              { id: 'b-nanji', jp: 'なんようび', romaji: 'nan-youbi', ptHint: 'que dia da semana' },
+              { id: 'b-ima-wa', jp: 'きょう は', romaji: 'kyou wa', ptHint: 'hoje (tópico)' },
               { id: 'b-desu', jp: 'です', romaji: 'desu', ptHint: 'é / são' },
-              { id: 'b-kinou', jp: 'きのう', romaji: 'kinou', ptHint: 'ontem' },
+              { id: 'b-kinou', jp: 'なんじ', romaji: 'nanji', ptHint: 'que horas' },
             ],
             correctOrderIds: ['b-ima-wa', 'b-nanji', 'b-desu', 'b-ka'],
-            fullJp: 'いま は なんじ です か？',
-            fullRomaji: 'Ima wa nanji desu ka?',
-            explanation: 'Você já pergunta as horas como um local! E para o dia da semana, o padrão é o mesmo: きょう は なんようび です か？ (Kyou wa nan-youbi desu ka? = Que dia da semana é hoje?) — なんようび volta no Módulo 7.',
+            fullJp: 'きょう は なんようび です か？',
+            fullRomaji: 'Kyou wa nan-youbi desu ka?',
+            explanation: 'Você já pergunta o dia da semana como um local! E para as horas, o padrão é o mesmo: いま は なんじ です か？ (Ima wa nanji desu ka? = Que horas são agora?)',
           },
         },
         {
@@ -301,12 +310,7 @@ export const MODULE_6: Module = {
           paragraphs: [
             'Os adjetivos japoneses se dividem em dois times. O Time い (i) termina com o som い: おいしい (oishii = gostoso), たかい (takai = caro), おおきい (ookii = grande). O Time な (na) não termina em い — ou finge que termina: げんき (genki = bem/disposto), しずか (shizuka = calmo), ゆうめい (yuumei = famoso).',
             'A boa notícia: para fechar a frase, os dois times usam a mesma receita que você já conhece — [coisa] は [adjetivo] です: すし は おいしい です。(Sushi wa oishii desu. = O sushi é gostoso.) せんせい は げんき です。(Sensei wa genki desu. = O professor está bem.)',
-            'A diferença entre os times aparece quando o adjetivo vem ANTES de um substantivo: o Time い cola direto (おおきい いぬ = ookii inu = cachorro grande), enquanto o Time な pede um な de ligação (しずか な ホテル = shizuka na hoteru = hotel calmo).',
           ],
-          tipBox: {
-            title: 'Pegadinha famosa: きれい (kirei) é do Time な!',
-            text: 'きれい (kirei = bonito/limpo) termina em い, mas é do Time な: dizemos きれい な ホテル (kirei na hoteru = hotel bonito). É a exceção mais famosa dos adjetivos — agora você já sabe!',
-          },
           examples: [
             {
               jp: 'すし は おいしい です。',
@@ -318,11 +322,6 @@ export const MODULE_6: Module = {
               romaji: 'Hoteru wa shizuka desu.',
               pt: 'O hotel é calmo.',
               literalPt: 'Hotel [tópico] calmo é.',
-            },
-            {
-              jp: 'おおきい いぬ です ね！',
-              romaji: 'Ookii inu desu ne!',
-              pt: 'É um cachorro grande, né!',
             },
           ],
         },
@@ -346,6 +345,26 @@ export const MODULE_6: Module = {
           title: 'Time な: Bem, Bonito, Calmo, Famoso... e Gostar!',
           introText: 'Toque para ouvir os adjetivos do Time な — incluindo すき (suki), a palavra para dizer do que você gosta:',
           vocabIds: ['v-genki', 'v-kirei', 'v-shizuka', 'v-yuumei', 'v-suki'],
+        },
+        {
+          id: 'm6-l2-s1-parte2',
+          type: 'theory',
+          title: 'Continuando: Dois Times de Adjetivos: Time い e Time な',
+          subtitle: 'Segunda parte, depois de conhecer as palavras da lição',
+          paragraphs: [
+            'A diferença entre os times aparece quando o adjetivo vem ANTES de um substantivo: o Time い cola direto (おおきい いぬ = ookii inu = cachorro grande), enquanto o Time な pede um な de ligação (しずか な ホテル = shizuka na hoteru = hotel calmo).',
+          ],
+          tipBox: {
+            title: 'Pegadinha famosa: きれい (kirei) é do Time な!',
+            text: 'きれい (kirei = bonito/limpo) termina em い, mas é do Time な: dizemos きれい な ホテル (kirei na hoteru = hotel bonito). É a exceção mais famosa dos adjetivos — agora você já sabe!',
+          },
+          examples: [
+            {
+              jp: 'おおきい いぬ です ね！',
+              romaji: 'Ookii inu desu ne!',
+              pt: 'É um cachorro grande, né!',
+            },
+          ],
         },
         {
           id: 'm6-l2-s4',
@@ -382,8 +401,7 @@ export const MODULE_6: Module = {
           exercise: {
             id: 'ex-m6-l2-1',
             type: 'multiple-choice',
-            prompt: 'Você chegou a um hotel lindo e limpo. Como dizer "O hotel é bonito"?',
-            audioText: 'ホテルはきれいです',
+            prompt: 'Passando em frente a um hotel lindo e limpo no seu bairro, como dizer "O hotel é bonito"?',
             options: [
               {
                 id: 'opt-kirei',
@@ -399,7 +417,7 @@ export const MODULE_6: Module = {
                 jp: 'ホテル は おいしい です',
                 romaji: 'Hoteru wa oishii desu.',
                 isCorrect: false,
-                feedback: 'Haha! おいしい (oishii) é "gostoso" — você acabou de dizer que o hotel é delicioso! Para bonito, use きれい (kirei).',
+                feedback: 'おいしい (oishii) é "gostoso", para comida. Para bonito/limpo, use きれい (kirei).',
               },
               {
                 id: 'opt-yuumei',
@@ -460,11 +478,8 @@ export const MODULE_6: Module = {
             id: 'ex-m6-l2-4',
             type: 'multiple-choice',
             prompt: 'O hotel não é caro. Como dizer isso em japonês?',
-            highlightJp: 'ホテル は たかくない です。',
-            highlightRomaji: 'Hoteru wa takakunai desu.',
-            audioText: 'ホテルはたかくないです',
             options: [
-              { id: 'opt-takakunai', label: 'ホテル は たかくない です (não é caro)', jp: 'たかくない', romaji: 'takakunai', isCorrect: true, feedback: 'Isso! Adjetivo い troca o い final por くない: たかい → たかくない (não é caro).' },
+              { id: 'opt-takakunai', label: 'ホテル は たかくない です', jp: 'たかくない', romaji: 'takakunai', isCorrect: true, feedback: 'Isso! Adjetivo い troca o い final por くない: たかい → たかくない (não é caro).' },
               { id: 'opt-takaijanai', label: 'ホテル は たかいじゃない です', jp: 'たかいじゃない', romaji: 'takai janai', isCorrect: false, feedback: 'じゃない é a negação dos adjetivos な (げんきじゃない). Para adjetivo い, é たかくない.' },
               { id: 'opt-takai', label: 'ホテル は たかい です (é caro)', jp: 'たかい', romaji: 'takai', isCorrect: false, feedback: 'Essa frase diz o contrário: que o hotel É caro. Para negar, たかくない.' },
             ],
@@ -474,24 +489,24 @@ export const MODULE_6: Module = {
         {
           id: 'm6-l2-s7',
           type: 'exercise',
-          title: 'Construtor: Eu Gosto de Sushi',
+          title: 'Construtor: Eu Gosto de Café',
           exercise: {
             id: 'ex-m6-l2-3',
             type: 'block-builder',
-            promptPt: 'Eu gosto de sushi.',
+            promptPt: 'Eu gosto de café.',
             contextTip: 'Lembre: com すき (suki), a etiqueta da coisa de que você gosta é が (ga), não を (o)!',
             availableBlocks: [
               { id: 'b-suki-desu', jp: 'すき です。', romaji: 'suki desu.', ptHint: 'gosto' },
               { id: 'b-wo', jp: 'を', romaji: 'o', ptHint: 'objeto da ação' },
-              { id: 'b-sushi', jp: 'すし', romaji: 'sushi', ptHint: 'sushi' },
+              { id: 'b-sushi', jp: 'コーヒー', romaji: 'koohii', ptHint: 'café' },
               { id: 'b-watashi-wa', jp: 'わたし は', romaji: 'watashi wa', ptHint: 'eu (tópico)' },
               { id: 'b-ga', jp: 'が', romaji: 'ga', ptHint: 'etiqueta do gosto' },
             ],
             correctOrderIds: ['b-watashi-wa', 'b-sushi', 'b-ga', 'b-suki-desu'],
-            fullJp: 'わたし は すし が すき です。',
-            fullRomaji: 'Watashi wa sushi ga suki desu.',
+            fullJp: 'わたし は コーヒー が すき です。',
+            fullRomaji: 'Watashi wa koohii ga suki desu.',
             explanation:
-              'Mandou bem! わたし は (eu) + すし が (sushi, com a etiqueta が) + すき です (gosto). Troque o sushi por qualquer coisa e fale dos seus gostos!',
+              'Mandou bem! わたし は (eu) + コーヒー が (café, com a etiqueta が) + すき です (gosto). Troque o café por qualquer coisa e fale dos seus gostos!',
           },
         },
       ],
@@ -502,7 +517,7 @@ export const MODULE_6: Module = {
       order: 3,
       title: 'O Passado Educado: 〜ました (mashita)',
       subtitle: 'Conte o que você comeu, bebeu, assistiu e aonde foi ontem',
-      estimatedMinutes: 8,
+      estimatedMinutes: 10,
       xpReward: 110,
       unlockedKanaIds: [],
       unlockedVocabIds: ['v-tabemashita', 'v-nomimashita', 'v-mimashita', 'v-ikimashita', 'v-masen-deshita', 'v-eiga'],
@@ -515,13 +530,7 @@ export const MODULE_6: Module = {
           paragraphs: [
             'Lembra que os verbos educados terminam em 〜ます (-masu)? Para falar do passado, basta trocar esse final por 〜ました (-mashita). Só isso — sem mudar nada para eu, você ou ele, como sempre!',
             'Veja os seus 4 verbos viajando no tempo: たべます → たべました (tabemashita = comi/comeu), のみます → のみました (nomimashita = bebi), みます → みました (mimashita = vi/assisti) e いきます → いきました (ikimashita = fui).',
-            'Para perguntar sobre o passado, o か (ka) de sempre entra no fim: きのう、すし を たべました か？ (Kinou, sushi o tabemashita ka? = Ontem, você comeu sushi?).',
-            'E para dizer que algo NÃO aconteceu, a receita é 〜ませんでした (-masen deshita): たべませんでした (tabemasen deshita = não comi), いきませんでした (ikimasen deshita = não fui).',
           ],
-          tipBox: {
-            title: 'きのう (kinou) é o carimbo do passado!',
-            text: 'Comece a frase com きのう (kinou = ontem) e todo mundo já sabe que a história é de ontem: きのう、えいが を みました。(Kinou, eiga o mimashita. = Ontem, assisti a um filme.) E atenção: depois de 〜ました nunca colocamos です — o verbo já é educado sozinho!',
-          },
           examples: [
             {
               jp: 'きのう、すし を たべました。',
@@ -533,12 +542,6 @@ export const MODULE_6: Module = {
               romaji: 'Kinou, eki e ikimashita ka?',
               pt: 'Ontem, você foi à estação?',
             },
-            {
-              jp: 'コーヒー を のみませんでした。',
-              romaji: 'Koohii o nomimasen deshita.',
-              pt: 'Não bebi café.',
-              literalPt: 'Café [alvo] não-bebi.',
-            },
           ],
         },
         {
@@ -547,6 +550,28 @@ export const MODULE_6: Module = {
           title: 'Seus Verbos no Passado + Filme!',
           introText: 'Toque para ouvir os 4 verbos no passado, a terminação da negação 〜ませんでした e えいが (eiga = filme):',
           vocabIds: ['v-tabemashita', 'v-nomimashita', 'v-mimashita', 'v-ikimashita', 'v-masen-deshita', 'v-eiga'],
+        },
+        {
+          id: 'm6-l3-s1-parte2',
+          type: 'theory',
+          title: 'Continuando: Uma Troca Só e o Verbo Viaja no Tempo!',
+          subtitle: 'Segunda parte, depois de conhecer as palavras da lição',
+          paragraphs: [
+            'Para perguntar sobre o passado, o か (ka) de sempre entra no fim: きのう、すし を たべました か？ (Kinou, sushi o tabemashita ka? = Ontem, você comeu sushi?).',
+            'E para dizer que algo NÃO aconteceu, a receita é 〜ませんでした (-masen deshita): たべませんでした (tabemasen deshita = não comi), いきませんでした (ikimasen deshita = não fui).',
+          ],
+          tipBox: {
+            title: 'きのう (kinou) é o carimbo do passado!',
+            text: 'Comece a frase com きのう (kinou = ontem) e todo mundo já sabe que a história é de ontem: きのう、えいが を みました。(Kinou, eiga o mimashita. = Ontem, assisti a um filme.) E atenção: depois de 〜ました nunca colocamos です — o verbo já é educado sozinho!',
+          },
+          examples: [
+            {
+              jp: 'コーヒー を のみませんでした。',
+              romaji: 'Koohii o nomimasen deshita.',
+              pt: 'Não bebi café.',
+              literalPt: 'Café [alvo] não-bebi.',
+            },
+          ],
         },
         {
           id: 'm6-l3-s3',
@@ -561,7 +586,7 @@ export const MODULE_6: Module = {
             options: [
               {
                 id: 'opt-nomimashita',
-                label: 'のみました (nomimashita)',
+                label: 'のみました',
                 jp: 'のみました',
                 romaji: 'nomimashita',
                 isCorrect: true,
@@ -569,7 +594,7 @@ export const MODULE_6: Module = {
               },
               {
                 id: 'opt-nomimasen',
-                label: 'のみませんでした (nomimasen deshita)',
+                label: 'のみませんでした',
                 jp: 'のみませんでした',
                 romaji: 'nomimasen deshita',
                 isCorrect: false,
@@ -577,7 +602,7 @@ export const MODULE_6: Module = {
               },
               {
                 id: 'opt-nomimasu-desu',
-                label: 'のみます です (nomimasu desu)',
+                label: 'のみます です',
                 jp: 'のみます です',
                 romaji: 'nomimasu desu',
                 isCorrect: false,
@@ -629,24 +654,24 @@ export const MODULE_6: Module = {
         {
           id: 'm6-l3-s5',
           type: 'exercise',
-          title: 'Construtor: Ontem Não Bebi Café',
+          title: 'Construtor: Ontem Não Comi Sushi',
           exercise: {
             id: 'ex-m6-l3-3',
             type: 'block-builder',
-            promptPt: 'Ontem, não bebi café.',
-            contextTip: 'Monte: [ontem] + [café] + [alvo o] + [não bebi = のみませんでした]:',
+            promptPt: 'Ontem, não comi sushi.',
+            contextTip: 'Monte: [ontem] + [sushi] + [alvo o] + [não comi]:',
             availableBlocks: [
-              { id: 'b-nomimashita', jp: 'のみました。', romaji: 'nomimashita.', ptHint: 'bebi' },
-              { id: 'b-koohii', jp: 'コーヒー', romaji: 'koohii', ptHint: 'café' },
-              { id: 'b-nomimasen-deshita', jp: 'のみませんでした。', romaji: 'nomimasen deshita.', ptHint: 'não bebi' },
+              { id: 'b-nomimashita', jp: 'たべました。', romaji: 'tabemashita.', ptHint: 'comi' },
+              { id: 'b-koohii', jp: 'すし', romaji: 'sushi', ptHint: 'sushi' },
+              { id: 'b-nomimasen-deshita', jp: 'たべませんでした。', romaji: 'tabemasen deshita.', ptHint: 'não comi' },
               { id: 'b-kinou', jp: 'きのう', romaji: 'kinou', ptHint: 'ontem' },
               { id: 'b-wo', jp: 'を', romaji: 'o', ptHint: 'objeto' },
             ],
             correctOrderIds: ['b-kinou', 'b-koohii', 'b-wo', 'b-nomimasen-deshita'],
-            fullJp: 'きのう、コーヒー を のみませんでした。',
-            fullRomaji: 'Kinou, koohii o nomimasen deshita.',
+            fullJp: 'きのう、すし を たべませんでした。',
+            fullRomaji: 'Kinou, sushi o tabemasen deshita.',
             explanation:
-              'Isso aí! A negação do passado é 〜ませんでした (-masen deshita): のみませんでした = não bebi. O bloco のみました (bebi) era a armadilha!',
+              'Isso aí! A negação do passado é 〜ませんでした (-masen deshita): たべませんでした = não comi. O bloco たべました (comi) era a armadilha!',
           },
         },
         {
@@ -657,7 +682,6 @@ export const MODULE_6: Module = {
             id: 'ex-m6-l3-4',
             type: 'multiple-choice',
             prompt: 'Escolha a frase que significa "Ontem, não fui à estação.":',
-            audioText: 'きのうえきへいきませんでした',
             options: [
               {
                 id: 'opt-ikimasen-deshita',
@@ -694,18 +718,18 @@ export const MODULE_6: Module = {
           exercise: {
             id: 'ex-m6-l3-5',
             type: 'block-builder',
-            promptPt: 'Ontem, você foi à estação?',
-            contextTip: 'Monte: [ontem] + [estação + direção] + [foi] + [?]:',
+            promptPt: 'Ontem, você foi à escola?',
+            contextTip: 'Monte: [ontem] + [escola + direção] + [foi] + [?]:',
             availableBlocks: [
               { id: 'b-ka', jp: 'か。', romaji: 'ka?', ptHint: '?' },
               { id: 'b-ikimashita', jp: 'いきました', romaji: 'ikimashita', ptHint: 'foi' },
               { id: 'b-ashita', jp: 'あした', romaji: 'ashita', ptHint: 'amanhã' },
-              { id: 'b-eki-e', jp: 'えき へ', romaji: 'eki e', ptHint: 'à estação' },
+              { id: 'b-eki-e', jp: 'がっこう へ', romaji: 'gakkou e', ptHint: 'à escola' },
               { id: 'b-kinou', jp: 'きのう', romaji: 'kinou', ptHint: 'ontem' },
             ],
             correctOrderIds: ['b-kinou', 'b-eki-e', 'b-ikimashita', 'b-ka'],
-            fullJp: 'きのう、えき へ いきました か。',
-            fullRomaji: 'Kinou, eki e ikimashita ka?',
+            fullJp: 'きのう、がっこう へ いきました か。',
+            fullRomaji: 'Kinou, gakkou e ikimashita ka?',
             explanation:
               'PARABÉNS! Você perguntou sobre o passado combinando きのう (ontem), destino com へ, verbo em 〜ました e o か de pergunta. Agora você conta histórias!',
           },
@@ -717,7 +741,7 @@ export const MODULE_6: Module = {
     id: 'diag-mod-6',
     title: 'Contando o Fim de Semana para a Yumi',
     settingDescription:
-      'Segunda-feira de manhã em Osaka! A Yumi quer saber como foi o seu fim de semana e quais são os planos para amanhã.',
+      'Segunda-feira de manhã, antes da aula em Osaka: a Yumi quer saber como foi o seu fim de semana — e confirmar o encontro de amanhã na estação.',
     exchanges: [
       {
         id: 'd6-e1',
@@ -746,11 +770,11 @@ export const MODULE_6: Module = {
           },
           {
             id: 'd6-e1-c3',
-            jp: 'はい、えいが を たべました。',
-            romaji: 'Hai, eiga o tabemashita.',
-            pt: 'Sim, comi um filme.',
+            jp: 'はい、きのう すし を たべました。',
+            romaji: 'Hai, kinou sushi o tabemashita.',
+            pt: 'Sim, ontem comi sushi.',
             isCorrect: false,
-            feedback: 'Haha! たべました (tabemashita) é "comi". Filme a gente assiste: みました (mimashita)!',
+            feedback: 'O passado está certo, mas a pergunta era do filme! Responda: はい、きのうえいがをみました！',
           },
         ],
       },
@@ -831,7 +855,7 @@ export const MODULE_6: Module = {
         npcJp: 'あした、くじ に えき へ いきます か？',
         npcRomaji: 'Ashita, kuji ni eki e ikimasu ka?',
         npcPt: 'Amanhã, você vai à estação às nove?',
-        promptPt: 'Confirme: sim, amanhã você vai à estação às nove!',
+        promptPt: 'Encontro confirmado? Diga que sim: amanhã você vai à estação às nove!',
         choices: [
           {
             id: 'd6-e4-c1',
@@ -839,7 +863,7 @@ export const MODULE_6: Module = {
             romaji: 'Hai, ashita kuji ni eki e ikimasu!',
             pt: 'Sim, amanhã vou à estação às nove!',
             isCorrect: true,
-            feedback: 'PARABÉNS! Você contou o ontem, falou dos seus gostos e combinou o amanhã — o módulo do tempo é seu!',
+            feedback: 'Combinado: amanhã às nove na estação! Você contou o ontem, falou dos seus gostos e fechou o plano.',
           },
           {
             id: 'd6-e4-c2',

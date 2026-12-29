@@ -1,10 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { CheckCircle2, XCircle, Headphones } from 'lucide-react';
 import { ChoiceOption } from '../types';
 import { AudioButtons } from './AudioButtons';
 import { useProgress } from '../context/ProgressContext';
 import { shouldDisplayRomaji } from '../utils/romajiHelper';
 import { ttsService } from '../services/ttsService';
+import { createSessionSeed, seededShuffle } from '../lib/shuffle';
 
 interface QuizExerciseProps {
   exerciseId: string;
@@ -15,7 +16,7 @@ interface QuizExerciseProps {
   audioText?: string;
   options: ChoiceOption[];
   explanation: string;
-  onSolved: () => void;
+  onSolved: (mistakes: number) => void;
 }
 
 export const QuizExercise: React.FC<QuizExerciseProps> = ({
@@ -30,12 +31,23 @@ export const QuizExercise: React.FC<QuizExerciseProps> = ({
   onSolved,
 }) => {
   const { progress } = useProgress();
+  // Seed sorteada uma vez por entrada na lição: a ordem embaralhada fica
+  // estável ao errar/tentar de novo e muda numa próxima visita.
+  const [sessionSeed] = useState(createSessionSeed);
+  const displayOptions = useMemo(
+    () => seededShuffle(options, `${sessionSeed}:${exerciseId}`),
+    [options, sessionSeed, exerciseId]
+  );
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
   const [solved, setSolved] = useState(false);
+  const [wrongAttempts, setWrongAttempts] = useState(0);
+  const [triedWrongIds, setTriedWrongIds] = useState<Set<string>>(new Set());
 
   useEffect(() => {
     setSelectedOptionId(null);
     setSolved(false);
+    setWrongAttempts(0);
+    setTriedWrongIds(new Set());
     if (mode === 'audio-listen' && audioText) {
       // Reproduz suavemente ao entrar no exercício de escuta
       const timer = window.setTimeout(() => {
@@ -55,7 +67,10 @@ export const QuizExercise: React.FC<QuizExerciseProps> = ({
     }
     if (opt.isCorrect) {
       setSolved(true);
-      onSolved();
+      onSolved(wrongAttempts);
+    } else if (!triedWrongIds.has(opt.id)) {
+      setWrongAttempts((n) => n + 1);
+      setTriedWrongIds((prev) => new Set(prev).add(opt.id));
     }
   };
 
@@ -77,6 +92,7 @@ export const QuizExercise: React.FC<QuizExerciseProps> = ({
             {highlightJp}
           </span>
           {highlightRomaji &&
+            progress.romajiMode !== 'never' &&
             shouldDisplayRomaji(highlightJp, progress.romajiMode, progress.masteredKana) &&
             solved && (
               <span className="text-sm font-semibold text-sakura-600 dark:text-sakura-400">
@@ -102,10 +118,10 @@ export const QuizExercise: React.FC<QuizExerciseProps> = ({
 
       {/* Opções de Múltipla Escolha */}
       <div className="grid grid-cols-1 gap-3">
-        {options.map((opt) => {
+        {displayOptions.map((opt) => {
           const isSelected = selectedOptionId === opt.id;
           const showRomaji =
-            opt.jp && opt.romaji
+            opt.jp && opt.romaji && progress.romajiMode !== 'never' && (mode !== 'audio-listen' || solved)
               ? shouldDisplayRomaji(opt.jp, progress.romajiMode, progress.masteredKana)
               : false;
 
@@ -124,9 +140,9 @@ export const QuizExercise: React.FC<QuizExerciseProps> = ({
               key={opt.id}
               type="button"
               onClick={() => handleSelect(opt)}
-              disabled={solved}
+              disabled={solved || triedWrongIds.has(opt.id)}
               aria-pressed={isSelected}
-              aria-label={`${opt.label}${opt.romaji ? `, ${opt.romaji}` : ''}`}
+              aria-label={opt.label}
               className={`w-full text-left p-4 rounded-2xl border-2 transition-all flex items-center justify-between gap-3 ${cardClass}`}
             >
               <div className="flex flex-col">
@@ -161,10 +177,14 @@ export const QuizExercise: React.FC<QuizExerciseProps> = ({
           }`}
         >
           <p className="font-bold text-sm">{selectedOption.feedback}</p>
-          <p className="text-xs sm:text-sm opacity-90">{explanation}</p>
+          {(selectedOption.isCorrect || wrongAttempts >= 2) && (
+            <p className="text-xs sm:text-sm opacity-90">{explanation}</p>
+          )}
           {!selectedOption.isCorrect && (
             <p className="text-xs font-semibold pt-1">
-              👉 Tente escolher outra alternativa acima!
+              {wrongAttempts >= 2
+                ? '👉 Use a explicação acima e tente de novo!'
+                : '👉 Tente outra alternativa — a explicação completa aparece após o acerto (ou no segundo erro). Erros reduzem o XP da lição.'}
             </p>
           )}
         </div>

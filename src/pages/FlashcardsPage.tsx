@@ -14,7 +14,13 @@ import { ALL_KANA } from '../data/kanaData';
 import { ADVANCED_KANA_LIST } from '../data/kanaAdvanced';
 import { VOCABULARY_LIST } from '../data/vocabularyData';
 import { AudioButtons } from '../components/AudioButtons';
-import { isDue, isMastered, isNewCard } from '../lib/srs';
+import {
+  buildReviewQueue,
+  DEFAULT_NEW_CARDS_PER_DAY,
+  isDue,
+  isMastered,
+  isNewCard,
+} from '../lib/srs';
 import { todayLocalISO } from '../lib/dates';
 import { ReviewGrade } from '../types';
 
@@ -58,6 +64,8 @@ const GRADE_BUTTONS: { grade: ReviewGrade; label: string; hint: string; classNam
 export const FlashcardsPage: React.FC = () => {
   const { progress, recordFlashcardReview } = useProgress();
   const [filter, setFilter] = useState<'all' | 'kana' | 'vocab'>('all');
+  // Direção do cartão: reconhecimento (JP->PT), produção (PT->JP) ou mistura.
+  const [directionMode, setDirectionMode] = useState<'jp-pt' | 'pt-jp' | 'mixed'>('mixed');
   const [useStarterPreview, setUseStarterPreview] = useState(false);
   const [flipped, setFlipped] = useState(false);
   const [practiceAll, setPracticeAll] = useState(false);
@@ -118,19 +126,21 @@ export const FlashcardsPage: React.FC = () => {
     return { due, fresh, mastered, total: allCards.length };
   }, [allCards, progress.srsCards, today]);
 
-  // Monta a fila da sessão: vencidos (mais antigos primeiro), depois novos.
-  // No modo "praticar tudo", entram também os que ainda não venceram.
+  const newCardsIntroducedToday =
+    progress.newCardsToday?.date === today ? progress.newCardsToday.count : 0;
+  // Teto de novos/dia respeitando a meta diária: nunca mais novos do que
+  // a meta de revisões do aluno (e no máximo o padrão de 20).
+  const newCardsLimit = Math.min(DEFAULT_NEW_CARDS_PER_DAY, progress.dailyReviewGoal);
+  const newCardsAllowance = Math.max(0, newCardsLimit - newCardsIntroducedToday);
+
+  // Monta a fila da sessão: vencidos (mais antigos primeiro), depois novos
+  // até o teto diário. No modo "praticar tudo", entram todos.
   useEffect(() => {
-    const sorted = [...allCards].sort((a, b) => {
-      const sa = progress.srsCards[a.id];
-      const sb = progress.srsCards[b.id];
-      const da = sa?.dueDate ?? '0000-00-00';
-      const db = sb?.dueDate ?? '0000-00-00';
-      return da.localeCompare(db);
-    });
-    const ids = sorted
-      .filter((c) => practiceAll || isDue(progress.srsCards[c.id], today))
-      .map((c) => c.id);
+    const ids = buildReviewQueue(
+      allCards.map((c) => ({ id: c.id, state: progress.srsCards[c.id] })),
+      today,
+      { practiceAll, newCardsLimit, newCardsIntroducedToday }
+    );
     setQueue(ids);
     setSessionDone(0);
     setFlipped(false);
@@ -185,6 +195,10 @@ export const FlashcardsPage: React.FC = () => {
   const currentId = queue[0];
   const card = allCards.find((c) => c.id === currentId);
   const cardState = card ? progress.srsCards[card.id] : undefined;
+  // No modo misturado, alterna a direção a cada cartão da sessão
+  // (estável enquanto o cartão está na tela; "Errei" volta na outra direção).
+  const direction: 'jp-pt' | 'pt-jp' =
+    directionMode === 'mixed' ? (sessionDone % 2 === 0 ? 'jp-pt' : 'pt-jp') : directionMode;
 
   const handleGrade = (grade: ReviewGrade) => {
     if (!card) return;
@@ -283,6 +297,39 @@ export const FlashcardsPage: React.FC = () => {
             Praticar tudo (sem esperar vencer)
           </label>
         </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div
+            className="inline-flex rounded-xl p-1 bg-slate-100 dark:bg-slate-800"
+            role="group"
+            aria-label="Direção dos cartões"
+          >
+            {[
+              { key: 'jp-pt', label: 'JP → PT' },
+              { key: 'pt-jp', label: 'PT → JP' },
+              { key: 'mixed', label: 'Misturado' },
+            ].map((tab) => (
+              <button
+                key={tab.key}
+                type="button"
+                onClick={() => setDirectionMode(tab.key as 'jp-pt' | 'pt-jp' | 'mixed')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                  directionMode === tab.key
+                    ? 'bg-white dark:bg-slate-900 text-sakura-600 dark:text-sakura-400 shadow-sm'
+                    : 'text-slate-600 dark:text-slate-400'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+          <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+            Cartões novos hoje: {newCardsIntroducedToday}/{newCardsLimit}
+            {newCardsAllowance === 0 && stats.fresh > 0
+              ? ' (teto atingido — os demais entram nos próximos dias)'
+              : ''}
+          </span>
+        </div>
       </div>
 
       {!card ? (
@@ -294,7 +341,9 @@ export const FlashcardsPage: React.FC = () => {
           <p className="text-sm text-slate-600 dark:text-slate-300">
             {sessionDone > 0
               ? `Você revisou ${sessionDone} ${sessionDone === 1 ? 'cartão' : 'cartões'} nesta sessão. Os próximos vencimentos já estão agendados.`
-              : 'Todos os cartões estão agendados para os próximos dias. Volte amanhã ou pratique tudo agora.'}
+              : stats.fresh > 0 && newCardsAllowance === 0
+                ? `Você já viu ${newCardsIntroducedToday} cartões novos hoje (teto de ${newCardsLimit}/dia). Os ${stats.fresh} restantes entram aos poucos nos próximos dias — assim eles não vencem todos de uma vez.`
+                : 'Todos os cartões estão agendados para os próximos dias. Volte amanhã ou pratique tudo agora.'}
           </p>
           {!practiceAll && stats.total > 0 && (
             <button
@@ -327,18 +376,42 @@ export const FlashcardsPage: React.FC = () => {
                   {card.badge} • restam {queue.length} na fila
                   {isNewCard(cardState) ? ' • novo' : ''}
                 </span>
-                <AudioButtons text={card.frontJp} size="sm" />
+                {(direction === 'jp-pt' || flipped) && (
+                  <AudioButtons text={card.frontJp} size="sm" />
+                )}
               </div>
 
               {!flipped ? (
-                <div className="my-auto py-8 text-center space-y-3">
-                  <span className="text-xs font-bold uppercase tracking-widest text-slate-400">
-                    FRENTE — Como se lê e o que significa?
-                  </span>
-                  <p className="font-jp text-5xl sm:text-6xl font-extrabold text-slate-900 dark:text-white">
-                    {card.frontJp}
-                  </p>
-                </div>
+                direction === 'jp-pt' ? (
+                  <div className="my-auto py-8 text-center space-y-3">
+                    <span className="text-xs font-bold uppercase tracking-widest text-slate-400">
+                      FRENTE — Como se lê e o que significa?
+                    </span>
+                    <p className="font-jp text-5xl sm:text-6xl font-extrabold text-slate-900 dark:text-white">
+                      {card.frontJp}
+                    </p>
+                  </div>
+                ) : (
+                  <div className="my-auto py-8 text-center space-y-3">
+                    <span className="text-xs font-bold uppercase tracking-widest text-slate-400">
+                      FRENTE — Como se diz/escreve em japonês?
+                    </span>
+                    {card.kind === 'kana' ? (
+                      <>
+                        <p className="text-5xl sm:text-6xl font-extrabold text-slate-900 dark:text-white">
+                          {card.romaji}
+                        </p>
+                        <p className="text-sm font-semibold text-slate-600 dark:text-slate-300">
+                          {card.meaningPt}
+                        </p>
+                      </>
+                    ) : (
+                      <p className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+                        {card.meaningPt}
+                      </p>
+                    )}
+                  </div>
+                )
               ) : (
                 <div className="my-auto py-6 text-center space-y-3">
                   <span className="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
@@ -347,9 +420,11 @@ export const FlashcardsPage: React.FC = () => {
                   <p className="font-jp text-3xl font-bold text-slate-900 dark:text-white">
                     {card.frontJp}
                   </p>
-                  <p className="text-xl font-extrabold text-sakura-600 dark:text-sakura-400">
-                    {card.romaji}
-                  </p>
+                  {progress.romajiMode !== 'never' && (
+                    <p className="text-xl font-extrabold text-sakura-600 dark:text-sakura-400">
+                      {card.romaji}
+                    </p>
+                  )}
                   <p className="text-base sm:text-lg font-semibold text-slate-800 dark:text-slate-100">
                     {card.meaningPt}
                   </p>

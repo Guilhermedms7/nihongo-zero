@@ -9,12 +9,13 @@ import {
   Trophy,
   Languages,
 } from 'lucide-react';
-import { MODULE_BY_ID, MODULES_LIST } from '../data/modulesData';
+import { MODULE_BY_ID, MODULES_LIST, moduleUnitLabel } from '../data/modulesData';
 import { DialogueChoice } from '../types';
 import { useProgress } from '../context/ProgressContext';
 import { AudioButtons } from '../components/AudioButtons';
 import { JapaneseText } from '../components/JapaneseText';
 import { ttsService } from '../services/ttsService';
+import { createSessionSeed, seededShuffle } from '../lib/shuffle';
 
 interface CompletedTurn {
   exchangeId: string;
@@ -31,14 +32,22 @@ export const DialoguePage: React.FC = () => {
   const [turnIndex, setTurnIndex] = useState(0);
   const [history, setHistory] = useState<CompletedTurn[]>([]);
   const [selectedWrongChoice, setSelectedWrongChoice] = useState<DialogueChoice | null>(null);
-  const [showTranslations, setShowTranslations] = useState(true);
+  // Tradução nasce OCULTA: primeiro tente entender em japonês; o botão
+  // "Mostrar Tradução no Chat" revela quando o aluno quiser conferir.
+  const [showTranslations, setShowTranslations] = useState(false);
+  // Seed por entrada no diálogo: ordem das respostas estável ao errar,
+  // diferente numa próxima visita (a correta nem sempre é a 1ª).
+  const [sessionSeed] = useState(createSessionSeed);
   const [xpEarned, setXpEarned] = useState<number | null>(null);
+  const [mistakeCount, setMistakeCount] = useState(0);
 
   useEffect(() => {
     setTurnIndex(0);
     setHistory([]);
     setSelectedWrongChoice(null);
+    setShowTranslations(false);
     setXpEarned(null);
+    setMistakeCount(0);
     if (dialogue?.exchanges[0]) {
       const timer = window.setTimeout(() => {
         ttsService.speak(dialogue.exchanges[0].npcJp, 1.0);
@@ -66,6 +75,7 @@ export const DialoguePage: React.FC = () => {
   const handleChoose = (choice: DialogueChoice) => {
     if (!choice.isCorrect) {
       ttsService.speak(choice.jp, 1.0);
+      if (selectedWrongChoice?.id !== choice.id) setMistakeCount((n) => n + 1);
       setSelectedWrongChoice(choice);
       return;
     }
@@ -80,12 +90,14 @@ export const DialoguePage: React.FC = () => {
       setTurnIndex((prev) => prev + 1);
     } else {
       ttsService.speak(choice.jp, 1.0);
-      const res = completeDialogue(dialogue.id);
+      const res = completeDialogue(dialogue.id, mistakeCount);
       setXpEarned(res.xpGained);
     }
   };
 
-  const nextModule = MODULES_LIST.find((m) => m.number === moduleObj.number + 1);
+  // Próximo pela posição na trilha (N5→N4): `number` recomeça do 1 no N4,
+  // então buscar por number+1 pegaria o módulo errado de outra unidade.
+  const nextModule = MODULES_LIST[MODULES_LIST.findIndex((m) => m.id === moduleObj.id) + 1];
 
   return (
     <div className="max-w-3xl mx-auto space-y-6">
@@ -113,7 +125,10 @@ export const DialoguePage: React.FC = () => {
       <div className="rounded-3xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white p-5 sm:p-6 shadow-md">
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-200 mb-1">
           <MessageCircle size={15} />
-          <span>Mini-Diálogo Interativo • Módulo {moduleObj.number}</span>
+          <span>
+            Mini-Diálogo Interativo • {moduleUnitLabel(moduleObj)} • Módulo{' '}
+            {moduleObj.number}
+          </span>
         </div>
         <h1 className="text-xl sm:text-2xl font-extrabold">{dialogue.title}</h1>
         <p className="text-xs sm:text-sm text-indigo-100 mt-1">{dialogue.settingDescription}</p>
@@ -157,13 +172,13 @@ export const DialoguePage: React.FC = () => {
                     </span>
                     <CheckCircle2 size={15} className="text-emerald-300" />
                   </div>
-                  <p className="font-jp font-bold text-lg">{turn.chosen.jp}</p>
-                  <p className="text-xs text-rose-100">{turn.chosen.romaji}</p>
-                  {showTranslations && (
-                    <p className="text-xs text-white/90 pt-1 border-t border-white/20">
-                      {turn.chosen.pt}
-                    </p>
-                  )}
+                  <JapaneseText
+                    jp={turn.chosen.jp}
+                    romaji={turn.chosen.romaji}
+                    pt={showTranslations ? turn.chosen.pt : undefined}
+                    size="md"
+                    tone="inverted"
+                  />
                 </div>
                 <span className="text-xs text-emerald-600 dark:text-emerald-400 font-medium mt-1.5 px-1">
                   ✨ {turn.chosen.feedback}
@@ -204,21 +219,32 @@ export const DialoguePage: React.FC = () => {
               </p>
 
               <div className="grid grid-cols-1 gap-3">
-                {currentExchange.choices.map((choice) => {
+                {seededShuffle(
+                  currentExchange.choices,
+                  `${sessionSeed}:${currentExchange.id}`
+                ).map((choice) => {
                   const isWrongSelected = selectedWrongChoice?.id === choice.id;
                   return (
-                    <button
+                    <div
                       key={choice.id}
-                      type="button"
+                      role="button"
+                      tabIndex={0}
+                      aria-label={choice.jp}
                       onClick={() => handleChoose(choice)}
-                      className={`text-left p-4 rounded-2xl border-2 transition-all ${
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          handleChoose(choice);
+                        }
+                      }}
+                      className={`cursor-pointer text-left p-4 rounded-2xl border-2 transition-all ${
                         isWrongSelected
                           ? 'border-rose-400 bg-rose-50 dark:bg-rose-950/30'
                           : 'border-slate-200 dark:border-slate-700 hover:border-sakura-400 dark:hover:border-sakura-500 bg-slate-50/60 dark:bg-slate-800/50'
                       }`}
                     >
                       <JapaneseText jp={choice.jp} romaji={choice.romaji} size="md" />
-                    </button>
+                    </div>
                   );
                 })}
               </div>
@@ -249,7 +275,8 @@ export const DialoguePage: React.FC = () => {
                 Conversa Concluída! (+{xpEarned} XP)
               </h2>
               <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
-                Você completou o desafio de conversação do Módulo {moduleObj.number}!
+                Você completou o desafio de conversação do {moduleUnitLabel(moduleObj)} • Módulo{' '}
+              {moduleObj.number}!
               </p>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -258,7 +285,9 @@ export const DialoguePage: React.FC = () => {
                   to={`/licao/${nextModule.lessons[0].id}`}
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-sakura-600 hover:bg-sakura-700 text-white font-bold text-sm shadow-sm"
                 >
-                  <span>Começar Módulo {nextModule.number}</span>
+                  <span>
+                    Começar {moduleUnitLabel(nextModule)} • Módulo {nextModule.number}
+                  </span>
                   <ArrowRight size={16} />
                 </Link>
               )}

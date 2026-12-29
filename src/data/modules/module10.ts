@@ -16,7 +16,7 @@ export const MODULE_10: Module = {
       order: 1,
       title: 'Minha Rotina: まいにち・いつも・ときどき',
       subtitle: 'Frequência, manhã e noite, e os verbos de acordar e dormir',
-      estimatedMinutes: 10,
+      estimatedMinutes: 12,
       xpReward: 125,
       unlockedKanaIds: [],
       unlockedVocabIds: ['v-mainichi', 'v-itsumo', 'v-tokidoki', 'v-asa', 'v-yoru', 'v-okimasu', 'v-nemasu'],
@@ -29,13 +29,7 @@ export const MODULE_10: Module = {
           paragraphs: [
             'Para contar sua rotina, você só precisa de três palavrinhas de frequência, que entram antes do verbo: まいにち (mainichi = todo dia), いつも (itsumo = sempre) e ときどき (tokidoki = às vezes). Pense numa escala: いつも é o máximo, まいにち marca o ritmo diário e ときどき é o "de vez em quando". Exemplos com verbos que você já sabe: わたしはまいにちコーヒーをのみます (Watashi wa mainichi koohii o nomimasu = Eu tomo café todo dia). ときどきこうえんへいきます (Tokidoki kouen e ikimasu = Às vezes vou ao parque).',
             'Dois verbos novos para abrir e fechar o dia: おきます (okimasu = acordar/levantar) e ねます (nemasu = dormir). Com as horas que você já conhece, a partícula に marca o horário exato: しちじにおきます (shichi-ji ni okimasu = acordo às sete), じゅういちじにねます (juuichi-ji ni nemasu = durmo às onze) — repare: onze é じゅう (dez) + いち (um), então じゅういちじ é "dez-uma horas". Números acima de dez são só essa soma!',
-            'E as partes do dia: あさ (asa = manhã) e よる (yoru = noite). Elas funcionam como o あした e o きのう que você já usa, abrindo a frase: あさ、コーヒーをのみます (Asa, koohii o nomimasu = De manhã, tomo café). よる、へやでえいがをみます (Yoru, heya de eiga o mimasu = À noite, vejo um filme no quarto) — reciclando o へや e o で de lugar!',
-            'Juntando tudo, sua rotina inteira cabe numa frase: わたしはまいにちしちじにおきます (Watashi wa mainichi shichi-ji ni okimasu = Eu acordo às sete todo dia). Troque a frequência, a hora e o verbo, e você descreve qualquer dia da sua vida.',
           ],
-          tipBox: {
-            title: 'A escala da frequência',
-            text: 'いつも (itsumo = sempre) > まいにち (mainichi = todo dia) > ときどき (tokidoki = às vezes). A palavra de frequência vem antes do verbo — geralmente logo depois do tema com は ou no começo da frase.',
-          },
           examples: [
             {
               jp: 'わたし は まいにち しちじ に おきます。',
@@ -48,11 +42,6 @@ export const MODULE_10: Module = {
               romaji: 'Itsumo asa koohii o nomimasu.',
               pt: 'Sempre tomo café de manhã.',
             },
-            {
-              jp: 'ときどき よる えいが を みます。',
-              romaji: 'Tokidoki yoru eiga o mimasu.',
-              pt: 'Às vezes vejo um filme à noite.',
-            },
           ],
         },
         {
@@ -63,6 +52,27 @@ export const MODULE_10: Module = {
           vocabIds: ['v-mainichi', 'v-itsumo', 'v-tokidoki', 'v-asa', 'v-yoru', 'v-okimasu', 'v-nemasu'],
         },
         {
+          id: 'm10-l1-s1-parte2',
+          type: 'theory',
+          title: 'Continuando: Contando Seu Dia: Frequência + Horas',
+          subtitle: 'Segunda parte, depois de conhecer as palavras da lição',
+          paragraphs: [
+            'E as partes do dia: あさ (asa = manhã) e よる (yoru = noite). Elas funcionam como o あした e o きのう que você já usa, abrindo a frase: あさ、コーヒーをのみます (Asa, koohii o nomimasu = De manhã, tomo café). よる、へやでえいがをみます (Yoru, heya de eiga o mimasu = À noite, vejo um filme no quarto) — reciclando o へや e o で de lugar!',
+            'Juntando tudo, sua rotina inteira cabe numa frase: わたしはまいにちしちじにおきます (Watashi wa mainichi shichi-ji ni okimasu = Eu acordo às sete todo dia). Troque a frequência, a hora e o verbo, e você descreve qualquer dia da sua vida.',
+          ],
+          tipBox: {
+            title: 'A escala da frequência',
+            text: 'いつも (itsumo = sempre) > まいにち (mainichi = todo dia) > ときどき (tokidoki = às vezes). A palavra de frequência vem antes do verbo — geralmente logo depois do tema com は ou no começo da frase.',
+          },
+          examples: [
+            {
+              jp: 'ときどき よる えいが を みます。',
+              romaji: 'Tokidoki yoru eiga o mimasu.',
+              pt: 'Às vezes vejo um filme à noite.',
+            },
+          ],
+        },
+        {
           id: 'm10-l1-s3',
           type: 'exercise',
           title: 'Sempre, Todo Dia ou Às Vezes?',
@@ -70,13 +80,10 @@ export const MODULE_10: Module = {
             id: 'ex-m10-l1-1',
             type: 'multiple-choice',
             prompt: 'Qual palavra significa "sempre", o topo da escala de frequência?',
-            highlightJp: 'いつも',
-            highlightRomaji: 'itsumo',
-            audioText: 'いつも',
             options: [
               {
                 id: 'opt-itsumo',
-                label: 'いつも (itsumo)',
+                label: 'いつも',
                 jp: 'いつも',
                 romaji: 'itsumo',
                 isCorrect: true,
@@ -84,7 +91,7 @@ export const MODULE_10: Module = {
               },
               {
                 id: 'opt-mainichi',
-                label: 'まいにち (mainichi)',
+                label: 'まいにち',
                 jp: 'まいにち',
                 romaji: 'mainichi',
                 isCorrect: false,
@@ -92,7 +99,7 @@ export const MODULE_10: Module = {
               },
               {
                 id: 'opt-tokidoki',
-                label: 'ときどき (tokidoki)',
+                label: 'ときどき',
                 jp: 'ときどき',
                 romaji: 'tokidoki',
                 isCorrect: false,
@@ -115,7 +122,7 @@ export const MODULE_10: Module = {
             options: [
               {
                 id: 'opt-seis-todo-dia',
-                label: 'Acorda às seis todo dia (まいにちろくじにおきます)',
+                label: 'Acorda às seis todo dia',
                 jp: 'まいにち ろくじ に おきます',
                 romaji: 'mainichi roku-ji ni okimasu',
                 isCorrect: true,
@@ -123,7 +130,7 @@ export const MODULE_10: Module = {
               },
               {
                 id: 'opt-seis-as-vezes',
-                label: 'Às vezes dorme às seis (ときどきろくじにねます)',
+                label: 'Às vezes dorme às seis',
                 jp: 'ときどき ろくじ に ねます',
                 romaji: 'tokidoki roku-ji ni nemasu',
                 isCorrect: false,
@@ -131,7 +138,7 @@ export const MODULE_10: Module = {
               },
               {
                 id: 'opt-sete-todo-dia',
-                label: 'Acorda às sete todo dia (まいにちしちじにおきます)',
+                label: 'Acorda às sete todo dia',
                 jp: 'まいにち しちじ に おきます',
                 romaji: 'mainichi shichi-ji ni okimasu',
                 isCorrect: false,
@@ -144,22 +151,22 @@ export const MODULE_10: Module = {
         {
           id: 'm10-l1-s5',
           type: 'exercise',
-          title: 'Construtor: Durmo às Onze Todo Dia',
+          title: 'Construtor: Sempre Durmo às Onze',
           exercise: {
             id: 'ex-m10-l1-3',
             type: 'block-builder',
-            promptPt: 'Eu durmo às onze todo dia.',
-            contextTip: 'Monte: [eu + は] + [todo dia] + [onze horas + に] + [durmo]:',
+            promptPt: 'Eu sempre durmo às onze.',
+            contextTip: 'Monte: [eu + は] + [sempre] + [onze horas + に] + [durmo]:',
             availableBlocks: [
               { id: 'b-nemasu', jp: 'ねます。', romaji: 'nemasu.', ptHint: 'durmo' },
               { id: 'b-watashi-wa', jp: 'わたし は', romaji: 'watashi wa', ptHint: 'eu (tema)' },
               { id: 'b-juuichi-ji-ni', jp: 'じゅういちじ に', romaji: 'juuichi-ji ni', ptHint: 'às onze horas' },
-              { id: 'b-mainichi', jp: 'まいにち', romaji: 'mainichi', ptHint: 'todo dia' },
+              { id: 'b-mainichi', jp: 'いつも', romaji: 'itsumo', ptHint: 'sempre' },
               { id: 'b-okimasu', jp: 'おきます。', romaji: 'okimasu.', ptHint: 'acordo' },
             ],
             correctOrderIds: ['b-watashi-wa', 'b-mainichi', 'b-juuichi-ji-ni', 'b-nemasu'],
-            fullJp: 'わたし は まいにち じゅういちじ に ねます。',
-            fullRomaji: 'Watashi wa mainichi juuichi-ji ni nemasu.',
+            fullJp: 'わたし は いつも じゅういちじ に ねます。',
+            fullRomaji: 'Watashi wa itsumo juuichi-ji ni nemasu.',
             explanation:
               'Sua rotina em japonês: tema + frequência + hora com に + verbo. Troque ねます por おきます e a hora, e conte o começo do seu dia!',
           },
@@ -167,41 +174,41 @@ export const MODULE_10: Module = {
         {
           id: 'm10-l1-s6',
           type: 'exercise',
-          title: 'À Noite, no Quarto',
+          title: 'De Manhã, no Parque',
           exercise: {
             id: 'ex-m10-l1-4',
             type: 'multiple-choice',
-            prompt: 'Como dizer "Às vezes vejo um filme no quarto à noite"?',
+            prompt: 'Como dizer "Às vezes vou ao parque de manhã"?',
             highlightJp: 'ときどき よる へや で えいが を みます。',
             highlightRomaji: 'Tokidoki yoru heya de eiga o mimasu.',
             audioText: 'ときどきよるへやでえいがをみます',
             options: [
               {
                 id: 'opt-yoru-heya',
-                label: 'ときどきよるへやでえいがをみます',
-                jp: 'ときどき よる へや で えいが を みます',
-                romaji: 'tokidoki yoru heya de eiga o mimasu',
+                label: 'ときどきあさこうえんへいきます',
+                jp: 'ときどき あさ こうえん へ いきます',
+                romaji: 'tokidoki asa kouen e ikimasu',
                 isCorrect: true,
-                feedback: 'Isso! ときどき (às vezes) + よる (à noite) + へやで (no quarto) + えいがをみます (vejo um filme).',
+                feedback: 'Isso! ときどき (às vezes) + あさ (de manhã) + こうえんへいきます (vou ao parque).',
               },
               {
                 id: 'opt-asa-heya',
-                label: 'いつもあさへやでえいがをみます',
-                jp: 'いつも あさ へや で えいが を みます',
-                romaji: 'itsumo asa heya de eiga o mimasu',
+                label: 'いつもよるこうえんへいきます',
+                jp: 'いつも よる こうえん へ いきます',
+                romaji: 'itsumo yoru kouen e ikimasu',
                 isCorrect: false,
-                feedback: 'Essa frase diz "sempre vejo um filme no quarto de manhã" — frequência e parte do dia trocadas!',
+                feedback: 'Essa frase diz "sempre vou ao parque à noite" — frequência e parte do dia trocadas!',
               },
               {
                 id: 'opt-yoru-nemasu',
-                label: 'ときどきよるへやでねます',
-                jp: 'ときどき よる へや で ねます',
-                romaji: 'tokidoki yoru heya de nemasu',
+                label: 'ときどきあさへやでねます',
+                jp: 'ときどき あさ へや で ねます',
+                romaji: 'tokidoki asa heya de nemasu',
                 isCorrect: false,
-                feedback: 'ねます é "durmo" — essa frase é "às vezes durmo no quarto à noite". Filme se vê com みます.',
+                feedback: 'ねます é "durmo": essa frase é "às vezes durmo no quarto de manhã". Para ir ao parque: こうえんへいきます.',
               },
             ],
-            explanation: 'Frequência e parte do dia abrem a frase; o lugar leva で e o objeto leva を. Você já monta frases de rotina completas!',
+            explanation: 'Frequência e parte do dia abrem a frase; o destino leva へ e o verbo fecha. Você já monta frases de rotina completas!',
           },
         },
       ],
@@ -212,7 +219,7 @@ export const MODULE_10: Module = {
       order: 2,
       title: 'Vamos? Convites com 〜ませんか・〜ましょう',
       subtitle: 'Convide com educação e aceite com entusiasmo',
-      estimatedMinutes: 11,
+      estimatedMinutes: 12,
       xpReward: 130,
       unlockedKanaIds: [],
       unlockedVocabIds: ['v-issho', 'v-raishuu', 'v-ikimashou', 'v-tabemashou'],
@@ -225,13 +232,7 @@ export const MODULE_10: Module = {
           paragraphs: [
             'Você já conhece a negação 〜ません (não faço) e a pergunta か. Juntando os dois, nasce o convite mais educado do japonês: [verbo-ませんか] = "você não quer...? / que tal...?". いきます→いきませんか (ikimasen ka = você não quer ir?), たべます→たべませんか (tabemasen ka), みます→みませんか (mimasen ka). Não é uma negação de verdade: é um jeito gentil de convidar, deixando a porta aberta para a pessoa recusar.',
             'A palavra que completa o convite é いっしょに (issho ni = juntos/comigo): しゅうまつ、いっしょにこうえんへいきませんか？ (Shuumatsu, issho ni kouen e ikimasen ka? = No fim de semana, você não quer ir ao parque comigo?) — reciclando o しゅうまつ e o こうえん que você já conhece.',
-            'E para aceitar ou propor com entusiasmo, troque o ます por ましょう: いきましょう (ikimashou = vamos!), たべましょう (tabemashou = vamos comer!). A resposta clássica ao convite: いいですね！いきましょう！ (Ii desu ne! Ikimashou! = Que bom! Vamos!) — com o いい e o ね que você já sabe.',
-            'Para planejar mais longe, らいしゅう (raishuu = semana que vem): らいしゅう、えいがをみませんか？ (Raishuu, eiga o mimasen ka? = Semana que vem, você não quer ver um filme?) Resumo da dupla: 〜ませんか convida com gentileza, 〜ましょう topa e propõe.',
           ],
-          tipBox: {
-            title: 'ませんか convida, ましょう topa',
-            text: 'いきませんか？ (Ikimasen ka?) pergunta com educação: "você não quer ir?". いきましょう！ (Ikimashou!) responde com energia: "vamos!". Convite e aceite, duas trocas de final de verbo.',
-          },
           examples: [
             {
               jp: 'しゅうまつ、いっしょに こうえん へ いきませんか？',
@@ -244,11 +245,6 @@ export const MODULE_10: Module = {
               romaji: 'Raishuu, eiga o mimasen ka?',
               pt: 'Semana que vem, você não quer ver um filme?',
             },
-            {
-              jp: 'いいですね！すし を たべましょう！',
-              romaji: 'Ii desu ne! Sushi o tabemashou!',
-              pt: 'Que bom! Vamos comer sushi!',
-            },
           ],
         },
         {
@@ -259,40 +255,61 @@ export const MODULE_10: Module = {
           vocabIds: ['v-issho', 'v-raishuu', 'v-ikimashou', 'v-tabemashou'],
         },
         {
+          id: 'm10-l2-s1-parte2',
+          type: 'theory',
+          title: 'Continuando: O Convite Educado: 〜ませんか',
+          subtitle: 'Segunda parte, depois de conhecer as palavras da lição',
+          paragraphs: [
+            'E para aceitar ou propor com entusiasmo, troque o ます por ましょう: いきましょう (ikimashou = vamos!), たべましょう (tabemashou = vamos comer!). A resposta clássica ao convite: いいですね！いきましょう！ (Ii desu ne! Ikimashou! = Que bom! Vamos!) — com o いい e o ね que você já sabe.',
+            'Para planejar mais longe, らいしゅう (raishuu = semana que vem): らいしゅう、えいがをみませんか？ (Raishuu, eiga o mimasen ka? = Semana que vem, você não quer ver um filme?) Resumo da dupla: 〜ませんか convida com gentileza, 〜ましょう topa e propõe.',
+          ],
+          tipBox: {
+            title: 'ませんか convida, ましょう topa',
+            text: 'いきませんか？ (Ikimasen ka?) pergunta com educação: "você não quer ir?". いきましょう！ (Ikimashou!) responde com energia: "vamos!". Convite e aceite, duas trocas de final de verbo.',
+          },
+          examples: [
+            {
+              jp: 'いいですね！すし を たべましょう！',
+              romaji: 'Ii desu ne! Sushi o tabemashou!',
+              pt: 'Que bom! Vamos comer sushi!',
+            },
+          ],
+        },
+        {
           id: 'm10-l2-s3',
           type: 'exercise',
           title: 'Transformando em Convite',
           exercise: {
             id: 'ex-m10-l2-1',
             type: 'multiple-choice',
-            prompt: 'Como transformar たべます (tabemasu = comer) num convite educado, "você não quer comer?"?',
+            prompt: 'Como transformar のみます (nomimasu = beber) num convite educado, "você não quer beber?"?',
             highlightJp: 'たべませんか？',
             highlightRomaji: 'Tabemasen ka?',
             audioText: 'たべませんか',
             options: [
               {
                 id: 'opt-tabemasen-ka',
-                label: 'たべませんか？ (Tabemasen ka?)',
-                jp: 'たべませんか',
-                romaji: 'tabemasen ka',
+                label: 'のみませんか？',
+                jp: 'のみませんか',
+                romaji: 'nomimasen ka',
                 isCorrect: true,
-                feedback: 'Isso! ます → ませんか: たべませんか é o convite gentil, "você não quer comer?".',
+                feedback: 'Isso! ます → ませんか: のみませんか é o convite gentil, "você não quer beber?".',
               },
               {
                 id: 'opt-tabemasen',
-                label: 'たべません (Tabemasen)',
-                jp: 'たべません',
-                romaji: 'tabemasen',
+                label: 'のみません',
+                jp: 'のみません',
+                romaji: 'nomimasen',
                 isCorrect: false,
-                feedback: 'Sem o か, たべません é só a negação: "não como". O か é quem transforma em convite!',
+                feedback: 'Sem o か, のみません é só a negação: "não bebo". O か é quem transforma em convite!',
               },
               {
                 id: 'opt-tabemashou',
-                label: 'たべましょう！ (Tabemashou!)',
-                jp: 'たべましょう',
-                romaji: 'tabemashou',
+                label: 'のみましょう！',
+                jp: 'のみましょう',
+                romaji: 'nomimashou',
                 isCorrect: false,
-                feedback: 'たべましょう é "vamos comer!" — ótimo para propor/topar, mas o convite educado é たべませんか？',
+                feedback: 'のみましょう é "vamos beber!" — ótimo para propor/topar, mas o convite educado é のみませんか？',
               },
             ],
             explanation: '〜ませんか convida com gentileza; 〜ましょう propõe e aceita com entusiasmo. Não confunda os dois!',
@@ -311,7 +328,7 @@ export const MODULE_10: Module = {
             options: [
               {
                 id: 'opt-filme-semana-que-vem',
-                label: 'Ver um filme juntos semana que vem (らいしゅう・いっしょに・えいが)',
+                label: 'Ver um filme juntos semana que vem',
                 jp: 'らいしゅう いっしょに えいが を みませんか',
                 romaji: 'raishuu issho ni eiga o mimasen ka',
                 isCorrect: true,
@@ -319,7 +336,7 @@ export const MODULE_10: Module = {
               },
               {
                 id: 'opt-parque-fim-de-semana',
-                label: 'Ir ao parque no fim de semana (しゅうまつ・こうえん)',
+                label: 'Ir ao parque no fim de semana',
                 jp: 'しゅうまつ こうえん へ いきませんか',
                 romaji: 'shuumatsu kouen e ikimasen ka',
                 isCorrect: false,
@@ -327,7 +344,7 @@ export const MODULE_10: Module = {
               },
               {
                 id: 'opt-sushi-juntos',
-                label: 'Comer sushi juntos (いっしょにすしをたべませんか)',
+                label: 'Comer sushi juntos',
                 jp: 'いっしょに すし を たべませんか',
                 romaji: 'issho ni sushi o tabemasen ka',
                 isCorrect: false,
@@ -340,24 +357,24 @@ export const MODULE_10: Module = {
         {
           id: 'm10-l2-s5',
           type: 'exercise',
-          title: 'Construtor: Vamos ao Parque Juntos?',
+          title: 'Construtor: Sushi Amanhã Juntos?',
           exercise: {
             id: 'ex-m10-l2-3',
             type: 'block-builder',
-            promptPt: 'No fim de semana, você não quer ir ao parque comigo?',
-            contextTip: 'Monte o convite: [fim de semana] + [juntos] + [parque + へ] + [você não quer ir?]:',
+            promptPt: 'Amanhã, você não quer comer sushi comigo?',
+            contextTip: 'Monte o convite: [amanhã] + [juntos] + [sushi + を] + [você não quer comer?]:',
             availableBlocks: [
-              { id: 'b-ikimasen-ka', jp: 'いきませんか？', romaji: 'ikimasen ka?', ptHint: 'você não quer ir?' },
-              { id: 'b-shuumatsu', jp: 'しゅうまつ、', romaji: 'shuumatsu,', ptHint: 'no fim de semana' },
-              { id: 'b-kouen-e', jp: 'こうえん へ', romaji: 'kouen e', ptHint: 'ao parque' },
+              { id: 'b-ikimasen-ka', jp: 'たべませんか？', romaji: 'tabemasen ka?', ptHint: 'você não quer comer?' },
+              { id: 'b-shuumatsu', jp: 'あした、', romaji: 'ashita,', ptHint: 'amanhã' },
+              { id: 'b-kouen-e', jp: 'すし を', romaji: 'sushi o', ptHint: 'sushi (objeto)' },
               { id: 'b-issho-ni', jp: 'いっしょに', romaji: 'issho ni', ptHint: 'juntos / comigo' },
-              { id: 'b-ikimashou', jp: 'いきましょう！', romaji: 'ikimashou!', ptHint: 'vamos!' },
+              { id: 'b-ikimashou', jp: 'たべましょう！', romaji: 'tabemashou!', ptHint: 'vamos comer!' },
             ],
             correctOrderIds: ['b-shuumatsu', 'b-issho-ni', 'b-kouen-e', 'b-ikimasen-ka'],
-            fullJp: 'しゅうまつ、いっしょに こうえん へ いきませんか？',
-            fullRomaji: 'Shuumatsu, issho ni kouen e ikimasen ka?',
+            fullJp: 'あした、いっしょに すし を たべませんか？',
+            fullRomaji: 'Ashita, issho ni sushi o tabemasen ka?',
             explanation:
-              'Convite completo e educado! Note que いきましょう (vamos!) seria a resposta de quem topa, não a pergunta.',
+              'Convite completo e educado! Note que たべましょう (vamos comer!) seria a resposta de quem topa, não a pergunta.',
           },
         },
         {
@@ -368,13 +385,10 @@ export const MODULE_10: Module = {
             id: 'ex-m10-l2-4',
             type: 'multiple-choice',
             prompt: 'A Yumi convidou: すしをたべませんか？ (Você não quer comer sushi?) Como aceitar com entusiasmo?',
-            highlightJp: 'いいですね！たべましょう！',
-            highlightRomaji: 'Ii desu ne! Tabemashou!',
-            audioText: 'いいですねたべましょう',
             options: [
               {
                 id: 'opt-tabemashou',
-                label: 'いいですね！たべましょう！ (Que bom! Vamos comer!)',
+                label: 'いいですね！たべましょう！',
                 jp: 'いいですね たべましょう',
                 romaji: 'ii desu ne tabemashou',
                 isCorrect: true,
@@ -382,7 +396,7 @@ export const MODULE_10: Module = {
               },
               {
                 id: 'opt-tabemasen',
-                label: 'たべません (Não como)',
+                label: 'たべません',
                 jp: 'たべません',
                 romaji: 'tabemasen',
                 isCorrect: false,
@@ -390,7 +404,7 @@ export const MODULE_10: Module = {
               },
               {
                 id: 'opt-tabemasen-ka',
-                label: 'たべませんか？ (Você não quer comer?)',
+                label: 'たべませんか？',
                 jp: 'たべませんか',
                 romaji: 'tabemasen ka',
                 isCorrect: false,
@@ -408,7 +422,7 @@ export const MODULE_10: Module = {
       order: 3,
       title: 'Como Está o Tempo? てんき・あめ・Estações',
       subtitle: 'Chuva, neve, calor, frio e as quatro estações',
-      estimatedMinutes: 12,
+      estimatedMinutes: 13,
       xpReward: 140,
       unlockedKanaIds: [],
       unlockedVocabIds: ['v-tenki', 'v-ame', 'v-yuki', 'v-atsui', 'v-samui', 'v-haru', 'v-natsu', 'v-aki', 'v-fuyu'],
@@ -421,12 +435,7 @@ export const MODULE_10: Module = {
           paragraphs: [
             'O tempo em japonês é てんき (tenki). Para dizer como ele está, use a estrutura que você já domina: きょうはあめです (Kyou wa ame desu = Hoje está chovendo / hoje é chuva), com あめ (ame = chuva). E quando esfria de verdade: きょうはゆきです (Kyou wa yuki desu = Hoje está nevando), com ゆき (yuki = neve).',
             'Para a sensação no corpo, dois adjetivos novos: あつい (atsui = quente/calor) e さむい (samui = frio). Eles funcionam como os adjetivos que você já conhece: きょうはあついです (Kyou wa atsui desu = Hoje está quente), きょうはさむいです (Kyou wa samui desu = Hoje está frio).',
-            'As quatro estações: はる (haru = primavera), なつ (natsu = verão), あき (aki = outono) e ふゆ (fuyu = inverno). Com elas, a mesma estrutura vira descrição do ano inteiro: なつはあついです (Natsu wa atsui desu = O verão é quente), ふゆはさむいです (Fuyu wa samui desu = O inverno é frio). E com o 〜がすき que você já sabe, você declara sua favorita: わたしははるがすきです (Watashi wa haru ga suki desu = Eu gosto da primavera).',
           ],
-          tipBox: {
-            title: 'Cuidado: あめ também é doce!',
-            text: 'あめ (ame) significa chuva — mas, com outra entonação, também é "bala/doce". O contexto salva: きょうはあめです só pode ser chuva. Ninguém diz "hoje é bala"!',
-          },
           examples: [
             {
               jp: 'きょう は あめ です。',
@@ -439,11 +448,6 @@ export const MODULE_10: Module = {
               romaji: 'Natsu wa atsui desu. Fuyu wa samui desu.',
               pt: 'O verão é quente. O inverno é frio.',
             },
-            {
-              jp: 'わたし は はる が すきです。',
-              romaji: 'Watashi wa haru ga suki desu.',
-              pt: 'Eu gosto da primavera.',
-            },
           ],
         },
         {
@@ -454,6 +458,26 @@ export const MODULE_10: Module = {
           vocabIds: ['v-tenki', 'v-ame', 'v-yuki', 'v-atsui', 'v-samui', 'v-haru', 'v-natsu', 'v-aki', 'v-fuyu'],
         },
         {
+          id: 'm10-l3-s1-parte2',
+          type: 'theory',
+          title: 'Continuando: Falando do Tempo: てんき・あめ・ゆき',
+          subtitle: 'Segunda parte, depois de conhecer as palavras da lição',
+          paragraphs: [
+            'As quatro estações: はる (haru = primavera), なつ (natsu = verão), あき (aki = outono) e ふゆ (fuyu = inverno). Com elas, a mesma estrutura vira descrição do ano inteiro: なつはあついです (Natsu wa atsui desu = O verão é quente), ふゆはさむいです (Fuyu wa samui desu = O inverno é frio). E com o 〜がすき que você já sabe, você declara sua favorita: わたしははるがすきです (Watashi wa haru ga suki desu = Eu gosto da primavera).',
+          ],
+          tipBox: {
+            title: 'Cuidado: あめ também é doce!',
+            text: 'あめ (ame) significa chuva — mas, com outra entonação, também é "bala/doce". O contexto salva: きょうはあめです só pode ser chuva. Ninguém diz "hoje é bala"!',
+          },
+          examples: [
+            {
+              jp: 'わたし は はる が すきです。',
+              romaji: 'Watashi wa haru ga suki desu.',
+              pt: 'Eu gosto da primavera.',
+            },
+          ],
+        },
+        {
           id: 'm10-l3-s3',
           type: 'exercise',
           title: 'Qual é a Estação?',
@@ -461,13 +485,10 @@ export const MODULE_10: Module = {
             id: 'ex-m10-l3-1',
             type: 'multiple-choice',
             prompt: 'Qual palavra significa "inverno", a estação da neve (ゆき)?',
-            highlightJp: 'ふゆ',
-            highlightRomaji: 'fuyu',
-            audioText: 'ふゆ',
             options: [
               {
                 id: 'opt-fuyu',
-                label: 'ふゆ (fuyu)',
+                label: 'ふゆ',
                 jp: 'ふゆ',
                 romaji: 'fuyu',
                 isCorrect: true,
@@ -475,7 +496,7 @@ export const MODULE_10: Module = {
               },
               {
                 id: 'opt-natsu',
-                label: 'なつ (natsu)',
+                label: 'なつ',
                 jp: 'なつ',
                 romaji: 'natsu',
                 isCorrect: false,
@@ -483,7 +504,7 @@ export const MODULE_10: Module = {
               },
               {
                 id: 'opt-aki',
-                label: 'あき (aki)',
+                label: 'あき',
                 jp: 'あき',
                 romaji: 'aki',
                 isCorrect: false,
@@ -506,7 +527,7 @@ export const MODULE_10: Module = {
             options: [
               {
                 id: 'opt-ame',
-                label: 'Amanhã vai chover (あしたはあめです)',
+                label: 'Amanhã vai chover',
                 jp: 'あした は あめ です',
                 romaji: 'ashita wa ame desu',
                 isCorrect: true,
@@ -514,7 +535,7 @@ export const MODULE_10: Module = {
               },
               {
                 id: 'opt-yuki',
-                label: 'Amanhã vai nevar (あしたはゆきです)',
+                label: 'Amanhã vai nevar',
                 jp: 'あした は ゆき です',
                 romaji: 'ashita wa yuki desu',
                 isCorrect: false,
@@ -522,7 +543,7 @@ export const MODULE_10: Module = {
               },
               {
                 id: 'opt-atsui',
-                label: 'Amanhã vai fazer calor (あしたはあついです)',
+                label: 'Amanhã vai fazer calor',
                 jp: 'あした は あついです',
                 romaji: 'ashita wa atsui desu',
                 isCorrect: false,
@@ -558,7 +579,7 @@ export const MODULE_10: Module = {
         {
           id: 'm10-l3-s6',
           type: 'exercise',
-          title: 'Verão Quente, Inverno Frio',
+          title: 'Verão Quente, Inverno de Neve',
           exercise: {
             id: 'ex-m10-l3-4',
             type: 'multiple-choice',
@@ -569,30 +590,30 @@ export const MODULE_10: Module = {
             options: [
               {
                 id: 'opt-natsu-atsui',
-                label: 'なつはあついです。ふゆはさむいです。 (Verão quente, inverno frio)',
-                jp: 'なつ は あついです ふゆ は さむいです',
-                romaji: 'natsu wa atsui desu fuyu wa samui desu',
+                label: 'なつはあついです。ふゆはゆきです。',
+                jp: 'なつ は あついです ふゆ は ゆきです',
+                romaji: 'natsu wa atsui desu fuyu wa yuki desu',
                 isCorrect: true,
-                feedback: 'Isso! なつ (verão) com あつい (quente) e ふゆ (inverno) com さむい (frio).',
+                feedback: 'Isso! なつ (verão) com あつい (quente) e ふゆ (inverno) com ゆき (neve).',
               },
               {
                 id: 'opt-natsu-samui',
-                label: 'なつはさむいです。ふゆはあついです。 (Verão frio, inverno quente)',
-                jp: 'なつ は さむいです ふゆ は あついです',
-                romaji: 'natsu wa samui desu fuyu wa atsui desu',
+                label: 'なつはゆきです。ふゆはあついです。',
+                jp: 'なつ は ゆきです ふゆ は あついです',
+                romaji: 'natsu wa yuki desu fuyu wa atsui desu',
                 isCorrect: false,
-                feedback: 'Adjetivos trocados! あつい (quente) combina com なつ (verão); さむい (frio), com ふゆ (inverno).',
+                feedback: 'Trocado! あつい (quente) combina com なつ (verão); ゆき (neve), com ふゆ (inverno).',
               },
               {
                 id: 'opt-haru-yuki',
-                label: 'はるはゆきです。あきはあめです。 (Primavera é neve, outono é chuva)',
+                label: 'はるはゆきです。あきはあめです。',
                 jp: 'はる は ゆき です あき は あめ です',
                 romaji: 'haru wa yuki desu aki wa ame desu',
                 isCorrect: false,
-                feedback: 'ゆき (neve) é cara do ふゆ (inverno), não da はる (primavera). E a frase certa usa あつい/さむい.',
+                feedback: 'ゆき (neve) é cara do ふゆ (inverno), não da はる (primavera).',
               },
             ],
-            explanation: 'なつはあついです (verão quente), ふゆはさむいです (inverno frio). Você já fala do tempo o ano inteiro!',
+            explanation: 'なつはあついです (verão quente), ふゆはゆきです (inverno de neve) e ふゆはさむいです (inverno frio). Você já fala do tempo o ano inteiro!',
           },
         },
       ],
@@ -602,7 +623,7 @@ export const MODULE_10: Module = {
     id: 'diag-mod-10',
     title: 'Planos de Fim de Semana com a Yumi',
     settingDescription:
-      'A Yumi quer combinar um programa no fim de semana. Considere o clima e a sua rotina (você dorme às onze todo dia) antes de topar!',
+      'Depois do almoço de sushi, a Yumi quer combinar o próximo fim de semana. Considere o clima e a sua rotina (você sempre dorme às onze) antes de topar!',
     exchanges: [
       {
         id: 'd10-e1',
@@ -628,6 +649,14 @@ export const MODULE_10: Module = {
             pt: 'Eu não vou.',
             isCorrect: false,
             feedback: 'Gramaticalmente certo, mas você recusou o passeio! Para topar: いいですね！いきましょう！',
+          },
+          {
+            id: 'd10-e1-c3',
+            jp: 'いいですね！みましょう！',
+            romaji: 'Ii desu ne! Mimashou!',
+            pt: 'Que bom! Vamos ver!',
+            isCorrect: false,
+            feedback: 'みましょう é "vamos ver" — para o parque, o verbo é ir: いきましょう！',
           },
         ],
       },
@@ -656,6 +685,14 @@ export const MODULE_10: Module = {
             isCorrect: false,
             feedback: 'Parque com chuva e frio? A Yumi avisou: しゅうまつはあめです。 Melhor um filme!',
           },
+          {
+            id: 'd10-e2-c3',
+            jp: 'こうえんはさむいですね。',
+            romaji: 'Kouen wa samui desu ne.',
+            pt: 'O parque está frio, né.',
+            isCorrect: false,
+            feedback: 'Só comentar o frio não resolve o programa. Sugira o filme: えいがをみませんか？',
+          },
         ],
       },
       {
@@ -682,6 +719,14 @@ export const MODULE_10: Module = {
             pt: 'Vamos ver às onze da noite!',
             isCorrect: false,
             feedback: 'Às onze é a sua hora de dormir (まいにちじゅういちじにねます)! Proponha くじ (nove) e proteja sua rotina.',
+          },
+          {
+            id: 'd10-e3-c3',
+            jp: 'あさ、くじにみましょう！',
+            romaji: 'Asa, kuji ni mimashou!',
+            pt: 'Vamos ver às nove da manhã!',
+            isCorrect: false,
+            feedback: 'Nove da manhã é cedo para cinema! O plano era à noite: よる、くじにみましょう！',
           },
         ],
       },

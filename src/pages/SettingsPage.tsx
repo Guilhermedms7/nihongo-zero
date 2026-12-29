@@ -126,7 +126,7 @@ export const SettingsPage: React.FC = () => {
                 Exibição de Romaji
               </p>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                No modo inteligente, palavras formadas apenas por Kanas já dominados ocultam o Romaji automaticamente para treinar sua leitura real.
+                No modo inteligente (padrão), o Romaji some conforme você domina os kana — incluindo aspinhas, bolinha, combinações e o っ pequeno. No modo Nunca, nenhum Romaji automático aparece em exercícios, diálogos, flashcards e kanji (só ao clicar em &ldquo;ver romaji&rdquo; onde houver); os textos de teoria podem citar Romaji entre parênteses como parte da explicação.
               </p>
             </div>
           </div>
@@ -153,6 +153,17 @@ export const SettingsPage: React.FC = () => {
               }`}
             >
               Inteligente
+            </button>
+            <button
+              type="button"
+              onClick={() => setRomajiMode('never')}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold ${
+                progress.romajiMode === 'never'
+                  ? 'bg-white dark:bg-slate-900 text-emerald-600 shadow-sm'
+                  : 'text-slate-600 dark:text-slate-400'
+              }`}
+            >
+              Nunca
             </button>
           </div>
         </div>

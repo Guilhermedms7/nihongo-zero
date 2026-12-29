@@ -16,7 +16,7 @@ export const MODULE_13: Module = {
       order: 1,
       title: 'Números Grandes: ひゃく・せん・まん',
       subtitle: 'Dezenas, centenas, milhares e o まん dos dez mil',
-      estimatedMinutes: 10,
+      estimatedMinutes: 12,
       xpReward: 130,
       unlockedKanaIds: [],
       unlockedVocabIds: ['v-hyaku', 'v-sen', 'v-man', 'v-juuichi'],
@@ -29,13 +29,7 @@ export const MODULE_13: Module = {
           paragraphs: [
             'Primeiro, oficializando um velho conhecido: じゅういち (juuichi = 11), o "dez-um" que você já viu de passagem. A lógica continua: じゅうに (juuni = 12), にじゅう (nijuu = 20, "dois-dez"), さんじゅう (sanjuu = 30), よんじゅう (yonjuu = 40), ごじゅう (gojuu = 50), ろくじゅう (rokujuu = 60), ななじゅう (nanajuu = 70), はちじゅう (hachijuu = 80) e きゅうじゅう (kyuujuu = 90). E para montar: にじゅうご (nijuugo = 25) é só colar a unidade no fim!',
             'Agora as centenas, com a palavra nova ひゃく (hyaku = cem): にひゃく (nihyaku = 200), よんひゃく (yonhyaku = 400), ごひゃく (gohyaku = 500), ななひゃく (nanahyaku = 700) e きゅうひゃく (kyuuhyaku = 900). Repare que o 100 é só ひゃく, sem いち na frente. E três centenas mudam de som, decore o trio: さんびゃく (sanbyaku = 300), ろっぴゃく (roppyaku = 600) e はっぴゃく (happyaku = 800). Montando: にひゃくごじゅう (nihyaku gojuu = 250) e ひゃくにじゅう (hyaku nijuu = 120).',
-            'Os milhares usam せん (sen = mil), também sem いち na frente: にせん (nisen = 2.000), よんせん (yonsen = 4.000), ごせん (gosen = 5.000), ろくせん (rokusen = 6.000), ななせん (nanasen = 7.000) e きゅうせん (kyuusen = 9.000). Aqui duas leituras mudam: さんぜん (sanzen = 3.000) e はっせん (hassen = 8.000). Montando: せんごひゃく (sen gohyaku = 1.500) e にせんはっぴゃく (nisen happyaku = 2.800) — sempre da casa maior para a menor.',
-            'Por fim, o salto japonês: まん (man = dez mil). Aqui o いち volta: いちまん (ichiman = 10.000), にまん (niman = 20.000), ごまん (goman = 50.000), じゅうまん (juuman = 100.000). O Japão agrupa os números de 4 em 4 casas, então 35.000 se lê さんまんごせん (sanman gosen): três "dez-mil" mais cinco mil. Na próxima lição, esses números viram preços de verdade!',
           ],
-          tipBox: {
-            title: 'As mudanças sonoras para decorar',
-            text: 'Centenas: さんびゃく (300), ろっぴゃく (600), はっぴゃく (800). Milhares: さんぜん (3.000), はっせん (8.000). E lembre: ひゃく (100) e せん (1.000) vão sem いち, mas いちまん (10.000) leva いち!',
-          },
           examples: [
             {
               jp: 'にひゃく ごじゅう',
@@ -48,11 +42,6 @@ export const MODULE_13: Module = {
               romaji: 'sen gohyaku',
               pt: '1.500 — mil e quinhentos',
             },
-            {
-              jp: 'さんまん ごせん',
-              romaji: 'sanman gosen',
-              pt: '35.000 — trinta e cinco mil (3 × 10.000 + 5.000)',
-            },
           ],
         },
         {
@@ -63,6 +52,27 @@ export const MODULE_13: Module = {
           vocabIds: ['v-hyaku', 'v-sen', 'v-man', 'v-juuichi'],
         },
         {
+          id: 'm13-l1-s1-parte2',
+          type: 'theory',
+          title: 'Continuando: Contando Alto: Dezenas, Centenas e Milhares',
+          subtitle: 'Segunda parte, depois de conhecer as palavras da lição',
+          paragraphs: [
+            'Os milhares usam せん (sen = mil), também sem いち na frente: にせん (nisen = 2.000), よんせん (yonsen = 4.000), ごせん (gosen = 5.000), ろくせん (rokusen = 6.000), ななせん (nanasen = 7.000) e きゅうせん (kyuusen = 9.000). Aqui duas leituras mudam: さんぜん (sanzen = 3.000) e はっせん (hassen = 8.000). Montando: せんごひゃく (sen gohyaku = 1.500) e にせんはっぴゃく (nisen happyaku = 2.800) — sempre da casa maior para a menor.',
+            'Por fim, o salto japonês: まん (man = dez mil). Aqui o いち volta: いちまん (ichiman = 10.000), にまん (niman = 20.000), ごまん (goman = 50.000), じゅうまん (juuman = 100.000). O Japão agrupa os números de 4 em 4 casas, então 35.000 se lê さんまんごせん (sanman gosen): três "dez-mil" mais cinco mil. Na próxima lição, esses números viram preços de verdade!',
+          ],
+          tipBox: {
+            title: 'As mudanças sonoras para decorar',
+            text: 'Centenas: さんびゃく (300), ろっぴゃく (600), はっぴゃく (800). Milhares: さんぜん (3.000), はっせん (8.000). E lembre: ひゃく (100) e せん (1.000) vão sem いち, mas いちまん (10.000) leva いち!',
+          },
+          examples: [
+            {
+              jp: 'さんまん ごせん',
+              romaji: 'sanman gosen',
+              pt: '35.000 — trinta e cinco mil (3 × 10.000 + 5.000)',
+            },
+          ],
+        },
+        {
           id: 'm13-l1-s3',
           type: 'exercise',
           title: 'Como se Lê 300?',
@@ -70,13 +80,10 @@ export const MODULE_13: Module = {
             id: 'ex-m13-l1-1',
             type: 'multiple-choice',
             prompt: 'Qual é a leitura correta do número 300?',
-            highlightJp: 'さんびゃく',
-            highlightRomaji: 'sanbyaku',
-            audioText: 'さんびゃく',
             options: [
               {
                 id: 'opt-sanbyaku',
-                label: 'さんびゃく (sanbyaku)',
+                label: 'さんびゃく',
                 jp: 'さんびゃく',
                 romaji: 'sanbyaku',
                 isCorrect: true,
@@ -84,7 +91,7 @@ export const MODULE_13: Module = {
               },
               {
                 id: 'opt-sanhyaku',
-                label: 'さんひゃく (sanhyaku)',
+                label: 'さんひゃく',
                 jp: 'さんひゃく',
                 romaji: 'sanhyaku',
                 isCorrect: false,
@@ -92,7 +99,7 @@ export const MODULE_13: Module = {
               },
               {
                 id: 'opt-sanjuu',
-                label: 'さんじゅう (sanjuu)',
+                label: 'さんじゅう',
                 jp: 'さんじゅう',
                 romaji: 'sanjuu',
                 isCorrect: false,
@@ -115,7 +122,7 @@ export const MODULE_13: Module = {
             options: [
               {
                 id: 'opt-2800',
-                label: '2.800 (にせんはっぴゃく)',
+                label: '2.800',
                 jp: 'にせん はっぴゃく',
                 romaji: 'nisen happyaku',
                 isCorrect: true,
@@ -123,7 +130,7 @@ export const MODULE_13: Module = {
               },
               {
                 id: 'opt-280',
-                label: '280 (にひゃくはちじゅう)',
+                label: '280',
                 jp: 'にひゃく はちじゅう',
                 romaji: 'nihyaku hachijuu',
                 isCorrect: false,
@@ -131,7 +138,7 @@ export const MODULE_13: Module = {
               },
               {
                 id: 'opt-8200',
-                label: '8.200 (はっせんにひゃく)',
+                label: '8.200',
                 jp: 'はっせん にひゃく',
                 romaji: 'hassen nihyaku',
                 isCorrect: false,
@@ -144,23 +151,23 @@ export const MODULE_13: Module = {
         {
           id: 'm13-l1-s5',
           type: 'exercise',
-          title: 'Construtor: Monte o 250',
+          title: 'Construtor: Monte o 350',
           exercise: {
             id: 'ex-m13-l1-3',
             type: 'block-builder',
-            promptPt: '250 (duzentos e cinquenta)',
-            contextTip: 'Centenas primeiro, dezenas depois: [200] + [50]:',
+            promptPt: '350 (trezentos e cinquenta)',
+            contextTip: 'Centenas primeiro, dezenas depois: [300] + [50]:',
             availableBlocks: [
               { id: 'b-gojuu', jp: 'ごじゅう', romaji: 'gojuu', ptHint: '50' },
-              { id: 'b-nihyaku', jp: 'にひゃく', romaji: 'nihyaku', ptHint: '200' },
-              { id: 'b-gohyaku', jp: 'ごひゃく', romaji: 'gohyaku', ptHint: '500' },
+              { id: 'b-nihyaku', jp: 'さんびゃく', romaji: 'sanbyaku', ptHint: '300' },
+              { id: 'b-gohyaku', jp: 'にひゃく', romaji: 'nihyaku', ptHint: '200' },
               { id: 'b-nijuu', jp: 'にじゅう', romaji: 'nijuu', ptHint: '20' },
             ],
             correctOrderIds: ['b-nihyaku', 'b-gojuu'],
-            fullJp: 'にひゃく ごじゅう',
-            fullRomaji: 'nihyaku gojuu',
+            fullJp: 'さんびゃく ごじゅう',
+            fullRomaji: 'sanbyaku gojuu',
             explanation:
-              'にひゃく (200) + ごじゅう (50) = 250. Troque as casas e você lê qualquer número até 9.999!',
+              'さんびゃく (300) + ごじゅう (50) = 350 — com o びゃく sonorizado da centena 3. Troque as casas e você lê qualquer número até 9.999!',
           },
         },
         {
@@ -177,7 +184,7 @@ export const MODULE_13: Module = {
             options: [
               {
                 id: 'opt-50000',
-                label: '50.000 (cinquenta mil)',
+                label: '50.000',
                 jp: 'ごまん',
                 romaji: 'goman',
                 isCorrect: true,
@@ -185,7 +192,7 @@ export const MODULE_13: Module = {
               },
               {
                 id: 'opt-5000',
-                label: '5.000 (cinco mil)',
+                label: '5.000',
                 jp: 'ごせん',
                 romaji: 'gosen',
                 isCorrect: false,
@@ -193,7 +200,7 @@ export const MODULE_13: Module = {
               },
               {
                 id: 'opt-500',
-                label: '500 (quinhentos)',
+                label: '500',
                 jp: 'ごひゃく',
                 romaji: 'gohyaku',
                 isCorrect: false,
@@ -211,7 +218,7 @@ export const MODULE_13: Module = {
       order: 2,
       title: 'Preços em Ienes: 〜えんです',
       subtitle: 'Quanto custa, qual é o total e como você vai pagar',
-      estimatedMinutes: 11,
+      estimatedMinutes: 12,
       xpReward: 140,
       unlockedKanaIds: [],
       unlockedVocabIds: ['v-en', 'v-okane', 'v-zenbu', 'v-otsuri', 'v-kaado', 'v-genkin'],
@@ -224,13 +231,7 @@ export const MODULE_13: Module = {
           paragraphs: [
             'A moeda do Japão é o えん (en = iene). Para dizer um preço, cole o えん logo depois do número: [coisa] は [valor] えんです. シャツはにせんごひゃくえんです (Shatsu wa nisen gohyaku en desu = A camisa custa 2.500 ienes). コーヒーはさんびゃくえんです (Koohii wa sanbyaku en desu = O café custa 300 ienes). E a pergunta que você já conhece, これはいくらですか？ (Kore wa ikura desu ka? = Quanto custa isto?), finalmente ganha respostas completas: すしはせんごひゃくえんです (Sushi wa sen gohyaku en desu = O sushi custa 1.500 ienes).',
             'Dinheiro em geral é おかね (okane): おかねがあります (Okane ga arimasu = Tenho dinheiro, literalmente "existe dinheiro"). E quando você compra mais de uma coisa, o total se anuncia com ぜんぶで (zenbu de = no total, tudo junto; ぜんぶ sozinho é "tudo"): シャツをふたつください (Shatsu o futatsu kudasai = Duas camisas, por favor) — ぜんぶでごせんえんです (Zenbu de gosen en desu = No total, são 5.000 ienes).',
-            'Na hora de pagar, duas opções: カード (kaado = cartão, em katakana) e げんきん (genkin = dinheiro vivo, espécie). O で de meio que você conhece do "vou de trem" (でんしゃでいきます) funciona aqui também, na fórmula [meio] でいいですか？ = "pode ser com...?": カードでいいですか？ (Kaado de ii desu ka? = Pode ser no cartão?) げんきんでいいですか？ (Genkin de ii desu ka? = Pode ser em dinheiro vivo?) A resposta amiga de sempre: はい、だいじょうぶです (Hai, daijoubu desu = Sim, sem problema).',
-            'Pagando em dinheiro vivo, pode sobrar troco: おつり (otsuri = troco). O atendente entrega dizendo はい、おつりです (Hai, otsuri desu = Aqui está o seu troco), ou anuncia o valor: おつりはごひゃくえんです (Otsuri wa gohyaku en desu = O troco é 500 ienes). No cartão não há troco — mas há a mesma educação: ありがとう (arigatou = obrigado) fecha qualquer compra!',
           ],
-          tipBox: {
-            title: 'O trio do caixa',
-            text: 'Preço: シャツはにせんごひゃくえんです (2.500 ienes). Total: ぜんぶでごせんえんです (5.000 no total). Pagamento: カードでいいですか？ (pode ser no cartão?) — três frases e você atravessa qualquer caixa no Japão.',
-          },
           examples: [
             {
               jp: 'シャツ は にせんごひゃくえん です。',
@@ -243,11 +244,6 @@ export const MODULE_13: Module = {
               romaji: 'Zenbu de gosen en desu.',
               pt: 'No total, são 5.000 ienes.',
             },
-            {
-              jp: 'カード で いいですか？',
-              romaji: 'Kaado de ii desu ka?',
-              pt: 'Pode ser no cartão?',
-            },
           ],
         },
         {
@@ -258,6 +254,27 @@ export const MODULE_13: Module = {
           vocabIds: ['v-en', 'v-okane', 'v-zenbu', 'v-otsuri', 'v-kaado', 'v-genkin'],
         },
         {
+          id: 'm13-l2-s1-parte2',
+          type: 'theory',
+          title: 'Continuando: O Preço: [coisa]は[valor]えんです',
+          subtitle: 'Segunda parte, depois de conhecer as palavras da lição',
+          paragraphs: [
+            'Na hora de pagar, duas opções: カード (kaado = cartão, em katakana) e げんきん (genkin = dinheiro vivo, espécie). O で de meio que você conhece do "vou de trem" (でんしゃでいきます) funciona aqui também, na fórmula [meio] でいいですか？ = "pode ser com...?": カードでいいですか？ (Kaado de ii desu ka? = Pode ser no cartão?) げんきんでいいですか？ (Genkin de ii desu ka? = Pode ser em dinheiro vivo?) A resposta amiga de sempre: はい、だいじょうぶです (Hai, daijoubu desu = Sim, sem problema).',
+            'Pagando em dinheiro vivo, pode sobrar troco: おつり (otsuri = troco). O atendente entrega dizendo はい、おつりです (Hai, otsuri desu = Aqui está o seu troco), ou anuncia o valor: おつりはごひゃくえんです (Otsuri wa gohyaku en desu = O troco é 500 ienes). No cartão não há troco — mas há a mesma educação: ありがとう (arigatou = obrigado) fecha qualquer compra!',
+          ],
+          tipBox: {
+            title: 'O trio do caixa',
+            text: 'Preço: シャツはにせんごひゃくえんです (2.500 ienes). Total: ぜんぶでごせんえんです (5.000 no total). Pagamento: カードでいいですか？ (pode ser no cartão?) — três frases e você atravessa qualquer caixa no Japão.',
+          },
+          examples: [
+            {
+              jp: 'カード で いいですか？',
+              romaji: 'Kaado de ii desu ka?',
+              pt: 'Pode ser no cartão?',
+            },
+          ],
+        },
+        {
           id: 'm13-l2-s3',
           type: 'exercise',
           title: 'O Que Volta para o Bolso?',
@@ -265,13 +282,10 @@ export const MODULE_13: Module = {
             id: 'ex-m13-l2-1',
             type: 'multiple-choice',
             prompt: 'Qual palavra significa "troco"?',
-            highlightJp: 'おつり',
-            highlightRomaji: 'otsuri',
-            audioText: 'おつり',
             options: [
               {
                 id: 'opt-otsuri',
-                label: 'おつり (otsuri)',
+                label: 'おつり',
                 jp: 'おつり',
                 romaji: 'otsuri',
                 isCorrect: true,
@@ -279,7 +293,7 @@ export const MODULE_13: Module = {
               },
               {
                 id: 'opt-genkin',
-                label: 'げんきん (genkin)',
+                label: 'げんきん',
                 jp: 'げんきん',
                 romaji: 'genkin',
                 isCorrect: false,
@@ -287,7 +301,7 @@ export const MODULE_13: Module = {
               },
               {
                 id: 'opt-kaado',
-                label: 'カード (kaado)',
+                label: 'カード',
                 jp: 'カード',
                 romaji: 'kaado',
                 isCorrect: false,
@@ -310,7 +324,7 @@ export const MODULE_13: Module = {
             options: [
               {
                 id: 'opt-total-3000',
-                label: 'O total é 3.000 ienes (ぜんぶでさんぜんえんです)',
+                label: 'O total é 3.000 ienes',
                 jp: 'ぜんぶで さんぜんえん です',
                 romaji: 'zenbu de sanzen en desu',
                 isCorrect: true,
@@ -318,7 +332,7 @@ export const MODULE_13: Module = {
               },
               {
                 id: 'opt-total-300',
-                label: 'O total é 300 ienes (ぜんぶでさんびゃくえんです)',
+                label: 'O total é 300 ienes',
                 jp: 'ぜんぶで さんびゃくえん です',
                 romaji: 'zenbu de sanbyaku en desu',
                 isCorrect: false,
@@ -326,7 +340,7 @@ export const MODULE_13: Module = {
               },
               {
                 id: 'opt-troco-3000',
-                label: 'O troco é 3.000 ienes (おつりはさんぜんえんです)',
+                label: 'O troco é 3.000 ienes',
                 jp: 'おつり は さんぜんえん です',
                 romaji: 'otsuri wa sanzen en desu',
                 isCorrect: false,
@@ -339,61 +353,58 @@ export const MODULE_13: Module = {
         {
           id: 'm13-l2-s5',
           type: 'exercise',
-          title: 'Construtor: O Preço da Camisa',
+          title: 'Construtor: O Preço da Bolsa',
           exercise: {
             id: 'ex-m13-l2-3',
             type: 'block-builder',
-            promptPt: 'A camisa custa 2.500 ienes.',
-            contextTip: 'Monte: [camisa + は] + [2.500] + [ienes é]:',
+            promptPt: 'A bolsa custa 3.000 ienes.',
+            contextTip: 'Monte: [bolsa + は] + [3.000] + [ienes é]:',
             availableBlocks: [
               { id: 'b-en-desu', jp: 'えん です。', romaji: 'en desu.', ptHint: 'ienes (é)' },
-              { id: 'b-shatsu-wa', jp: 'シャツ は', romaji: 'shatsu wa', ptHint: 'a camisa (tema)' },
-              { id: 'b-nisen-gohyaku', jp: 'にせんごひゃく', romaji: 'nisen gohyaku', ptHint: '2.500' },
-              { id: 'b-gosen-nihyaku', jp: 'ごせんにひゃく', romaji: 'gosen nihyaku', ptHint: '5.200' },
-              { id: 'b-shatsu-wo', jp: 'シャツ を', romaji: 'shatsu o', ptHint: 'a camisa (objeto)' },
+              { id: 'b-shatsu-wa', jp: 'かばん は', romaji: 'kaban wa', ptHint: 'a bolsa (tema)' },
+              { id: 'b-nisen-gohyaku', jp: 'さんぜん', romaji: 'sanzen', ptHint: '3.000' },
+              { id: 'b-gosen-nihyaku', jp: 'さんせん', romaji: 'sansen', ptHint: '3.000 (leitura regular)' },
+              { id: 'b-shatsu-wo', jp: 'かばん を', romaji: 'kaban o', ptHint: 'a bolsa (objeto)' },
             ],
             correctOrderIds: ['b-shatsu-wa', 'b-nisen-gohyaku', 'b-en-desu'],
-            fullJp: 'シャツ は にせんごひゃく えん です。',
-            fullRomaji: 'Shatsu wa nisen gohyaku en desu.',
+            fullJp: 'かばん は さんぜん えん です。',
+            fullRomaji: 'Kaban wa sanzen en desu.',
             explanation:
-              'Preço completo: [coisa]は [valor]えんです. Troque a coisa e o valor: ほんはせんにひゃくえんです (o livro custa 1.200 ienes)!',
+              'Preço completo: [coisa]は [valor]えんです — e 3.000 é さんぜん, com ぜん sonorizado. Troque a coisa e o valor: ほんはせんにひゃくえんです (o livro custa 1.200 ienes)!',
           },
         },
         {
           id: 'm13-l2-s6',
           type: 'exercise',
-          title: 'Pagando no Cartão',
+          title: 'Pagando em Dinheiro Vivo',
           exercise: {
             id: 'ex-m13-l2-4',
             type: 'multiple-choice',
-            prompt: 'Como perguntar se pode pagar no cartão?',
-            highlightJp: 'カード で いいですか？',
-            highlightRomaji: 'Kaado de ii desu ka?',
-            audioText: 'カードでいいですか',
+            prompt: 'Como perguntar se pode pagar em dinheiro vivo?',
             options: [
               {
                 id: 'opt-kaado-de-ii',
-                label: 'カードでいいですか？ (Pode ser no cartão?)',
-                jp: 'カード で いいですか',
-                romaji: 'kaado de ii desu ka',
+                label: 'げんきんでいいですか？',
+                jp: 'げんきん で いいですか',
+                romaji: 'genkin de ii desu ka',
                 isCorrect: true,
                 feedback: 'Isso! [meio]でいいですか？ é a pergunta perfeita no caixa — o で de meio do trem, agora no pagamento.',
               },
               {
                 id: 'opt-kaado-kudasai',
-                label: 'カードをください (O cartão, por favor)',
-                jp: 'カード を ください',
-                romaji: 'kaado o kudasai',
+                label: 'げんきんをください',
+                jp: 'げんきん を ください',
+                romaji: 'genkin o kudasai',
                 isCorrect: false,
-                feedback: 'Isso pede o cartão como se fosse um produto da prateleira! Para pagar com ele: カードでいいですか？',
+                feedback: 'Isso pede dinheiro como se fosse um produto da prateleira! Para pagar com ele: げんきんでいいですか？',
               },
               {
                 id: 'opt-kaado-ikura',
-                label: 'カードはいくらですか？ (Quanto custa o cartão?)',
-                jp: 'カード は いくら です か',
-                romaji: 'kaado wa ikura desu ka',
+                label: 'げんきんはいくらですか？',
+                jp: 'げんきん は いくら です か',
+                romaji: 'genkin wa ikura desu ka',
                 isCorrect: false,
-                feedback: 'Pergunta de preço impecável, mas o cartão não está à venda! O certo é カードでいいですか？',
+                feedback: 'Pergunta de preço impecável, mas você quer pagar, não comprar dinheiro! O certo é げんきんでいいですか？',
               },
             ],
             explanation: 'Pagamento: カードでいいですか？ (no cartão?) e げんきんでいいですか？ (em dinheiro vivo?). Mesmo で, dois meios!',
@@ -407,7 +418,7 @@ export const MODULE_13: Module = {
       order: 3,
       title: 'Liquidação & Decisão: セール・はんがく・ただ',
       subtitle: 'Promoção, metade do preço, grátis — e quando o dinheiro não dá',
-      estimatedMinutes: 12,
+      estimatedMinutes: 13,
       xpReward: 150,
       unlockedKanaIds: [],
       unlockedVocabIds: ['v-seeru', 'v-hangaku', 'v-tada', 'v-tarimasen'],
@@ -420,13 +431,7 @@ export const MODULE_13: Module = {
           paragraphs: [
             'A palavra que faz o coração bater na vitrine: セール (seeru = liquidação, promoção, em katakana, do inglês "sale"). Na セール, o desconto rei é はんがく (hangaku = metade do preço): シャツははんがくです (Shatsu wa hangaku desu = A camisa está pela metade do preço). Faça a conta: uma camisa de ごせんえん (5.000 ienes), na はんがく, sai por にせんごひゃくえん (2.500 ienes). E o melhor preço de todos: ただ (tada = grátis): コーヒーはただです (Koohii wa tada desu = O café é grátis).',
             'Para caçar preço bom, recicle o もっと e o いちばん das comparações: もっとやすいシャツはありますか？ (Motto yasui shatsu wa arimasu ka? = Tem uma camisa mais barata?) E o campeão do bolso: これがいちばんやすいです (Kore ga ichiban yasui desu = Este é o mais barato de todos). Com より, compare duas lojas: あかのシャツはあおのシャツよりやすいです (Aka no shatsu wa ao no shatsu yori yasui desu = A camisa vermelha é mais barata do que a azul).',
-            'Mas nem sempre o bolso acompanha o desejo. Quando o dinheiro não é suficiente: おかねがたりません (Okane ga tarimasen = O dinheiro não é suficiente / falta dinheiro). Repare no が antes de たりません (tarimasen = não é suficiente, falta) — é o mesmo が de おかねがあります (tenho dinheiro). O par completo: くつははっせんえんです。かいたいです。おかねがたりません (Kutsu wa hassen en desu. Kaitai desu. Okane ga tarimasen = Os sapatos custam 8.000 ienes. Quero comprar. Mas falta dinheiro).',
-            'E a decisão final usa o から do motivo que você já conhece — com um cuidado novo. Depois de adjetivo-い, o から cola direto: たかいから、かいません (Takai kara, kaimasen = Como é caro, não compro); やすいから、かいます (Yasui kara, kaimasu = Como é barato, compro). Mas depois de substantivo, o から precisa do です antes: セールですから、かいます (Seeru desu kara, kaimasu = Como está em liquidação, compro); はんがくですから、かいます (Hangaku desu kara, kaimasu = Como está pela metade do preço, compro). Nada de セールから sozinho — o です é a ponte!',
           ],
-          tipBox: {
-            title: 'Adjetivo + から, substantivo + ですから',
-            text: 'たかいから (como é caro), やすいから (como é barato) — adjetivo-い cola direto no から. Já セールですから (como está em liquidação) e はんがくですから (como está pela metade) pedem o です antes do から.',
-          },
           examples: [
             {
               jp: 'シャツ は はんがく です。',
@@ -439,11 +444,6 @@ export const MODULE_13: Module = {
               romaji: 'Motto yasui shatsu wa arimasu ka?',
               pt: 'Tem uma camisa mais barata?',
             },
-            {
-              jp: 'セール ですから、かいます。',
-              romaji: 'Seeru desu kara, kaimasu.',
-              pt: 'Como está em liquidação, compro.',
-            },
           ],
         },
         {
@@ -452,6 +452,27 @@ export const MODULE_13: Module = {
           title: 'Palavras da Liquidação',
           introText: 'Toque em cada palavra: liquidação, metade do preço, grátis e o "não é suficiente":',
           vocabIds: ['v-seeru', 'v-hangaku', 'v-tada', 'v-tarimasen'],
+        },
+        {
+          id: 'm13-l3-s1-parte2',
+          type: 'theory',
+          title: 'Continuando: Comprar ou Não Comprar?',
+          subtitle: 'Segunda parte, depois de conhecer as palavras da lição',
+          paragraphs: [
+            'Mas nem sempre o bolso acompanha o desejo. Quando o dinheiro não é suficiente: おかねがたりません (Okane ga tarimasen = O dinheiro não é suficiente / falta dinheiro). Repare no が antes de たりません (tarimasen = não é suficiente, falta) — é o mesmo が de おかねがあります (tenho dinheiro). O par completo: くつははっせんえんです。かいたいです。おかねがたりません (Kutsu wa hassen en desu. Kaitai desu. Okane ga tarimasen = Os sapatos custam 8.000 ienes. Quero comprar. Mas falta dinheiro).',
+            'E a decisão final usa o から do motivo que você já conhece — com um cuidado novo. Depois de adjetivo-い, o から cola direto: たかいから、かいません (Takai kara, kaimasen = Como é caro, não compro); やすいから、かいます (Yasui kara, kaimasu = Como é barato, compro). Mas depois de substantivo, o から precisa do です antes: セールですから、かいます (Seeru desu kara, kaimasu = Como está em liquidação, compro); はんがくですから、かいます (Hangaku desu kara, kaimasu = Como está pela metade do preço, compro). Nada de セールから sozinho — o です é a ponte!',
+          ],
+          tipBox: {
+            title: 'Adjetivo + から, substantivo + ですから',
+            text: 'たかいから (como é caro), やすいから (como é barato) — adjetivo-い cola direto no から. Já セールですから (como está em liquidação) e はんがくですから (como está pela metade) pedem o です antes do から.',
+          },
+          examples: [
+            {
+              jp: 'セール ですから、かいます。',
+              romaji: 'Seeru desu kara, kaimasu.',
+              pt: 'Como está em liquidação, compro.',
+            },
+          ],
         },
         {
           id: 'm13-l3-s3',
@@ -467,7 +488,7 @@ export const MODULE_13: Module = {
             options: [
               {
                 id: 'opt-sen-en',
-                label: 'せんえん (1.000 ienes)',
+                label: 'せんえん',
                 jp: 'せんえん',
                 romaji: 'sen en',
                 isCorrect: true,
@@ -475,7 +496,7 @@ export const MODULE_13: Module = {
               },
               {
                 id: 'opt-nisen-en',
-                label: 'にせんえん (2.000 ienes)',
+                label: 'にせんえん',
                 jp: 'にせんえん',
                 romaji: 'nisen en',
                 isCorrect: false,
@@ -483,7 +504,7 @@ export const MODULE_13: Module = {
               },
               {
                 id: 'opt-yonsen-en',
-                label: 'よんせんえん (4.000 ienes)',
+                label: 'よんせんえん',
                 jp: 'よんせんえん',
                 romaji: 'yonsen en',
                 isCorrect: false,
@@ -506,7 +527,7 @@ export const MODULE_13: Module = {
             options: [
               {
                 id: 'opt-falta-dinheiro',
-                label: 'Falta dinheiro (おかねがたりません)',
+                label: 'Falta dinheiro',
                 jp: 'おかね が たりません',
                 romaji: 'okane ga tarimasen',
                 isCorrect: true,
@@ -514,7 +535,7 @@ export const MODULE_13: Module = {
               },
               {
                 id: 'opt-tenho-dinheiro',
-                label: 'Tenho dinheiro (おかねがあります)',
+                label: 'Tenho dinheiro',
                 jp: 'おかね が あります',
                 romaji: 'okane ga arimasu',
                 isCorrect: false,
@@ -522,7 +543,7 @@ export const MODULE_13: Module = {
               },
               {
                 id: 'opt-tem-troco',
-                label: 'Tem troco (おつりがあります)',
+                label: 'Tem troco',
                 jp: 'おつり が あります',
                 romaji: 'otsuri ga arimasu',
                 isCorrect: false,
@@ -535,23 +556,23 @@ export const MODULE_13: Module = {
         {
           id: 'm13-l3-s5',
           type: 'exercise',
-          title: 'Construtor: É Liquidação, Eu Compro',
+          title: 'Construtor: É Liquidação, Quero Comprar',
           exercise: {
             id: 'ex-m13-l3-3',
             type: 'block-builder',
-            promptPt: 'Como está em liquidação, compro.',
-            contextTip: 'Substantivo pede ponte: [liquidação + ですから] + [compro]:',
+            promptPt: 'Como está em liquidação, quero comprar.',
+            contextTip: 'Substantivo pede ponte: [liquidação + ですから] + [quero comprar]:',
             availableBlocks: [
-              { id: 'b-kaimasu', jp: 'かいます。', romaji: 'kaimasu.', ptHint: 'compro' },
+              { id: 'b-kaimasu', jp: 'かいたいです。', romaji: 'kaitai desu.', ptHint: 'quero comprar' },
               { id: 'b-seeru-desu-kara', jp: 'セールですから、', romaji: 'seeru desu kara,', ptHint: 'como está em liquidação (motivo)' },
               { id: 'b-seeru-kara', jp: 'セールから、', romaji: 'seeru kara,', ptHint: 'liquidação + から (sem ponte)' },
-              { id: 'b-kaimasen', jp: 'かいません。', romaji: 'kaimasen.', ptHint: 'não compro' },
+              { id: 'b-kaimasen', jp: 'かいます。', romaji: 'kaimasu.', ptHint: 'compro' },
             ],
             correctOrderIds: ['b-seeru-desu-kara', 'b-kaimasu'],
-            fullJp: 'セールですから、かいます。',
-            fullRomaji: 'Seeru desu kara, kaimasu.',
+            fullJp: 'セールですから、かいたいです。',
+            fullRomaji: 'Seeru desu kara, kaitai desu.',
             explanation:
-              'Motivo com substantivo: セールですから、かいます. O です é a ponte antes do から — sem ele, a frase desaba!',
+              'Motivo com substantivo: セールですから、かいたいです. O です é a ponte antes do から — sem ele, a frase desaba!',
           },
         },
         {
@@ -561,32 +582,29 @@ export const MODULE_13: Module = {
           exercise: {
             id: 'ex-m13-l3-4',
             type: 'multiple-choice',
-            prompt: 'Como dizer "O café é grátis"?',
-            highlightJp: 'コーヒー は ただ です。',
-            highlightRomaji: 'Koohii wa tada desu.',
-            audioText: 'コーヒーはただです',
+            prompt: 'Como dizer "A água é grátis"?',
             options: [
               {
                 id: 'opt-koohii-tada',
-                label: 'コーヒーはただです (O café é grátis)',
-                jp: 'コーヒー は ただ です',
-                romaji: 'koohii wa tada desu',
+                label: 'みずはただです',
+                jp: 'みず は ただ です',
+                romaji: 'mizu wa tada desu',
                 isCorrect: true,
-                feedback: 'Isso! ただ é grátis: コーヒーはただです. Melhor do que qualquer セール!',
+                feedback: 'Isso! ただ é grátis: みずはただです. Melhor do que qualquer セール!',
               },
               {
                 id: 'opt-koohii-hangaku',
-                label: 'コーヒーははんがくです (O café está pela metade do preço)',
-                jp: 'コーヒー は はんがく です',
-                romaji: 'koohii wa hangaku desu',
+                label: 'みずははんがくです',
+                jp: 'みず は はんがく です',
+                romaji: 'mizu wa hangaku desu',
                 isCorrect: false,
                 feedback: 'Metade do preço ainda custa metade! Grátis de verdade é ただ.',
               },
               {
                 id: 'opt-koohii-seeru',
-                label: 'コーヒーはセールです (O café está em liquidação)',
-                jp: 'コーヒー は セール です',
-                romaji: 'koohii wa seeru desu',
+                label: 'みずはセールです',
+                jp: 'みず は セール です',
+                romaji: 'mizu wa seeru desu',
                 isCorrect: false,
                 feedback: 'Liquidação é desconto, não gratuidade. Para "grátis", a palavra é ただ.',
               },
@@ -601,7 +619,7 @@ export const MODULE_13: Module = {
     id: 'diag-mod-13',
     title: 'Pagando na Loja com a Yumi',
     settingDescription:
-      'A camisa vermelha entrou em liquidação e a Yumi está no caixa. Leve duas, pague em dinheiro vivo e receba o troco!',
+      'A camisa vermelha que você escolheu no módulo passado entrou em liquidação e a Yumi está no caixa. Leve duas, pague com uma nota de 10.000 ienes e confira o troco!',
     exchanges: [
       {
         id: 'd13-e1',
@@ -628,6 +646,14 @@ export const MODULE_13: Module = {
             isCorrect: false,
             feedback: 'ひとつ é uma só — e você queria duas! Para duas camisas: ふたつください.',
           },
+          {
+            id: 'd13-e1-c3',
+            jp: 'シャツをみっつください。',
+            romaji: 'Shatsu o mittsu kudasai.',
+            pt: 'Três camisas, por favor.',
+            isCorrect: false,
+            feedback: 'みっつ são três — você quer duas: ふたつください.',
+          },
         ],
       },
       {
@@ -637,15 +663,15 @@ export const MODULE_13: Module = {
         npcJp: 'はい。ぜんぶで ごせんえん です。',
         npcRomaji: 'Hai. Zenbu de gosen en desu.',
         npcPt: 'Sim. No total, são 5.000 ienes.',
-        promptPt: 'Você vai pagar em dinheiro vivo. Pergunte se pode:',
+        promptPt: 'Total: 5.000 ienes. Você entrega uma nota de 10.000 e pergunta se pode pagar em dinheiro vivo:',
         choices: [
           {
             id: 'd13-e2-c1',
-            jp: 'げんきん で いいですか？',
-            romaji: 'Genkin de ii desu ka?',
-            pt: 'Pode ser em dinheiro vivo?',
+            jp: 'げんきん で いいですか？いちまんえん です。',
+            romaji: 'Genkin de ii desu ka? Ichiman en desu.',
+            pt: 'Pode ser em dinheiro vivo? É uma nota de 10.000 ienes.',
             isCorrect: true,
-            feedback: 'Isso! げんきんでいいですか？ — o で de meio apresentando sua forma de pagamento.',
+            feedback: 'Isso! げんきんでいいですか？ — o で de meio apresentando sua forma de pagamento, e a nota de いちまんえん (10.000) entregue. Agora o troco tem que ser 5.000!',
           },
           {
             id: 'd13-e2-c2',
@@ -654,6 +680,14 @@ export const MODULE_13: Module = {
             pt: 'Dinheiro vivo, por favor.',
             isCorrect: false,
             feedback: 'Assim você está pedindo dinheiro para a Yumi! Para pagar com ele: げんきんでいいですか？',
+          },
+          {
+            id: 'd13-e2-c3',
+            jp: 'ごせんえんです。',
+            romaji: 'Gosen en desu.',
+            pt: 'São 5.000 ienes.',
+            isCorrect: false,
+            feedback: 'Isso é repetir o total que a Yumi já disse. Para pagar: げんきんでいいですか？',
           },
         ],
       },
@@ -664,7 +698,7 @@ export const MODULE_13: Module = {
         npcJp: 'はい、だいじょうぶです。おつり は ごせんえん です。',
         npcRomaji: 'Hai, daijoubu desu. Otsuri wa gosen en desu.',
         npcPt: 'Sim, sem problema. O troco é 5.000 ienes.',
-        promptPt: 'Troco recebido, compra fechada. Agradeça:',
+        promptPt: 'Você pagou 10.000 numa compra de 5.000: troco de 5.000, certinho. Agradeça:',
         choices: [
           {
             id: 'd13-e3-c1',
@@ -681,6 +715,14 @@ export const MODULE_13: Module = {
             pt: 'Falta dinheiro.',
             isCorrect: false,
             feedback: 'Mas você acabou de pagar e ainda recebeu troco! Agora é só agradecer: ありがとう。',
+          },
+          {
+            id: 'd13-e3-c3',
+            jp: 'おつりはごせんえんですか？',
+            romaji: 'Otsuri wa gosen en desu ka?',
+            pt: 'O troco é 5.000 ienes?',
+            isCorrect: false,
+            feedback: 'A Yumi acabou de dizer o troco — e está certinho. Agora é só agradecer: ありがとう。',
           },
         ],
       },

@@ -27,7 +27,6 @@ export const MODULE_5: Module = {
         'v-gakkou',
         'v-mise',
         'v-kouen',
-        'v-ikimasu',
       ],
       steps: [
         {
@@ -64,6 +63,13 @@ export const MODULE_5: Module = {
               literalPt: 'Casa [para] volto.',
             },
           ],
+        },
+        {
+          id: 'm5-l1-s1b',
+          type: 'kana-intro',
+          title: 'O kana da direção: へ (he → e)',
+          introText: 'O へ (he) é o kana da partícula de direção — e, como o は, muda de leitura como partícula: lê-se "e". De quebra: がっこう (gakkou = escola) tem o っ pequeno, que dobra a consoante seguinte (ga-kkou, com uma pausinha).',
+          kanaIds: ['h-he'],
         },
         {
           id: 'm5-l1-s2',
@@ -214,7 +220,7 @@ export const MODULE_5: Module = {
       subtitle: 'A pergunta mais útil de qualquer viagem ao Japão',
       estimatedMinutes: 8,
       xpReward: 100,
-      unlockedKanaIds: ['k-to'],
+      unlockedKanaIds: ['k-to', 'h-do', 'k-ra', 'k-ni'],
       unlockedVocabIds: ['v-doko', 'v-soko', 'v-asoko', 'v-toire', 'v-resutoran', 'v-konbini'],
       steps: [
         {
@@ -249,6 +255,13 @@ export const MODULE_5: Module = {
               pt: 'O hotel fica aqui.',
             },
           ],
+        },
+        {
+          id: 'm5-l2-s1b',
+          type: 'kana-intro',
+          title: 'Kana dos lugares: ト・ど・ラ・ニ',
+          introText: 'ト (to) abre トイレ (toire = banheiro). O ど (do) é o と com dakuten, de どこ (doko). E ラ (ra) e ニ (ni) completam レストラン (resutoran) e コンビニ (konbini) — o ビ você já conhece da テレビ!',
+          kanaIds: ['k-to', 'h-do', 'k-ra', 'k-ni'],
         },
         {
           id: 'm5-l2-s2',
@@ -405,7 +418,7 @@ export const MODULE_5: Module = {
       subtitle: 'A partícula で (de) com dois superpoderes',
       estimatedMinutes: 9,
       xpReward: 110,
-      unlockedKanaIds: ['k-ta', 'k-su'],
+      unlockedKanaIds: ['k-ta', 'k-su', 'k-ba', 'h-sha', 'h-ja', 'k-ku', 'k-shi'],
       unlockedVocabIds: ['v-part-de', 'v-densha', 'v-basu', 'v-takushii', 'v-kuruma', 'v-jitensha'],
       steps: [
         {
@@ -441,6 +454,13 @@ export const MODULE_5: Module = {
               literalPt: 'Casa [em] TV [objeto] assisto.',
             },
           ],
+        },
+        {
+          id: 'm5-l3-s1b',
+          type: 'kana-intro',
+          title: 'Kana do transporte: タ・ス・で・バ・しゃ・じゃ・ク・シ',
+          introText: 'タ (ta) e ス (su) de タクシー e バス; で (de) e バ (ba) são dakuten; しゃ (sha) e じゃ (ja) são sons combinados de でんしゃ e じてんしゃ; ク (ku) e シ (shi) completam タクシー.',
+          kanaIds: ['k-ta', 'k-su', 'k-ba', 'h-sha', 'h-ja', 'k-ku', 'k-shi'],
         },
         {
           id: 'm5-l3-s2',

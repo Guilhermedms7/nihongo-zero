@@ -18,7 +18,7 @@ export const MODULE_4: Module = {
       subtitle: 'Ritmo musical para memorizar os números rapidinho',
       estimatedMinutes: 7,
       xpReward: 85,
-      unlockedKanaIds: ['h-ni', 'h-yo', 'h-yu'],
+      unlockedKanaIds: ['h-ni', 'h-yo', 'h-yu', 'h-go', 'h-kyu', 'h-ju'],
       unlockedVocabIds: ['v-ichi', 'v-ni', 'v-san', 'v-yon', 'v-go', 'v-roku', 'v-nana', 'v-hachi', 'v-kyuu', 'v-juu'],
       steps: [
         {
@@ -41,6 +41,13 @@ export const MODULE_4: Module = {
           title: 'Novos Hiraganas dos Números (に, よ, ゆ)',
           introText: 'Conheça três caracteres presentes nos números 2 (ni), 4 (yon) e 9 (kyuu):',
           kanaIds: ['h-ni', 'h-yo', 'h-yu'],
+        },
+        {
+          id: 'm4-l1-s2b',
+          type: 'kana-intro',
+          title: 'Sons combinados dos números: ご・きゅ・じゅ',
+          introText: 'O ご (go) é o こ com dakuten. Já きゅ (kyu, de きゅう) e じゅ (ju, de じゅう) são sons combinados (yōon): um kana grande + ゃ/ゅ/ょ pequeno, lidos como uma sílaba só. O ゆ grande você já viu; o pequeno gruda no anterior!',
+          kanaIds: ['h-go', 'h-kyu', 'h-ju'],
         },
         {
           id: 'm4-l1-s3',
@@ -119,7 +126,7 @@ export const MODULE_4: Module = {
       subtitle: 'Ir, Comer, Beber e Ver — sem conjugar por pessoa!',
       estimatedMinutes: 7,
       xpReward: 90,
-      unlockedKanaIds: ['h-ma', 'h-mi', 'h-mu', 'h-me', 'h-mo'],
+      unlockedKanaIds: ['h-ma', 'h-mi', 'h-mu', 'h-me', 'h-mo', 'h-be'],
       unlockedVocabIds: ['v-ikimasu', 'v-tabemasu', 'v-nomimasu', 'v-mimasu'],
       steps: [
         {
@@ -143,6 +150,13 @@ export const MODULE_4: Module = {
           title: 'A Família do M em Hiragana (ま み む め も)',
           introText: 'Como todo verbo educado termina em ます (masu), a letra ま (ma) vai aparecer em quase todas as frases da sua vida!',
           kanaIds: ['h-ma', 'h-mi', 'h-mu', 'h-me', 'h-mo'],
+        },
+        {
+          id: 'm4-l2-s2b',
+          type: 'kana-intro',
+          title: 'O dakuten de たべます: べ (be)',
+          introText: 'O べ (be) é o へ (he) com dakuten — som pesado, lembra? É ele que aparece em たべます (tabemasu = comer).',
+          kanaIds: ['h-be'],
         },
         {
           id: 'm4-l2-s3',
@@ -220,7 +234,7 @@ export const MODULE_4: Module = {
       estimatedMinutes: 8,
       xpReward: 100,
       unlockedKanaIds: ['h-wo', 'h-te', 'h-to'],
-      unlockedVocabIds: ['v-part-wo'],
+      unlockedVocabIds: ['v-part-wo', 'v-part-mo', 'v-ii', 'v-part-ne'],
       steps: [
         {
           id: 'm4-l3-s1',
@@ -259,6 +273,13 @@ export const MODULE_4: Module = {
           title: 'A Partícula を (o) & Completando o T (て e と)',
           introText: 'Veja o formato único do を e aproveite para destravar também て (te) e と (to):',
           kanaIds: ['h-wo', 'h-te', 'h-to'],
+        },
+        {
+          id: 'm4-l3-s2b',
+          type: 'vocab-intro',
+          title: 'Três palavrinhas de conversa: も・いい・ね',
+          introText: 'Para conversar como gente grande: も (mo = também) entra no lugar do は — わたしも (watashi mo = eu também). いい (ii = bom/ótimo) descreve coisas boas. E ね (ne) no fim da frase busca concordância, como o nosso "né?": いいですね！ (Ii desu ne! = Que ótimo, né?)',
+          vocabIds: ['v-part-mo', 'v-ii', 'v-part-ne'],
         },
         {
           id: 'm4-l3-s3',
@@ -426,7 +447,7 @@ export const MODULE_4: Module = {
             romaji: 'Hai, ikimasu!',
             pt: 'Sim, vamos / eu vou!',
             isCorrect: true,
-            feedback: 'PARABÉNS! Você completou todos os 4 módulos iniciais do Nihongo Zero com louvor!',
+            feedback: 'PARABÉNS! Você completou o Módulo 4 — já conta, age e monta frases completas!',
           },
           {
             id: 'd4-e3-c2',

@@ -115,7 +115,7 @@ export const BlockBuilderExercise: React.FC<BlockBuilderExerciseProps> = ({
   return (
     <div className="space-y-5">
       {/* Frase em Português */}
-      <div className="bg-sakura-50/80 dark:bg-sakura-950/30 border border-sakura-200/80 dark:border-sakura-800/50 rounded-2xl p-4 sm:p-5">
+      <div className="bg-sakura-500/10 border border-sakura-500/20 rounded-2xl p-4 sm:p-5">
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sakura-600 dark:text-sakura-400 mb-1.5">
           <Puzzle size={15} />
           <span>Monte em japonês na ordem correta</span>
@@ -132,7 +132,7 @@ export const BlockBuilderExercise: React.FC<BlockBuilderExerciseProps> = ({
             <button
               type="button"
               onClick={() => setShowTip(true)}
-              className="inline-flex items-center gap-1.5 mt-2 px-2.5 py-1 rounded-lg bg-white/70 dark:bg-slate-800 border border-sakura-200 dark:border-sakura-800 text-[11px] font-semibold text-sakura-700 dark:text-sakura-300"
+              className="inline-flex items-center gap-1.5 mt-2 px-2.5 py-1 rounded-lg bg-white/70 dark:bg-[var(--nz-inner)] border border-sakura-500/20 text-[11px] font-semibold text-sakura-700 dark:text-sakura-300"
             >
               <Lightbulb size={12} />
               <span>Ver dica</span>
@@ -163,8 +163,8 @@ export const BlockBuilderExercise: React.FC<BlockBuilderExerciseProps> = ({
             status === 'correct'
               ? 'border-emerald-400 bg-emerald-50/50 dark:bg-emerald-950/20'
               : status === 'wrong'
-                ? 'border-rose-400 bg-rose-50/50 dark:bg-rose-950/20'
-                : 'border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-900/60'
+                ? 'border-rose-400 bg-rose-500/10'
+                : 'border-slate-300 dark:border-[var(--nz-border)] bg-slate-50/70 dark:bg-[var(--nz-inner)]'
           }`}
         >
           {selectedIds.length === 0 ? (
@@ -182,7 +182,7 @@ export const BlockBuilderExercise: React.FC<BlockBuilderExerciseProps> = ({
                     type="button"
                     onClick={() => handleRemoveBlock(b.id)}
                     disabled={status === 'correct'}
-                    className="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border-2 border-sakura-400 dark:border-sakura-500 shadow-sm flex flex-col items-center transition-transform active:scale-95"
+                    className="px-3.5 py-2 rounded-xl bg-white dark:bg-[var(--nz-inner)] border-2 border-sakura-400 dark:border-sakura-500 shadow-sm flex flex-col items-center transition-transform active:scale-95"
                   >
                     <span className="font-jp font-bold text-lg text-slate-900 dark:text-white">
                       {b.jp}
@@ -229,7 +229,7 @@ export const BlockBuilderExercise: React.FC<BlockBuilderExerciseProps> = ({
                   type="button"
                   onClick={() => handleAddBlock(b)}
                   disabled={status === 'correct'}
-                  className="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-sakura-400 dark:hover:border-sakura-500 shadow-sm hover:shadow transition-all active:scale-95 flex flex-col items-center"
+                  className="px-4 py-2.5 rounded-xl bg-white dark:bg-[var(--nz-inner)] border border-slate-200 dark:border-[var(--nz-border)] hover:border-sakura-400 dark:hover:border-sakura-500 shadow-sm hover:shadow transition-all active:scale-95 flex flex-col items-center"
                 >
                   <span className="font-jp font-bold text-lg text-slate-900 dark:text-white">
                     {b.jp}
@@ -275,9 +275,9 @@ export const BlockBuilderExercise: React.FC<BlockBuilderExerciseProps> = ({
 
       {/* Feedback de Erro Explicativo */}
       {status === 'wrong' && (
-        <div className="rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 p-4 flex items-start gap-3">
+        <div className="rounded-2xl bg-rose-500/10 border border-rose-500/25 p-4 flex items-start gap-3">
           <XCircle className="text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" size={20} />
-          <div className="text-sm text-rose-900 dark:text-rose-200 space-y-1">
+          <div className="text-sm text-rose-900 dark:text-rose-100/90 space-y-1">
             <p className="font-bold">Quase lá! Confira a ordem das peças:</p>
             <p>
               Lembre-se de que em japonês as partículas vêm <strong>depois</strong> da palavra que marcam, e o verbo/fechamento (como <em>desu</em>, <em>kudasai</em> ou <em>-masu</em>) vai sempre no <strong>final</strong>! Toque num bloco acima para ajustá-lo.

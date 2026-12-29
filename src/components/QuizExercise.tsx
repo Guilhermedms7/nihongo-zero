@@ -116,7 +116,7 @@ export const QuizExercise: React.FC<QuizExerciseProps> = ({
       {(examSection || secondsLeft !== null) && (
         <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
           {examSection && (
-            <span className="px-2.5 py-1 rounded-full bg-sakura-100 dark:bg-sakura-950 text-sakura-700 dark:text-sakura-300">
+            <span className="px-2.5 py-1 rounded-full bg-sakura-500/10 text-sakura-700 dark:text-sakura-300">
               Seção: {examSection}
             </span>
           )}
@@ -124,8 +124,8 @@ export const QuizExercise: React.FC<QuizExerciseProps> = ({
             <span
               className={`px-2.5 py-1 rounded-full ${
                 secondsLeft <= 10
-                  ? 'bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                  ? 'bg-rose-500/10 text-rose-700 dark:text-rose-200'
+                  : 'bg-slate-100 dark:bg-[var(--nz-inner)] text-slate-600 dark:text-slate-300'
               }`}
               aria-live="polite"
             >
@@ -133,7 +133,7 @@ export const QuizExercise: React.FC<QuizExerciseProps> = ({
             </span>
           )}
           {timedOut && (
-            <span className="px-2.5 py-1 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300">
+            <span className="px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-700 dark:text-rose-200">
               Tempo esgotado — contou como erro
             </span>
           )}
@@ -141,7 +141,7 @@ export const QuizExercise: React.FC<QuizExerciseProps> = ({
       )}
 
       {readingSegments && (
-        <div className="rounded-2xl bg-amber-50/80 dark:bg-slate-800/70 border border-amber-200/80 dark:border-slate-700 p-5">
+        <div className="rounded-2xl bg-amber-500/10 border border-amber-500/20 p-5">
           <FuriganaText segments={readingSegments} />
           {audioText && !audioOnce && (
             <div className="mt-2">
@@ -150,7 +150,7 @@ export const QuizExercise: React.FC<QuizExerciseProps> = ({
           )}
           {(solved || timedOut) && readingTranslationPt && (
             showTranslation ? (
-              <p className="text-sm text-slate-600 dark:text-slate-300 border-t border-amber-200/70 dark:border-slate-700 pt-2 mt-2">
+              <p className="text-sm text-slate-600 dark:text-slate-300 border-t border-amber-500/20 dark:border-[var(--nz-border)] pt-2 mt-2">
                 {readingTranslationPt}
               </p>
             ) : (
@@ -172,7 +172,7 @@ export const QuizExercise: React.FC<QuizExerciseProps> = ({
           type="button"
           onClick={() => audioText && ttsService.speak(audioText, 1.0)}
           title={audioText ? 'Clique para ouvir' : undefined}
-          className="w-full bg-slate-100/80 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 hover:border-sakura-400 dark:hover:border-sakura-400 rounded-2xl p-6 flex flex-col items-center justify-center gap-3 cursor-pointer group transition-all"
+          className="w-full bg-slate-100/80 dark:bg-[var(--nz-inner)] border border-slate-200 dark:border-[var(--nz-border)] hover:border-sakura-400 dark:hover:border-sakura-400 rounded-2xl p-6 flex flex-col items-center justify-center gap-3 cursor-pointer group transition-all"
         >
           <span className="font-jp text-5xl sm:text-6xl font-bold text-slate-900 dark:text-white group-hover:scale-105 transition-transform">
             {highlightJp}
@@ -191,7 +191,7 @@ export const QuizExercise: React.FC<QuizExerciseProps> = ({
 
       {/* Caixa de Escuta de Áudio */}
       {mode === 'audio-listen' && audioText && (
-        <div className="bg-gradient-to-r from-sakura-50 to-sakura-50 dark:from-slate-800 dark:to-slate-800/70 border border-sakura-200/70 dark:border-slate-700 rounded-2xl p-6 flex flex-col items-center gap-3 text-center">
+        <div className="nz-inner rounded-2xl p-6 flex flex-col items-center gap-3 text-center">
           <div className="w-12 h-12 rounded-full bg-sakura-600 text-white flex items-center justify-center shadow">
             <Headphones size={24} />
           </div>
@@ -234,13 +234,13 @@ export const QuizExercise: React.FC<QuizExerciseProps> = ({
               : false;
 
           let cardClass =
-            'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-sakura-400 dark:hover:border-sakura-500';
+            'border-slate-200 dark:border-[var(--nz-border)] bg-white dark:bg-[var(--nz-inner)] hover:border-sakura-400 dark:hover:border-sakura-500';
           if (isSelected && opt.isCorrect) {
             cardClass =
               'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 ring-2 ring-emerald-500/30';
           } else if (isSelected && !opt.isCorrect) {
             cardClass =
-              'border-rose-500 bg-rose-50 dark:bg-rose-950/40 ring-2 ring-rose-500/30';
+              'border-rose-500 bg-rose-500/10 ring-2 ring-rose-500/30';
           }
 
           return (
@@ -276,7 +276,7 @@ export const QuizExercise: React.FC<QuizExerciseProps> = ({
       </div>
 
       {timedOut && !solved && (
-        <div className="rounded-2xl p-4 border bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-200 space-y-1.5">
+        <div className="rounded-2xl p-4 border bg-rose-500/10 border-rose-500/25 text-rose-900 dark:text-rose-100/90 space-y-1.5">
           <p className="font-bold text-sm">
             ⏱ O tempo acabou. A resposta certa era:{' '}
             {options.find((o) => o.isCorrect)?.label}
@@ -291,7 +291,7 @@ export const QuizExercise: React.FC<QuizExerciseProps> = ({
           className={`rounded-2xl p-4 border space-y-1.5 ${
             selectedOption.isCorrect
               ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200'
-              : 'bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-200'
+              : 'bg-rose-500/10 border-rose-500/25 text-rose-900 dark:text-rose-100/90'
           }`}
         >
           <p className="font-bold text-sm">{selectedOption.feedback}</p>

@@ -35,7 +35,7 @@ export const KanaChartPage: React.FC = () => {
   const renderRow = (rowMeta: { key: string; label: string; description: string }, chars: KanaCharacter[]) => (
     <div
       key={rowMeta.key}
-      className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-3"
+      className="nz-card p-4 sm:p-5 space-y-3"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-1">
         <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
@@ -54,10 +54,10 @@ export const KanaChartPage: React.FC = () => {
               onClick={() => handleSelectChar(kana)}
               className={`relative rounded-2xl p-3.5 sm:p-4 border-2 transition-all active:scale-95 flex flex-col items-center justify-center gap-1 group ${
                 isSelected
-                  ? 'border-sakura-500 bg-sakura-50/70 dark:bg-slate-800 ring-2 ring-sakura-400/30'
+                  ? 'border-sakura-500 bg-sakura-500/10 ring-2 ring-sakura-500/25'
                   : isMastered
                     ? 'border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/20 hover:border-emerald-400'
-                    : 'border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 hover:border-sakura-300 dark:hover:border-slate-600'
+                    : 'border-[var(--nz-border)] bg-[var(--nz-inner)] hover:border-sakura-500/40'
               }`}
             >
               {isMastered && (
@@ -91,7 +91,7 @@ export const KanaChartPage: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Cabeçalho */}
-      <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
+      <div className="nz-card p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
@@ -103,7 +103,7 @@ export const KanaChartPage: React.FC = () => {
           </div>
 
           {/* Abas Hiragana / Katakana */}
-          <div className="inline-flex p-1 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 self-start">
+          <div className="inline-flex p-1 rounded-2xl nz-inner self-start">
             <button
               type="button"
               onClick={() => {
@@ -136,7 +136,7 @@ export const KanaChartPage: React.FC = () => {
         </div>
 
         {/* Barra de Domínio do Alfabeto Atual */}
-        <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="pt-2 border-t border-[var(--nz-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300">
             <Sparkles size={16} className="text-emerald-500" />
             <span>
@@ -146,7 +146,7 @@ export const KanaChartPage: React.FC = () => {
               </strong>
             </span>
           </div>
-          <div className="w-full sm:w-64 h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+          <div className="w-full sm:w-64 h-2.5 rounded-full bg-[var(--nz-inner)] border border-[var(--nz-border)] overflow-hidden">
             <div
               className="h-full rounded-full bg-emerald-500 transition-all duration-500"
               style={{ width: `${Math.round((masteredInTab / currentList.length) * 100)}%` }}
@@ -162,7 +162,7 @@ export const KanaChartPage: React.FC = () => {
             type="button"
             onClick={() => setSelectedKana(null)}
             aria-label="Fechar detalhes do Kana"
-            className="absolute top-3 right-3 z-10 p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200"
+            className="absolute top-3 right-3 z-10 p-1.5 rounded-xl nz-inner nz-text-2 hover:border-sakura-500/40"
           >
             <X size={16} />
           </button>
@@ -204,10 +204,10 @@ export const KanaChartPage: React.FC = () => {
           {SMALL_KANA_NOTES.map((note) => (
             <div
               key={note.char}
-              className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-2"
+              className="nz-card p-5 space-y-2"
             >
               <div className="flex items-baseline gap-3">
-                <span className="font-jp text-3xl font-extrabold text-sakura-600 dark:text-sakura-400">
+                <span className="font-jp text-3xl font-extrabold">
                   {note.char}
                 </span>
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-400">

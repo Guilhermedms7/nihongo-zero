@@ -52,7 +52,7 @@ export const AudioButtons: React.FC<AudioButtonsProps> = ({
         className={`inline-flex items-center rounded-xl border transition-all active:scale-95 ${sizeClasses} ${
           activeSpeed === 1.0
             ? 'bg-sakura-600 text-white border-sakura-600 shadow-sm'
-            : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-sakura-400 hover:text-sakura-600 dark:hover:text-sakura-400'
+            : 'bg-white dark:bg-[var(--nz-inner)] text-slate-700 dark:text-slate-200 border-slate-200 dark:border-[var(--nz-border)] hover:border-sakura-400 hover:text-sakura-600 dark:hover:text-sakura-400'
         }`}
       >
         <Volume2 size={iconSize} className={activeSpeed === 1.0 ? 'animate-pulse' : ''} />
@@ -66,7 +66,7 @@ export const AudioButtons: React.FC<AudioButtonsProps> = ({
         className={`inline-flex items-center rounded-xl border transition-all active:scale-95 ${sizeClasses} ${
           activeSpeed === 0.65
             ? 'bg-sakura-600 text-white border-sakura-600 shadow-sm'
-            : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-sakura-400 hover:text-sakura-600 dark:hover:text-sakura-400'
+            : 'bg-white dark:bg-[var(--nz-inner)] text-slate-700 dark:text-slate-200 border-slate-200 dark:border-[var(--nz-border)] hover:border-sakura-400 hover:text-sakura-600 dark:hover:text-sakura-400'
         }`}
       >
         <Snail size={iconSize} className={activeSpeed === 0.65 ? 'animate-pulse' : ''} />

@@ -21,10 +21,10 @@ export const VoiceFallbackBanner: React.FC = () => {
   }
 
   return (
-    <div className="bg-amber-50 dark:bg-amber-950/40 border-b border-amber-200 dark:border-amber-900">
+    <div className="bg-amber-500/10 border-b border-amber-500/20">
       <div className="max-w-5xl mx-auto px-4 py-2.5 flex items-start gap-3">
-        <Volume2 size={16} className="text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
-        <p className="flex-1 text-xs sm:text-sm text-amber-900 dark:text-amber-200">
+        <Volume2 size={16} className="text-amber-600 dark:text-amber-400/80 shrink-0 mt-0.5" />
+        <p className="flex-1 text-xs sm:text-sm text-amber-900/90 dark:text-amber-100/80">
           <strong>Sem voz japonesa neste aparelho.</strong> O áudio continua funcionando: os sons
           principais já estão embutidos no site e os demais são carregados da internet ao clicar.
           Para ouvir tudo offline, instale a voz japonesa — no Windows: Configurações → Hora e
@@ -35,7 +35,7 @@ export const VoiceFallbackBanner: React.FC = () => {
           type="button"
           onClick={() => setDismissed(true)}
           aria-label="Fechar aviso de voz"
-          className="p-1 rounded-lg text-amber-700 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900 shrink-0"
+          className="p-1 rounded-lg text-amber-700 dark:text-amber-200/70 hover:bg-amber-500/15 shrink-0"
         >
           <X size={14} />
         </button>

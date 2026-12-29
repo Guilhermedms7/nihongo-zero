@@ -86,10 +86,10 @@ export const SettingsPage: React.FC = () => {
   return (
     <div className="max-w-2xl mx-auto space-y-6">
       <div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+        <h1 className="text-2xl sm:text-3xl font-extrabold ">
           Configurações & Backup
         </h1>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
+        <p className="text-xs sm:text-sm nz-text-2 mt-1">
           Todo o seu progresso fica salvo no seu próprio navegador (100% privado e offline-friendly).
         </p>
       </div>
@@ -98,47 +98,47 @@ export const SettingsPage: React.FC = () => {
         <div
           className={`rounded-2xl p-4 border flex items-center gap-3 text-sm font-medium ${
             feedbackMsg.type === 'success'
-              ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200'
-              : 'bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-200'
+              ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-600 dark:text-emerald-300'
+              : 'bg-[var(--nz-accent-soft)] border-[var(--nz-accent-border)] text-[var(--nz-accent-text)]'
           }`}
         >
           {feedbackMsg.type === 'success' ? (
             <CheckCircle2 size={18} className="text-emerald-600 shrink-0" />
           ) : (
-            <AlertTriangle size={18} className="text-rose-600 shrink-0" />
+            <AlertTriangle size={18} className="text-[var(--nz-accent-text)] shrink-0" />
           )}
           <span>{feedbackMsg.text}</span>
         </div>
       )}
 
       {/* Preferências de Estudo e Visual */}
-      <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-5">
-        <h2 className="text-base font-bold text-slate-900 dark:text-white">
+      <div className="nz-card p-6 shadow-sm space-y-5">
+        <h2 className="text-base font-bold ">
           Preferências de Leitura e Aparência
         </h2>
 
         {/* Modo de Romaji */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-[var(--nz-border)]">
           <div className="flex items-start gap-3">
-            <Languages size={20} className="text-sakura-600 shrink-0 mt-0.5" />
+            <Languages size={20} className="text-[var(--nz-accent-text)] shrink-0 mt-0.5" />
             <div>
-              <p className="text-sm font-bold text-slate-900 dark:text-white">
+              <p className="text-sm font-bold ">
                 Exibição de Romaji
               </p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs nz-text-2">
                 No modo inteligente (padrão), o Romaji some conforme você domina os kana — incluindo aspinhas, bolinha, combinações e o っ pequeno. No modo Nunca, nenhum Romaji automático aparece em exercícios, diálogos, flashcards e kanji (só ao clicar em &ldquo;ver romaji&rdquo; onde houver); os textos de teoria podem citar Romaji entre parênteses como parte da explicação.
               </p>
             </div>
           </div>
 
-          <div className="inline-flex rounded-xl p-1 bg-slate-100 dark:bg-slate-800 shrink-0 self-start sm:self-center">
+          <div className="inline-flex rounded-xl p-1 nz-inner shrink-0 self-start sm:self-center">
             <button
               type="button"
               onClick={() => setRomajiMode('always')}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold ${
                 progress.romajiMode === 'always'
-                  ? 'bg-white dark:bg-slate-900 text-sakura-600 shadow-sm'
-                  : 'text-slate-600 dark:text-slate-400'
+                  ? 'bg-sakura-600 text-white shadow-sm'
+                  : 'nz-text-2'
               }`}
             >
               Sempre
@@ -148,8 +148,8 @@ export const SettingsPage: React.FC = () => {
               onClick={() => setRomajiMode('smart')}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold ${
                 progress.romajiMode === 'smart'
-                  ? 'bg-white dark:bg-slate-900 text-emerald-600 shadow-sm'
-                  : 'text-slate-600 dark:text-slate-400'
+                  ? 'bg-sakura-600 text-white shadow-sm'
+                  : 'nz-text-2'
               }`}
             >
               Inteligente
@@ -159,8 +159,8 @@ export const SettingsPage: React.FC = () => {
               onClick={() => setRomajiMode('never')}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold ${
                 progress.romajiMode === 'never'
-                  ? 'bg-white dark:bg-slate-900 text-emerald-600 shadow-sm'
-                  : 'text-slate-600 dark:text-slate-400'
+                  ? 'bg-sakura-600 text-white shadow-sm'
+                  : 'nz-text-2'
               }`}
             >
               Nunca
@@ -169,16 +169,16 @@ export const SettingsPage: React.FC = () => {
         </div>
 
         {/* Tema Escuro / Claro */}
-        <div className="flex items-center justify-between gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+        <div className="flex items-center justify-between gap-3 pt-4 border-t border-[var(--nz-border)]">
           <div className="flex items-center gap-3">
             {progress.theme === 'dark' ? (
-              <Moon size={20} className="text-indigo-400" />
+              <Moon size={20} className="text-[var(--nz-accent-text)]" />
             ) : (
               <Sun size={20} className="text-amber-500" />
             )}
             <div>
-              <p className="text-sm font-bold text-slate-900 dark:text-white">Tema da Interface</p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-sm font-bold ">Tema da Interface</p>
+              <p className="text-xs nz-text-2">
                 Atual: {progress.theme === 'dark' ? 'Modo Escuro (Dark)' : 'Modo Claro (Light)'}
               </p>
             </div>
@@ -187,26 +187,26 @@ export const SettingsPage: React.FC = () => {
           <button
             type="button"
             onClick={toggleTheme}
-            className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700"
+            className="px-4 py-2 rounded-xl nz-inner text-xs font-bold hover:border-sakura-500/40"
           >
             Alternar Tema
           </button>
         </div>
 
         {/* Diagnóstico de Voz ja-JP */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-[var(--nz-border)]">
           <div className="flex items-start gap-3">
-            <Volume2 size={20} className="text-emerald-600 shrink-0 mt-0.5" />
+            <Volume2 size={20} className="text-[var(--nz-accent-text)] shrink-0 mt-0.5" />
             <div>
               <div className="flex items-center gap-2">
-                <p className="text-sm font-bold text-slate-900 dark:text-white">
+                <p className="text-sm font-bold ">
                   Áudio Nativo Integrado (MP3)
                 </p>
-                <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
+                <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-300">
                   {ttsStatus.bundledAudioCount} Áudios Embutidos ✓
                 </span>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              <p className="text-xs nz-text-2 mt-0.5">
                 Os sons principais já estão embutidos no projeto e tocam offline. Kana avançado, kanji e módulos mais novos usam a voz japonesa do aparelho — ou, sem ela, áudio carregado da internet ao clicar.
               </p>
             </div>
@@ -216,7 +216,7 @@ export const SettingsPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setIsVoiceModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[var(--nz-border)] nz-text-2 text-xs font-bold hover:border-sakura-500/40 transition-colors"
             >
               <HelpCircle size={14} />
               <span>Guia de Dispositivos</span>
@@ -225,7 +225,7 @@ export const SettingsPage: React.FC = () => {
             <button
               type="button"
               onClick={() => ttsService.speak('こんにちは！にほんごゼロへようこそ！', 1.0)}
-              className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-sm active:scale-95"
+              className="nz-btn-primary px-4 py-2 text-xs"
             >
               Testar Áudio
             </button>
@@ -234,12 +234,12 @@ export const SettingsPage: React.FC = () => {
       </div>
 
       {/* Meta diária e conquistas */}
-      <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-5">
+      <div className="nz-card p-6 shadow-sm space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-base font-bold text-slate-900 dark:text-white">
+          <h2 className="text-base font-bold ">
             Meta Diária de Revisões
           </h2>
-          <div className="inline-flex rounded-xl p-1 bg-slate-100 dark:bg-slate-800">
+          <div className="inline-flex rounded-xl p-1 nz-inner">
             {[5, 10, 20, 30].map((goal) => (
               <button
                 key={goal}
@@ -247,8 +247,8 @@ export const SettingsPage: React.FC = () => {
                 onClick={() => setDailyReviewGoal(goal)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold ${
                   progress.dailyReviewGoal === goal
-                    ? 'bg-white dark:bg-slate-900 text-sakura-600 shadow-sm'
-                    : 'text-slate-600 dark:text-slate-400'
+                    ? 'bg-sakura-600 text-white shadow-sm'
+                    : 'nz-text-2'
                 }`}
               >
                 {goal}/dia
@@ -257,8 +257,8 @@ export const SettingsPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-3">
-          <h2 className="text-base font-bold text-slate-900 dark:text-white">
+        <div className="pt-2 border-t border-[var(--nz-border)] space-y-3">
+          <h2 className="text-base font-bold ">
             Conquistas ({unlockedCount}/{achievements.length})
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -267,16 +267,16 @@ export const SettingsPage: React.FC = () => {
                 key={a.id}
                 className={`flex items-center gap-3 rounded-2xl border px-3.5 py-3 ${
                   a.unlocked
-                    ? 'border-amber-200 bg-amber-50/70 dark:border-amber-800/60 dark:bg-amber-950/30'
-                    : 'border-slate-100 bg-slate-50/60 dark:border-slate-800 dark:bg-slate-800/40 opacity-70'
+                    ? 'border-amber-500/30 bg-amber-500/10'
+                    : 'border-[var(--nz-border)] bg-[var(--nz-inner)] opacity-70'
                 }`}
               >
                 <span className="text-2xl shrink-0" aria-hidden="true">
                   {a.emoji}
                 </span>
                 <div className="min-w-0">
-                  <p className="text-sm font-bold text-slate-900 dark:text-white">{a.title}</p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="text-sm font-bold ">{a.title}</p>
+                  <p className="text-xs nz-text-2">
                     {a.description} • {Math.min(a.current, a.target)}/{a.target}
                   </p>
                 </div>
@@ -287,11 +287,11 @@ export const SettingsPage: React.FC = () => {
       </div>
 
       {/* Exportar / Importar Backup JSON */}
-      <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
-        <h2 className="text-base font-bold text-slate-900 dark:text-white">
+      <div className="nz-card p-6 shadow-sm space-y-4">
+        <h2 className="text-base font-bold ">
           Backup do Progresso (Exportar / Importar JSON)
         </h2>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+        <p className="text-xs sm:text-sm nz-text-2">
           Vai trocar de celular ou computador? Exporte seu arquivo <code>.json</code> e importe em qualquer dispositivo para manter suas lições, XP, ofensiva e Kanas dominados!
         </p>
 
@@ -299,7 +299,7 @@ export const SettingsPage: React.FC = () => {
           <button
             type="button"
             onClick={handleDownloadBackup}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sakura-600 hover:bg-sakura-700 text-white text-xs sm:text-sm font-bold shadow-sm"
+            className="nz-btn-primary px-4 py-2.5 text-xs sm:text-sm"
           >
             <Download size={16} />
             <span>Exportar Backup (.json)</span>
@@ -315,7 +315,7 @@ export const SettingsPage: React.FC = () => {
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-bold"
+            className="nz-btn-quiet px-4 py-2.5 text-xs sm:text-sm"
           >
             <Upload size={16} />
             <span>Importar Backup (.json)</span>
@@ -324,11 +324,11 @@ export const SettingsPage: React.FC = () => {
       </div>
 
       {/* Zona de Reinício */}
-      <div className="bg-white dark:bg-slate-900 rounded-3xl border border-rose-200/70 dark:border-rose-900/50 p-6 shadow-sm space-y-3">
-        <h2 className="text-base font-bold text-rose-700 dark:text-rose-400">
+      <div className="nz-card p-6 space-y-3" style={{ borderColor: 'var(--nz-accent-border)' }}>
+        <h2 className="text-base font-bold text-[var(--nz-accent-text)]">
           Reiniciar Progresso
         </h2>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+        <p className="text-xs sm:text-sm nz-text-2">
           Deseja recomeçar toda a trilha do zero? Recomendamos exportar um backup antes.
         </p>
 
@@ -336,7 +336,7 @@ export const SettingsPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setConfirmReset(true)}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-400 text-xs font-bold hover:bg-rose-50 dark:hover:bg-rose-950/40"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[var(--nz-accent-border)] text-[var(--nz-accent-text)] text-xs font-bold hover:bg-[var(--nz-accent-soft)]"
           >
             <Trash2 size={15} />
             <span>Zerar meu progresso</span>
@@ -346,14 +346,14 @@ export const SettingsPage: React.FC = () => {
             <button
               type="button"
               onClick={handleReset}
-              className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold"
+              className="nz-btn-primary px-4 py-2 text-xs"
             >
               Confirmar: Apagar tudo e recomeçar
             </button>
             <button
               type="button"
               onClick={() => setConfirmReset(false)}
-              className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold"
+              className="px-4 py-2 rounded-xl nz-inner nz-text-2 text-xs font-bold"
             >
               Cancelar
             </button>

@@ -74,7 +74,7 @@ export const TypingExercise: React.FC<TypingExerciseProps> = ({
       </p>
 
       {promptJp && (
-        <div className="w-full bg-slate-100/80 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-2xl p-5 flex flex-col items-center justify-center gap-1">
+        <div className="w-full bg-slate-100/80 dark:bg-[var(--nz-inner)] border border-slate-200 dark:border-[var(--nz-border)] rounded-2xl p-5 flex flex-col items-center justify-center gap-1">
           <span className="font-jp text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
             {promptJp}
           </span>
@@ -111,12 +111,12 @@ export const TypingExercise: React.FC<TypingExerciseProps> = ({
             lang="ja"
             placeholder="Ex.: ありがとう ou arigatou"
             aria-invalid={status === 'wrong'}
-            className={`flex-1 px-4 py-3.5 rounded-2xl border-2 bg-white dark:bg-slate-900 text-lg font-jp font-semibold text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none transition-colors ${
+            className={`flex-1 px-4 py-3.5 rounded-2xl border-2 bg-white dark:bg-[var(--nz-inner)] text-lg font-jp font-semibold text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none transition-colors ${
               status === 'correct'
                 ? 'border-emerald-500'
                 : status === 'wrong'
                   ? 'border-rose-400'
-                  : 'border-slate-200 dark:border-slate-700 focus:border-sakura-400'
+                  : 'border-slate-200 dark:border-[var(--nz-border)] focus:border-sakura-400'
             }`}
           />
           {status !== 'correct' && (
@@ -137,7 +137,7 @@ export const TypingExercise: React.FC<TypingExerciseProps> = ({
             <button
               type="button"
               onClick={() => setShowHint(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 text-xs font-semibold text-amber-800 dark:text-amber-300"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs font-semibold text-amber-800 dark:text-amber-100/90"
             >
               <Lightbulb size={13} />
               <span>Ver dica</span>
@@ -147,7 +147,7 @@ export const TypingExercise: React.FC<TypingExerciseProps> = ({
             <button
               type="button"
               onClick={() => setRevealed(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[var(--nz-inner)] border border-slate-200 dark:border-[var(--nz-border)] text-xs font-semibold text-slate-700 dark:text-slate-200"
             >
               <Eye size={13} />
               <span>Mostrar resposta</span>
@@ -157,13 +157,13 @@ export const TypingExercise: React.FC<TypingExerciseProps> = ({
       )}
 
       {showHint && hint && status !== 'correct' && (
-        <p className="text-sm text-amber-800 dark:text-amber-300 bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-800/50 rounded-2xl px-4 py-3">
+        <p className="text-sm text-amber-800 dark:text-amber-100/90 bg-amber-500/10 border border-amber-500/20 rounded-2xl px-4 py-3">
           💡 {hint}
         </p>
       )}
 
       {revealed && status !== 'correct' && (
-        <div className="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="rounded-2xl bg-slate-50 dark:bg-[var(--nz-inner)] border border-slate-200 dark:border-[var(--nz-border)] p-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Resposta — digite para fixar
@@ -180,7 +180,7 @@ export const TypingExercise: React.FC<TypingExerciseProps> = ({
       )}
 
       {status === 'wrong' && (
-        <div className="rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 p-4 flex items-start gap-2.5 text-sm text-rose-900 dark:text-rose-200">
+        <div className="rounded-2xl bg-rose-500/10 border border-rose-500/25 p-4 flex items-start gap-2.5 text-sm text-rose-900 dark:text-rose-100/90">
           <XCircle size={18} className="text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
           <div className="space-y-1">
             <p className="font-bold">Ainda não é essa forma. Tente de novo!</p>

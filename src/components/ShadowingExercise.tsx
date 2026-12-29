@@ -36,7 +36,7 @@ export const ShadowingExercise: React.FC<{
       <p className="text-base sm:text-lg font-semibold text-slate-900 dark:text-white leading-relaxed">
         {prompt}
       </p>
-      <div className="rounded-2xl bg-gradient-to-r from-emerald-50 to-sky-50 dark:from-slate-800 dark:to-slate-800/70 border border-emerald-200/70 dark:border-slate-700 p-6 flex flex-col items-center gap-3 text-center">
+      <div className="nz-inner rounded-2xl p-6 flex flex-col items-center gap-3 text-center">
         <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
           1) Ouça devagar e repita junto. 2) Ouça na velocidade normal e repita imitando o
           ritmo. 3) Revele o texto e confira.
@@ -77,7 +77,7 @@ export const ShadowingExercise: React.FC<{
             type="button"
             disabled={!revealed}
             onClick={() => finish('retry')}
-            className="px-5 py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-600 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-sm"
+            className="px-5 py-2.5 rounded-2xl bg-sakura-600 hover:bg-sakura-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-sm"
           >
             Ainda tropeço — vou treinar mais
           </button>

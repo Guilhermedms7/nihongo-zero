@@ -3,7 +3,12 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { TrailPage, UnitTrailPage } from './TrailPage';
 import { ProgressProvider } from '../context/ProgressContext';
-import { ALL_LESSONS, N4_MODULES_LIST, N5_MODULES_LIST } from '../data/modulesData';
+import {
+  ALL_LESSONS,
+  MODULES_LIST,
+  N4_MODULES_LIST,
+  N5_MODULES_LIST,
+} from '../data/modulesData';
 
 afterEach(cleanup);
 beforeEach(() => {
@@ -11,11 +16,15 @@ beforeEach(() => {
   Element.prototype.scrollIntoView = vi.fn();
 });
 
-function renderApp(route = '/', completedLessons: string[] = []) {
-  if (completedLessons.length > 0) {
+function renderApp(
+  route = '/',
+  completedLessons: string[] = [],
+  completedDialogues: string[] = []
+) {
+  if (completedLessons.length > 0 || completedDialogues.length > 0) {
     localStorage.setItem(
       'nihongo_zero_progress_v1',
-      JSON.stringify({ completedLessons, masteredKana: [] })
+      JSON.stringify({ completedLessons, completedDialogues, masteredKana: [] })
     );
   }
   render(
@@ -56,15 +65,15 @@ describe('Tela de seções (página inicial da trilha)', () => {
 
   it('Continuar da unidade atual leva direto à próxima lição', () => {
     const done = ALL_LESSONS.slice(0, 3).map((l) => l.id);
-    renderApp('/', done);
+    renderApp('/', done, [N5_MODULES_LIST[0].miniDialogue.id]);
     const next = ALL_LESSONS[3];
     expect(screen.getByRole('link', { name: /^Continuar$/ })).toHaveAttribute(
       'href',
       `/licao/${next.id}`
     );
     expect(screen.getByText('Você está aqui')).toBeInTheDocument();
-    // A outra unidade oferece Abrir, não Continuar.
-    expect(screen.getByRole('link', { name: /^Abrir$/ })).toHaveAttribute(
+    // A outra unidade (ainda não alcançada) oferece Prévia, não Continuar.
+    expect(screen.getByRole('link', { name: /^Prévia/ })).toHaveAttribute(
       'href',
       '/trilha/n4'
     );
@@ -72,12 +81,55 @@ describe('Tela de seções (página inicial da trilha)', () => {
 
   it('unidade concluída mostra selo e botão Revisar', () => {
     const done = N5_MODULES_LIST.flatMap((m) => m.lessons).map((l) => l.id);
-    renderApp('/', done);
+    const dialogues = N5_MODULES_LIST.map((m) => m.miniDialogue.id);
+    renderApp('/', done, dialogues);
     expect(screen.getByText('Concluído!')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /^Revisar$/ })).toHaveAttribute(
       'href',
       '/trilha/n5'
     );
+  });
+
+  it('lições feitas com diálogos pendentes não concluem a unidade', () => {
+    const done = N5_MODULES_LIST.flatMap((m) => m.lessons).map((l) => l.id);
+    renderApp('/', done);
+    // Sem o selo de concluída e sem 100%: faltam os 36 diálogos (108/144).
+    expect(screen.queryByText('Concluído!')).not.toBeInTheDocument();
+    expect(screen.getByText('75%')).toBeInTheDocument();
+    expect(screen.getByText(/0\/36 módulos concluídos/)).toBeInTheDocument();
+    expect(screen.getByText(/108 de 144 passos/)).toBeInTheDocument();
+    // O próximo passo é o primeiro diálogo pendente, não a próxima seção.
+    const links = screen.getAllByRole('link', { name: /Continuar diálogo/ });
+    expect(links.length).toBeGreaterThan(0);
+    for (const link of links) {
+      expect(link).toHaveAttribute('href', `/dialogo/${N5_MODULES_LIST[0].id}`);
+    }
+  });
+
+  it('curso inteiro concluído mostra estado de conclusão coerente no hero', () => {
+    const done = ALL_LESSONS.map((l) => l.id);
+    const dialogues = MODULES_LIST.map((m) => m.miniDialogue.id);
+    renderApp('/', done, dialogues);
+    // Hero anuncia a conclusão e a revisão desde o início — sem rotular a
+    // primeira lição com o último módulo (Seção 2 · N4 · Módulo 25).
+    expect(screen.getByText('Curso concluído')).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        new RegExp(
+          `Revisão a partir da Seção 1 · N5 · Módulo 1 — ${ALL_LESSONS[0].title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`
+        )
+      )
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/Seção 2 · N4 · Módulo 25/)).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Revisar curso/ })).toHaveAttribute(
+      'href',
+      `/licao/${ALL_LESSONS[0].id}`
+    );
+    // Cards de seção: as duas concluídas, nenhum "Você está aqui"/Continuar.
+    expect(screen.getAllByText('Concluído!')).toHaveLength(2);
+    expect(screen.queryByText('Você está aqui')).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /^Continuar/ })).not.toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: /^Revisar$/ })).toHaveLength(2);
   });
 });
 
@@ -139,11 +191,48 @@ describe('Página da unidade (/trilha/n5 e /trilha/n4)', () => {
 
   it('Continuar da unidade leva à próxima lição conforme o progresso salvo', () => {
     const done = ALL_LESSONS.slice(0, 3).map((l) => l.id);
-    renderApp('/trilha/n5', done);
+    renderApp('/trilha/n5', done, [N5_MODULES_LIST[0].miniDialogue.id]);
     expect(screen.getByRole('link', { name: /^Continuar$/ })).toHaveAttribute(
       'href',
       `/licao/${ALL_LESSONS[3].id}`
     );
+  });
+
+  it('filtros da unidade separam em andamento, concluídos e bloqueados', () => {
+    renderApp('/trilha/n5');
+    fireEvent.click(screen.getByRole('button', { name: 'Bloqueados' }));
+    expect(screen.queryByText(N5_MODULES_LIST[0].title)).not.toBeInTheDocument();
+    expect(screen.getByText(N5_MODULES_LIST[1].title)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Concluídos' }));
+    expect(screen.getByText(/Nenhum módulo neste filtro/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Todos os módulos' }));
+    expect(screen.getByText(N5_MODULES_LIST[0].title)).toBeInTheDocument();
+  });
+
+  it('N4 com lições feitas e diálogos pendentes continua no diálogo do N4', () => {
+    const done = N4_MODULES_LIST.flatMap((m) => m.lessons).map((l) => l.id);
+    renderApp('/trilha/n4', done);
+    expect(screen.queryByText('Concluída')).not.toBeInTheDocument();
+    expect(screen.getAllByText('Em andamento').length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/75%/).length).toBeGreaterThan(0);
+    expect(screen.getByRole('link', { name: /Continuar diálogo/ })).toHaveAttribute(
+      'href',
+      `/dialogo/${N4_MODULES_LIST[0].id}`
+    );
+  });
+
+  it('N4 completa revisa a própria seção, sem voltar ao início do N5', () => {
+    const done = N4_MODULES_LIST.flatMap((m) => m.lessons).map((l) => l.id);
+    const dialogues = N4_MODULES_LIST.map((m) => m.miniDialogue.id);
+    renderApp('/trilha/n4', done, dialogues);
+    expect(screen.getByText('Concluída')).toBeInTheDocument();
+    expect(screen.getByText(/25\/25 módulos concluídos/)).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /^Continuar/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Revisar seção/ })).toHaveAttribute(
+      'href',
+      `/licao/${N4_MODULES_LIST[0].lessons[0].id}`
+    );
+    expect(screen.getByText(/revisão começa na primeira lição da Unidade N4/)).toBeInTheDocument();
   });
 
   it('unidade inválida volta para a tela de seções', () => {

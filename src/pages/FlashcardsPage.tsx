@@ -42,25 +42,25 @@ const GRADE_BUTTONS: { grade: ReviewGrade; label: string; hint: string; classNam
     grade: 'again',
     label: 'Errei',
     hint: 'volta hoje',
-    className: 'bg-rose-600 hover:bg-rose-700 text-white',
+    className: 'bg-[var(--nz-accent-soft)] border border-[var(--nz-accent-border)] text-[var(--nz-accent-text)] hover:bg-[var(--nz-accent)] hover:text-white',
   },
   {
     grade: 'hard',
     label: 'Difícil',
     hint: 'intervalo curto',
-    className: 'bg-amber-500 hover:bg-amber-600 text-white',
+    className: 'bg-amber-500/10 border border-amber-500/30 text-amber-600 dark:text-amber-300 hover:bg-amber-500/20',
   },
   {
     grade: 'good',
     label: 'Bom',
     hint: 'ritmo normal',
-    className: 'bg-emerald-600 hover:bg-emerald-700 text-white',
+    className: 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-300 hover:bg-emerald-500/20',
   },
   {
     grade: 'easy',
     label: 'Fácil',
     hint: 'espaça mais',
-    className: 'bg-sky-600 hover:bg-sky-700 text-white',
+    className: 'nz-inner nz-text-2 hover:border-sakura-500/40',
   },
 ];
 
@@ -180,14 +180,14 @@ export const FlashcardsPage: React.FC = () => {
 
   if (!hasUnlockedContent && !useStarterPreview) {
     return (
-      <div className="max-w-2xl mx-auto bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-8 text-center shadow-sm space-y-5">
-        <div className="w-16 h-16 rounded-2xl bg-sakura-100 dark:bg-sakura-950/60 text-sakura-600 dark:text-sakura-400 flex items-center justify-center mx-auto">
+      <div className="max-w-2xl mx-auto nz-card p-8 text-center shadow-sm space-y-5">
+        <div className="w-16 h-16 rounded-2xl bg-[var(--nz-accent-soft)] border border-[var(--nz-accent-border)] text-[var(--nz-accent-text)] flex items-center justify-center mx-auto">
           <Layers size={30} />
         </div>
-        <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">
+        <h1 className="text-2xl font-extrabold ">
           Seu Caderno de Revisão está pronto para crescer!
         </h1>
-        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+        <p className="text-sm sm:text-base nz-text-2 leading-relaxed">
           À medida que você conclui as lições na Trilha, letras e palavras aparecem aqui como{' '}
           <strong>Flashcards com repetição espaçada</strong>: o app agenda cada cartão para o
           momento certo de revisar, antes de você esquecer.
@@ -195,7 +195,7 @@ export const FlashcardsPage: React.FC = () => {
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <Link
             to="/licao/m1-l1"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-sakura-600 hover:bg-sakura-700 text-white font-bold text-sm shadow-sm"
+            className="nz-btn-primary px-6 py-3"
           >
             <BookOpen size={17} />
             <span>Fazer a Lição 1 Agora</span>
@@ -203,7 +203,7 @@ export const FlashcardsPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setUseStarterPreview(true)}
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-sm"
+            className="nz-btn-quiet px-5 py-3"
           >
             <Sparkles size={16} />
             <span>Experimentar com 10 Cartões Iniciais</span>
@@ -236,18 +236,18 @@ export const FlashcardsPage: React.FC = () => {
 
   return (
     <div className="max-w-2xl mx-auto space-y-6">
-      <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+      <div className="nz-card p-5 sm:p-6 shadow-sm space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+            <h1 className="text-xl sm:text-2xl font-extrabold ">
               Revisão Espaçada (Flashcards)
             </h1>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            <p className="text-xs sm:text-sm nz-text-2">
               Tente lembrar antes de virar. Depois, seja sincero na avaliação — é ela que agenda
               a próxima revisão.
             </p>
           </div>
-          <span className="text-xs font-bold px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/50">
+          <span className="text-xs font-bold px-3 py-1.5 rounded-xl nz-inner nz-text-2">
             Revisões feitas: {progress.reviewedFlashcardsCount}
           </span>
         </div>
@@ -261,10 +261,10 @@ export const FlashcardsPage: React.FC = () => {
           ].map((item) => (
             <div
               key={item.label}
-              className="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 px-2 py-3"
+              className="rounded-2xl bg-[var(--nz-inner)] border border-[var(--nz-border)] px-2 py-3"
             >
-              <p className="text-lg font-extrabold text-slate-900 dark:text-white">{item.value}</p>
-              <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+              <p className="text-lg font-extrabold ">{item.value}</p>
+              <p className="text-[11px] font-semibold nz-text-2">
                 {item.label}
               </p>
             </div>
@@ -272,23 +272,23 @@ export const FlashcardsPage: React.FC = () => {
         </div>
 
         <div className="space-y-1.5">
-          <div className="flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-300">
+          <div className="flex items-center justify-between text-xs font-semibold nz-text-2">
             <span className="inline-flex items-center gap-1.5">
-              <Target size={14} className="text-sakura-600 dark:text-sakura-400" />
+              <Target size={14} className="text-[var(--nz-accent-text)]" />
               Meta de hoje: {reviewsTodayCount}/{progress.dailyReviewGoal} revisões
             </span>
             <span>{goalPercent}%</span>
           </div>
-          <div className="h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+          <div className="nz-progress">
             <div
-              className="h-full rounded-full bg-emerald-500 transition-all duration-500"
+              className="transition-all duration-500"
               style={{ width: `${goalPercent}%` }}
             />
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
-          <div className="inline-flex rounded-xl p-1 bg-slate-100 dark:bg-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[var(--nz-border)]">
+          <div className="inline-flex rounded-xl p-1 nz-inner">
             {[
               { key: 'all', label: 'Tudo' },
               { key: 'kana', label: 'Letras Kana' },
@@ -301,20 +301,20 @@ export const FlashcardsPage: React.FC = () => {
                 onClick={() => setFilter(tab.key as 'all' | 'kana' | 'vocab' | 'kanji')}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                   filter === tab.key
-                    ? 'bg-white dark:bg-slate-900 text-sakura-600 dark:text-sakura-400 shadow-sm'
-                    : 'text-slate-600 dark:text-slate-400'
+                    ? 'bg-sakura-600 text-white shadow-sm'
+                    : 'nz-text-2'
                 }`}
               >
                 {tab.label}
               </button>
             ))}
           </div>
-          <label className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300 cursor-pointer">
+          <label className="inline-flex items-center gap-2 text-xs font-semibold nz-text-2 cursor-pointer">
             <input
               type="checkbox"
               checked={practiceAll}
               onChange={(e) => setPracticeAll(e.target.checked)}
-              className="w-4 h-4 accent-sakura-600"
+              className="w-4 h-4 accent-[#e11d48]"
             />
             Praticar tudo (sem esperar vencer)
           </label>
@@ -322,7 +322,7 @@ export const FlashcardsPage: React.FC = () => {
 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div
-            className="inline-flex rounded-xl p-1 bg-slate-100 dark:bg-slate-800"
+            className="inline-flex rounded-xl p-1 nz-inner"
             role="group"
             aria-label="Direção dos cartões"
           >
@@ -337,15 +337,15 @@ export const FlashcardsPage: React.FC = () => {
                 onClick={() => setDirectionMode(tab.key as 'jp-pt' | 'pt-jp' | 'mixed')}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                   directionMode === tab.key
-                    ? 'bg-white dark:bg-slate-900 text-sakura-600 dark:text-sakura-400 shadow-sm'
-                    : 'text-slate-600 dark:text-slate-400'
+                    ? 'bg-sakura-600 text-white shadow-sm'
+                    : 'nz-text-2'
                 }`}
               >
                 {tab.label}
               </button>
             ))}
           </div>
-          <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+          <span className="text-[11px] font-semibold nz-text-2">
             Cartões novos hoje: {newCardsIntroducedToday}/{newCardsLimit}
             {newCardsAllowance === 0 && stats.fresh > 0
               ? ' (teto atingido — os demais entram nos próximos dias)'
@@ -355,12 +355,12 @@ export const FlashcardsPage: React.FC = () => {
       </div>
 
       {!card ? (
-        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-8 text-center space-y-4">
+        <div className="nz-card p-8 text-center space-y-4">
           <CheckCircle2 size={40} className="mx-auto text-emerald-500" />
-          <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
+          <h2 className="text-xl font-extrabold ">
             {sessionDone > 0 ? 'Revisão de hoje concluída!' : 'Nada vencido por aqui'}
           </h2>
-          <p className="text-sm text-slate-600 dark:text-slate-300">
+          <p className="text-sm nz-text-2">
             {sessionDone > 0
               ? `Você revisou ${sessionDone} ${sessionDone === 1 ? 'cartão' : 'cartões'} nesta sessão. Os próximos vencimentos já estão agendados.`
               : stats.fresh > 0 && newCardsAllowance === 0
@@ -371,7 +371,7 @@ export const FlashcardsPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setPracticeAll(true)}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-sakura-600 hover:bg-sakura-700 text-white font-bold text-sm"
+              className="nz-btn-primary px-5 py-3"
             >
               <CalendarClock size={16} />
               Praticar mesmo assim
@@ -392,9 +392,9 @@ export const FlashcardsPage: React.FC = () => {
             }}
             className="cursor-pointer select-none"
           >
-            <div className="bg-white dark:bg-slate-900 rounded-3xl border-2 border-slate-200 dark:border-slate-800 hover:border-sakura-400 dark:hover:border-sakura-500 min-h-[300px] sm:min-h-[330px] p-6 sm:p-8 shadow-md flex flex-col justify-between transition-all">
+            <div className="nz-card hover:border-sakura-500/40 min-h-[300px] sm:min-h-[330px] p-6 sm:p-8 flex flex-col justify-between transition-all">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-sakura-50 dark:bg-slate-800 text-sakura-700 dark:text-rose-300 dark:border dark:border-slate-700">
+                <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full nz-inner nz-text-2">
                   {card.badge} • restam {queue.length} na fila
                   {isNewCard(cardState) ? ' • novo' : ''}
                 </span>
@@ -406,29 +406,29 @@ export const FlashcardsPage: React.FC = () => {
               {!flipped ? (
                 direction === 'jp-pt' ? (
                   <div className="my-auto py-8 text-center space-y-3">
-                    <span className="text-xs font-bold uppercase tracking-widest text-slate-400">
+                    <span className="text-xs font-bold uppercase tracking-widest nz-text-2">
                       FRENTE — Como se lê e o que significa?
                     </span>
-                    <p className="font-jp text-5xl sm:text-6xl font-extrabold text-slate-900 dark:text-white">
+                    <p className="font-jp text-5xl sm:text-6xl font-extrabold ">
                       {card.frontJp}
                     </p>
                   </div>
                 ) : (
                   <div className="my-auto py-8 text-center space-y-3">
-                    <span className="text-xs font-bold uppercase tracking-widest text-slate-400">
+                    <span className="text-xs font-bold uppercase tracking-widest nz-text-2">
                       FRENTE — Como se diz/escreve em japonês?
                     </span>
                     {card.kind === 'kana' ? (
                       <>
-                        <p className="text-5xl sm:text-6xl font-extrabold text-slate-900 dark:text-white">
+                        <p className="text-5xl sm:text-6xl font-extrabold ">
                           {card.romaji}
                         </p>
-                        <p className="text-sm font-semibold text-slate-600 dark:text-slate-300">
+                        <p className="text-sm font-semibold nz-text-2">
                           {card.meaningPt}
                         </p>
                       </>
                     ) : (
-                      <p className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+                      <p className="text-3xl sm:text-4xl font-extrabold ">
                         {card.meaningPt}
                       </p>
                     )}
@@ -439,27 +439,27 @@ export const FlashcardsPage: React.FC = () => {
                   <span className="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
                     VERSO — Resposta
                   </span>
-                  <p className="font-jp text-3xl font-bold text-slate-900 dark:text-white">
+                  <p className="font-jp text-3xl font-bold ">
                     {card.frontJp}
                   </p>
                   {progress.romajiMode !== 'never' && (
-                    <p className="text-xl font-extrabold text-sakura-600 dark:text-sakura-400">
+                    <p className="text-xl font-extrabold text-[var(--nz-accent-text)]">
                       {card.romaji}
                     </p>
                   )}
-                  <p className="text-base sm:text-lg font-semibold text-slate-800 dark:text-slate-100">
+                  <p className="text-base sm:text-lg font-semibold ">
                     {card.meaningPt}
                   </p>
                   {card.hintOrMnemonic && (
-                    <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto pt-2">
+                    <p className="text-xs sm:text-sm nz-text-2 max-w-md mx-auto pt-2">
                       💡 {card.hintOrMnemonic}
                     </p>
                   )}
                 </div>
               )}
 
-              <div className="text-center pt-3 border-t border-slate-100 dark:border-slate-800">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
+              <div className="text-center pt-3 border-t border-[var(--nz-border)]">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold nz-text-2">
                   <RotateCw size={13} />
                   <span>Clique no cartão para virar ({flipped ? 'ver frente' : 'ver resposta'})</span>
                 </span>
@@ -491,7 +491,7 @@ export const FlashcardsPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setFlipped(true)}
-              className="w-full px-6 py-3.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-sm shadow-sm transition-all active:scale-95"
+              className="nz-btn-primary w-full px-6 py-3.5"
             >
               Mostrar resposta
             </button>

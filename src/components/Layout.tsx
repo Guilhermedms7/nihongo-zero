@@ -1,5 +1,5 @@
 import React from 'react';
-import { NavLink, Outlet } from 'react-router-dom';
+import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   Map,
   Grid,
@@ -11,144 +11,181 @@ import {
   Moon,
   Languages,
   BookOpen,
+  Target,
+  ChevronRight,
 } from 'lucide-react';
 import { useProgress } from '../context/ProgressContext';
+import { todayLocalISO } from '../lib/dates';
 import { VoiceFallbackBanner } from './VoiceFallbackBanner';
+
+const PAGE_TITLES: [RegExp, string][] = [
+  [/^\/$/, 'Trilha de Estudos'],
+  [/^\/trilha\/n5/, 'Seção 1 · N5'],
+  [/^\/trilha\/n4/, 'Seção 2 · N4'],
+  [/^\/licao\//, 'Lição'],
+  [/^\/dialogo\//, 'Diálogo'],
+  [/^\/kana/, 'Quadro Kana'],
+  [/^\/kanji/, 'Kanji'],
+  [/^\/revisao/, 'Flashcards'],
+  [/^\/configuracoes/, 'Backup & Ajustes'],
+];
+
+interface NavItem {
+  to: string;
+  label: string;
+  icon: typeof Map;
+  end: boolean;
+  badge?: number;
+}
 
 export const Layout: React.FC = () => {
   const { progress, toggleRomajiMode, toggleTheme } = useProgress();
+  const { pathname } = useLocation();
+  const pageTitle = PAGE_TITLES.find(([re]) => re.test(pathname))?.[1] ?? 'Trilha';
 
-  const navItems = [
+  const today = todayLocalISO();
+  const dueCount = Object.values(progress.srsCards).filter(
+    (c) => c.lastReviewedDate !== null && c.dueDate <= today
+  ).length;
+  const reviewsToday =
+    progress.reviewsToday?.date === today ? progress.reviewsToday.count : 0;
+
+  const studyNav: NavItem[] = [
     { to: '/', label: 'Trilha', icon: Map, end: true },
     { to: '/kana', label: 'Quadro Kana', icon: Grid, end: false },
     { to: '/kanji', label: 'Kanji', icon: BookOpen, end: false },
-    { to: '/revisao', label: 'Flashcards', icon: Layers, end: false },
-    { to: '/configuracoes', label: 'Backup & Ajustes', icon: Settings, end: false },
   ];
+  const practiceNav: NavItem[] = [
+    { to: '/revisao', label: 'Flashcards', icon: Layers, end: false, badge: dueCount },
+  ];
+  const allNav: NavItem[] = [...studyNav, ...practiceNav, { to: '/configuracoes', label: 'Ajustes', icon: Settings, end: false }];
+
+  const navLink = (item: NavItem) => {
+    const Icon = item.icon;
+    return (
+      <NavLink
+        key={item.to}
+        to={item.to}
+        end={item.end}
+        className={({ isActive }) =>
+          `relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors ${
+            isActive
+              ? 'bg-[var(--nz-accent-soft)] text-[var(--nz-text)] border border-[var(--nz-accent-border)]'
+              : 'text-[var(--nz-text-2)] border border-transparent hover:bg-[var(--nz-accent-soft)] hover:text-[var(--nz-text)]'
+          }`
+        }
+      >
+        {({ isActive }) => (
+          <>
+            {isActive && (
+              <span className="absolute left-0 top-2 bottom-2 w-1 rounded-r bg-sakura-600" aria-hidden />
+            )}
+            <Icon size={18} strokeWidth={1.7} className={isActive ? 'text-sakura-500' : ''} />
+            <span className="flex-1">{item.label}</span>
+            {(item.badge ?? 0) > 0 && (
+              <span className="nz-seal" aria-label={`${item.badge} cartões vencidos`}>
+                {item.badge}
+              </span>
+            )}
+          </>
+        )}
+      </NavLink>
+    );
+  };
+
+  const logo = (
+    <NavLink to="/" className="flex items-center gap-2.5 shrink-0" aria-label="nihongo-zero — início">
+      <span className="w-9 h-9 rounded-xl bg-sakura-600 text-white flex items-center justify-center font-jp font-extrabold text-lg shadow-[0_8px_24px_rgba(229,23,70,0.35)]">
+        あ
+      </span>
+      <span className="leading-tight">
+        <span className="font-extrabold text-[15px] tracking-tight block text-[var(--nz-text)]">
+          nihongo<span className="text-sakura-500">-zero</span>
+        </span>
+        <span className="hidden sm:block text-[11px] nz-text-2">Japonês do absoluto zero</span>
+      </span>
+    </NavLink>
+  );
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 pb-20 md:pb-8">
-      <VoiceFallbackBanner />
-
-      {/* Header Superior Fixo */}
-      <header className="sticky top-0 z-30 backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-slate-200/80 dark:border-slate-800">
-        <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
-          {/* Marca */}
-          <NavLink to="/" className="flex items-center gap-2.5 shrink-0">
-            <div className="w-9 h-9 rounded-xl bg-sakura-600 text-white flex items-center justify-center font-jp font-extrabold text-lg shadow-sm">
-              あ
-            </div>
-            <div className="leading-tight">
-              <span className="font-extrabold text-base sm:text-lg tracking-tight block">
-                Nihongo<span className="text-sakura-600 dark:text-sakura-400">Zero</span>
-              </span>
-              <span className="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400">
-                Japonês do absoluto zero
-              </span>
-            </div>
-          </NavLink>
-
-          {/* Navegação Desktop */}
-          <nav className="hidden md:flex items-center gap-1">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              return (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  end={item.end}
-                  className={({ isActive }) =>
-                    `px-3.5 py-2 rounded-xl text-sm font-semibold inline-flex items-center gap-2 transition-colors ${
-                      isActive
-                        ? 'bg-sakura-50 dark:bg-slate-800 text-sakura-700 dark:text-rose-300'
-                        : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
-                    }`
-                  }
-                >
-                  <Icon size={17} />
-                  <span>{item.label}</span>
-                </NavLink>
-              );
-            })}
-          </nav>
-
-          {/* Indicadores + Botão Global de Romaji + Tema */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            {/* Ofensiva (Streak) */}
-            <div
-              title="Ofensiva de dias seguidos estudando"
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-orange-50 dark:bg-orange-950/40 border border-orange-200/70 dark:border-orange-800/50 text-orange-700 dark:text-orange-300 text-xs font-bold"
-            >
-              <Flame size={15} className="text-orange-500 fill-orange-500" />
-              <span>{progress.streakDays}</span>
-            </div>
-
-            {/* XP */}
-            <div
-              title="Pontos de Experiência acumulados"
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200/70 dark:border-amber-800/50 text-amber-700 dark:text-amber-300 text-xs font-bold"
-            >
-              <Zap size={15} className="text-amber-500 fill-amber-500" />
-              <span>{progress.xp}</span>
-            </div>
-
-            {/* Botão Global de Romaji */}
-            <button
-              type="button"
-              onClick={toggleRomajiMode}
-              title={
-                progress.romajiMode === 'always'
-                  ? 'Modo atual: Mostrar Romaji sempre. Clique para o modo Inteligente (esconde o Romaji dos Kanas já aprendidos).'
-                  : progress.romajiMode === 'smart'
-                    ? 'Modo atual: Inteligente. Clique para o modo Nunca (Romaji só ao clicar em "ver romaji").'
-                    : 'Modo atual: Nunca mostrar Romaji automaticamente. Clique para mostrar Romaji sempre.'
-              }
-              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all ${
-                progress.romajiMode !== 'always'
-                  ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-300'
-                  : 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200'
-              }`}
-            >
-              <Languages size={15} />
-              <span className="hidden lg:inline">
-                {progress.romajiMode === 'always'
-                  ? 'Romaji: Sempre'
-                  : progress.romajiMode === 'smart'
-                    ? 'Romaji: Inteligente'
-                    : 'Romaji: Nunca'}
-              </span>
-              <span className="lg:hidden">
-                {progress.romajiMode === 'always'
-                  ? 'ABC'
-                  : progress.romajiMode === 'smart'
-                    ? 'あ/A'
-                    : 'あ'}
-              </span>
-            </button>
-
-            {/* Dark / Light Mode */}
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label="Alternar tema claro ou escuro"
-              title={progress.theme === 'dark' ? 'Mudar para modo claro' : 'Mudar para modo escuro'}
-              className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-sakura-400 transition-colors"
-            >
-              {progress.theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
-            </button>
-          </div>
+    <div className="min-h-screen flex bg-[var(--nz-bg)] text-[var(--nz-text)]">
+      {/* Sidebar desktop */}
+      <aside className="hidden md:flex w-[260px] shrink-0 flex-col sticky top-0 h-screen border-r border-[var(--nz-border)] bg-[var(--nz-sidebar)] px-3.5 py-5">
+        <div className="px-2 pb-6">{logo}</div>
+        <p className="px-2.5 pb-2 text-[11px] font-bold uppercase tracking-wider nz-text-2">Estudo</p>
+        <nav className="space-y-1" aria-label="Estudo">{studyNav.map(navLink)}</nav>
+        <p className="px-2.5 pt-5 pb-2 text-[11px] font-bold uppercase tracking-wider nz-text-2">Prática</p>
+        <nav className="space-y-1" aria-label="Prática">{practiceNav.map(navLink)}</nav>
+        <div className="mt-auto">
+          {navLink({ to: '/configuracoes', label: 'Backup & Ajustes', icon: Settings, end: false })}
         </div>
-      </header>
+      </aside>
 
-      {/* Conteúdo Principal */}
-      <main className="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
-        <Outlet />
-      </main>
+      <div className="flex-1 min-w-0 flex flex-col pb-20 md:pb-8">
+        <VoiceFallbackBanner />
+        {/* Top bar */}
+        <header className="sticky top-0 z-30 backdrop-blur-md bg-[var(--nz-bg)]/90 border-b border-[var(--nz-border)]">
+          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="md:hidden">{logo}</span>
+              <nav aria-label="Breadcrumb" className="hidden md:flex items-center gap-1.5 text-sm nz-text-2">
+                <span>Início</span>
+                <ChevronRight size={14} aria-hidden />
+                <span className="font-bold text-[var(--nz-text)]">{pageTitle}</span>
+              </nav>
+            </div>
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              <span className="nz-pill" title="Ofensiva de dias seguidos estudando" aria-label={`Ofensiva: ${progress.streakDays} dias`}>
+                <Flame size={14} className="text-amber-500" /> {progress.streakDays} dias
+              </span>
+              <span className="nz-pill" title="Pontos de experiência acumulados" aria-label={`${progress.xp} XP acumulados`}>
+                <Zap size={14} className="text-amber-400" /> {progress.xp} XP
+              </span>
+              <span className="nz-pill hidden sm:inline-flex" title="Meta diária de revisões" aria-label={`Revisões de hoje: ${reviewsToday} de ${progress.dailyReviewGoal}`}>
+                <Target size={14} className="text-sakura-500" /> {reviewsToday}/{progress.dailyReviewGoal}
+              </span>
+              <button
+                type="button"
+                onClick={toggleRomajiMode}
+                title={
+                  progress.romajiMode === 'always'
+                    ? 'Romaji: Sempre. Clique para o modo Inteligente.'
+                    : progress.romajiMode === 'smart'
+                      ? 'Romaji: Inteligente. Clique para o modo Nunca.'
+                      : 'Romaji: Nunca. Clique para mostrar sempre.'
+                }
+                className="nz-pill hover:border-[var(--nz-accent-border)] transition-colors"
+              >
+                <Languages size={14} className="text-sakura-500" />
+                <span className="hidden lg:inline">
+                  {progress.romajiMode === 'always' ? 'Romaji: Sempre' : progress.romajiMode === 'smart' ? 'Romaji: Inteligente' : 'Romaji: Nunca'}
+                </span>
+                <span className="lg:hidden font-jp">
+                  {progress.romajiMode === 'always' ? 'ABC' : progress.romajiMode === 'smart' ? 'あ/A' : 'あ'}
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label="Alternar tema claro ou escuro"
+                title={progress.theme === 'dark' ? 'Mudar para modo claro' : 'Mudar para modo escuro'}
+                className="nz-pill !px-2.5 hover:border-[var(--nz-accent-border)] transition-colors"
+              >
+                {progress.theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
+              </button>
+            </div>
+          </div>
+        </header>
 
-      {/* Navegação Inferior Mobile */}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800">
-        <div className="grid grid-cols-4 h-16">
-          {navItems.map((item) => {
+        <main className="flex-1 w-full max-w-[1200px] mx-auto px-4 sm:px-6 py-6 sm:py-7">
+          <Outlet />
+        </main>
+      </div>
+
+      {/* Navegação inferior mobile */}
+      <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[var(--nz-sidebar)]/95 backdrop-blur-md border-t border-[var(--nz-border)]" aria-label="Navegação principal">
+        <div className="grid grid-cols-5 h-16">
+          {allNav.map((item) => {
             const Icon = item.icon;
             return (
               <NavLink
@@ -157,13 +194,11 @@ export const Layout: React.FC = () => {
                 end={item.end}
                 className={({ isActive }) =>
                   `flex flex-col items-center justify-center gap-1 text-[11px] font-semibold transition-colors ${
-                    isActive
-                      ? 'text-sakura-600 dark:text-sakura-400'
-                      : 'text-slate-500 dark:text-slate-400'
+                    isActive ? 'text-sakura-500' : 'text-[var(--nz-text-2)]'
                   }`
                 }
               >
-                <Icon size={20} />
+                <Icon size={20} strokeWidth={1.7} />
                 <span>{item.label.split(' ')[0]}</span>
               </NavLink>
             );

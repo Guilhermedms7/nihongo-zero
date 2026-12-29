@@ -76,10 +76,10 @@ const LevelBadge: React.FC<{ level: KanjiCharacter['level']; className?: string 
   <span
     className={`text-[10px] leading-none px-1.5 py-1 rounded-full font-extrabold uppercase tracking-wide ${
       level === 'n5'
-        ? 'bg-sakura-100 text-sakura-700 dark:bg-sakura-900 dark:text-sakura-300'
+        ? 'bg-[var(--nz-accent-soft)] text-[var(--nz-accent-text)] border border-[var(--nz-accent-border)]'
         : level === 'n4'
-          ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900 dark:text-indigo-300'
-          : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
+          ? 'bg-[var(--nz-accent-soft)] text-[var(--nz-accent-text)] border border-[var(--nz-accent-border)]'
+          : 'nz-inner nz-text-2'
     } ${className}`}
     title={
       level === 'n5'
@@ -151,12 +151,12 @@ export const KanjiPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
+      <div className="nz-card p-6 shadow-sm space-y-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+          <h1 className="text-2xl sm:text-3xl font-extrabold ">
             {N4_COUNT > 0 ? 'Kanji N5 e N4' : 'Kanji do N5'}
           </h1>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
+          <p className="text-xs sm:text-sm nz-text-2 mt-1">
             Kanji são os caracteres de origem chinesa: cada um carrega um significado. Aqui são{' '}
             {KANJI_LIST.length} no total — os {N5_COUNT} da lista padrão do JLPT N5 (selo{' '}
             <strong>N5</strong>) e {N4_COUNT} do JLPT N4 (selo <strong>N4</strong>): os cerca de
@@ -166,11 +166,11 @@ export const KanjiPage: React.FC = () => {
             para ouvir uma palavra de exemplo, ou treine a leitura no quiz abaixo.
           </p>
         </div>
-        <details className="rounded-2xl bg-amber-50/80 dark:bg-slate-800/70 border border-amber-200/80 dark:border-slate-700 p-4">
-          <summary className="text-sm font-bold text-slate-900 dark:text-white cursor-pointer">
+        <details className="nz-inner p-4">
+          <summary className="text-sm font-bold cursor-pointer">
             ✍️ Ordem básica dos traços (para escrever à mão)
           </summary>
-          <ul className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 space-y-1 list-disc pl-5">
+          <ul className="text-xs sm:text-sm nz-text-2 mt-2 space-y-1 list-disc pl-5">
             <li>De cima para baixo: 一 → 二 → 三 (o traço de cima vem primeiro).</li>
             <li>Da esquerda para a direita: 川, e o lado esquerdo antes do direito em 明.</li>
             <li>Horizontal antes de vertical quando se cruzam: 十 começa pelo traço deitado.</li>
@@ -178,7 +178,7 @@ export const KanjiPage: React.FC = () => {
             <li>Caixa: lados e topo antes do conteúdo, base por último: 日, 国.</li>
             <li>Traços que cortam o todo vêm por último: o vertical de 中 fecha o kanji.</li>
           </ul>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">
+          <p className="text-xs nz-text-2 mt-2">
             São as regras gerais que geram a ordem de quase todos os 297 kanji daqui.
             A ordem exata, traço a traço de cada kanji, é treino de escrita à mão —
             fora do que a prova cobra (o JLPT não tem prova de escrita) e registrado
@@ -186,7 +186,7 @@ export const KanjiPage: React.FC = () => {
           </p>
         </details>
         <div className="flex flex-wrap gap-2">
-          <div className="inline-flex flex-wrap gap-1 p-1 rounded-2xl bg-slate-100 dark:bg-slate-800">
+          <div className="inline-flex flex-wrap gap-1 p-1 rounded-2xl nz-inner">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat.key}
@@ -198,7 +198,7 @@ export const KanjiPage: React.FC = () => {
                 className={`px-3.5 py-2 rounded-xl text-sm font-bold transition-all ${
                   category === cat.key
                     ? 'bg-sakura-600 text-white shadow-sm'
-                    : 'text-slate-600 dark:text-slate-300'
+                    : 'nz-text-2'
                 }`}
               >
                 {cat.label}
@@ -206,7 +206,7 @@ export const KanjiPage: React.FC = () => {
             ))}
           </div>
           <div
-            className="inline-flex flex-wrap gap-1 p-1 rounded-2xl bg-slate-100 dark:bg-slate-800"
+            className="inline-flex flex-wrap gap-1 p-1 rounded-2xl nz-inner"
             aria-label="Filtrar por nível"
           >
             {LEVELS.map((lvl) => (
@@ -219,8 +219,8 @@ export const KanjiPage: React.FC = () => {
                 }}
                 className={`px-3.5 py-2 rounded-xl text-sm font-bold transition-all ${
                   level === lvl.key
-                    ? 'bg-slate-700 text-white shadow-sm dark:bg-slate-200 dark:text-slate-900'
-                    : 'text-slate-600 dark:text-slate-300'
+                    ? 'bg-sakura-600 text-white shadow-sm'
+                    : 'nz-text-2'
                 }`}
               >
                 {lvl.label}
@@ -228,7 +228,7 @@ export const KanjiPage: React.FC = () => {
             ))}
           </div>
         </div>
-        <p className="text-xs text-slate-500 dark:text-slate-400">
+        <p className="text-xs nz-text-2">
           Cada kanji costuma ter duas leituras: <strong>on'yomi</strong> (som de origem chinesa,
           usado em palavras compostas) e <strong>kun'yomi</strong> (som japonês, usado quando o
           kanji aparece sozinho ou com hiragana). Não decore as duas agora — reconheça o desenho e
@@ -236,27 +236,27 @@ export const KanjiPage: React.FC = () => {
         </p>
       </div>
 
-      <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
+      <div className="nz-card p-6 shadow-sm space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
+            <h2 className="text-lg font-extrabold ">
               Quiz de reconhecimento
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs nz-text-2">
               Como se lê esta palavra?
               {quizUsesFilter
                 ? ' Perguntas do filtro atual.'
                 : ' Perguntas de todos os kanji — troque o filtro para praticar um tema.'}
             </p>
           </div>
-          <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
+          <span className="text-xs font-bold nz-text-2">
             Acertos: {score.correct}/{score.answered}
           </span>
         </div>
 
         <div className="flex flex-col sm:flex-row sm:items-center gap-4">
           <div className="flex items-center gap-3 shrink-0">
-            <span className="font-jp text-5xl sm:text-6xl font-extrabold text-slate-900 dark:text-white">
+            <span className="font-jp text-5xl sm:text-6xl font-extrabold ">
               {quiz.kanji.exampleWord.jp}
             </span>
             <LevelBadge level={quiz.kanji.level} />
@@ -267,19 +267,19 @@ export const KanjiPage: React.FC = () => {
               const isPicked = option === picked;
               const stateClass =
                 picked === null
-                  ? 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-sakura-300 dark:hover:border-slate-600'
+                  ? 'border-[var(--nz-border)] bg-[var(--nz-inner)] hover:border-sakura-500/40'
                   : isCorrect
-                    ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300'
+                    ? 'border-emerald-500/60 bg-emerald-500/10 text-emerald-600 dark:text-emerald-300'
                     : isPicked
-                      ? 'border-red-400 bg-red-50 dark:bg-red-950 text-red-700 dark:text-red-300'
-                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 opacity-50';
+                      ? 'border-[var(--nz-accent-border)] bg-[var(--nz-accent-soft)] text-[var(--nz-accent-text)]'
+                      : 'border-[var(--nz-border)] bg-[var(--nz-card)] opacity-50';
               return (
                 <button
                   key={option}
                   type="button"
                   disabled={picked !== null}
                   onClick={() => handleAnswer(option)}
-                  className={`rounded-2xl px-4 py-3 border-2 font-jp text-lg font-bold text-slate-900 dark:text-white transition-all active:scale-95 disabled:active:scale-100 flex items-center justify-center gap-1.5 ${stateClass}`}
+                  className={`rounded-2xl px-4 py-3 border-2 font-jp text-lg font-bold transition-all active:scale-95 disabled:active:scale-100 flex items-center justify-center gap-1.5 ${stateClass}`}
                 >
                   {option}
                   {picked !== null && isCorrect && <Check size={16} aria-hidden />}
@@ -297,7 +297,7 @@ export const KanjiPage: React.FC = () => {
                 className={`text-sm font-bold ${
                   quizCorrect
                     ? 'text-emerald-600 dark:text-emerald-400'
-                    : 'text-red-600 dark:text-red-400'
+                    : 'text-[var(--nz-accent-text)]'
                 }`}
               >
                 {quizCorrect ? 'Isso! ' : 'Não foi dessa vez. '}
@@ -311,7 +311,7 @@ export const KanjiPage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleNextQuestion}
-                className="px-4 py-2 rounded-xl bg-sakura-600 text-white text-sm font-bold shadow-sm transition-all active:scale-95"
+                className="nz-btn-primary px-4 py-2 text-sm"
               >
                 Próxima pergunta
               </button>
@@ -321,62 +321,62 @@ export const KanjiPage: React.FC = () => {
       </div>
 
       {selected && (
-        <div className="relative bg-white dark:bg-slate-900 rounded-3xl border-2 border-sakura-200 dark:border-sakura-900 p-6 shadow-md animate-fadeIn">
+        <div className="relative nz-card p-6 animate-fadeIn" style={{ borderColor: 'var(--nz-accent-border)' }}>
           <button
             type="button"
             onClick={() => setSelected(null)}
             aria-label="Fechar detalhes do kanji"
-            className="absolute top-3 right-3 z-10 p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200"
+            className="absolute top-3 right-3 z-10 p-1.5 rounded-xl nz-inner nz-text-2 hover:border-sakura-500/40"
           >
             <X size={16} />
           </button>
           <div className="flex flex-col sm:flex-row gap-5">
             <div className="flex sm:flex-col items-center gap-3 shrink-0">
-              <span className="font-jp text-7xl font-extrabold text-slate-900 dark:text-white">
+              <span className="font-jp text-7xl font-extrabold ">
                 {selected.char}
               </span>
-              <span className="text-base font-extrabold text-sakura-600 dark:text-sakura-400">
+              <span className="text-base font-extrabold text-[var(--nz-accent-text)]">
                 {selected.meaningPt}
               </span>
               <LevelBadge level={selected.level} />
             </div>
             <div className="space-y-2 text-sm">
               <p>
-                <span className="font-bold text-slate-700 dark:text-slate-200">On'yomi:</span>{' '}
+                <span className="font-bold nz-text-2">On'yomi:</span>{' '}
                 <span className="font-jp">{stripRomaji(selected.onyomi)}</span>
               </p>
               <p>
-                <span className="font-bold text-slate-700 dark:text-slate-200">Kun'yomi:</span>{' '}
+                <span className="font-bold nz-text-2">Kun'yomi:</span>{' '}
                 <span className="font-jp">{stripRomaji(selected.kunyomi)}</span>
               </p>
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-bold text-slate-700 dark:text-slate-200">Exemplo:</span>
+                <span className="font-bold nz-text-2">Exemplo:</span>
                 <span className="font-jp text-lg font-bold">{selected.exampleWord.jp}</span>
-                <span className="font-jp text-sm text-slate-500 dark:text-slate-400">
+                <span className="font-jp text-sm nz-text-2">
                   ({selected.exampleWord.kana})
                 </span>
                 {!hideRomaji && (
-                  <span className="text-sakura-600 dark:text-sakura-400 font-bold">
+                  <span className="text-[var(--nz-accent-text)] font-bold">
                     {selected.exampleWord.romaji}
                   </span>
                 )}
-                <span className="text-slate-600 dark:text-slate-300">
+                <span className="nz-text-2">
                   — {selected.exampleWord.pt}
                 </span>
                 <AudioButtons text={selected.exampleWord.kana} size="sm" />
               </div>
-              <p className="text-slate-600 dark:text-slate-300">💡 {selected.mnemonic}</p>
+              <p className="nz-text-2">💡 {selected.mnemonic}</p>
             </div>
           </div>
         </div>
       )}
 
-      <p className="text-xs text-slate-500 dark:text-slate-400">
+      <p className="text-xs nz-text-2">
         Mostrando {visible.length} {visible.length === 1 ? 'kanji' : 'kanji'}.
       </p>
 
       {visible.length === 0 ? (
-        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 text-sm text-slate-600 dark:text-slate-300">
+        <div className="nz-card p-6 text-sm nz-text-2">
           Nenhum kanji{' '}
           {level === 'extra' ? 'extra' : level === 'n4' ? 'do N4' : 'do N5'} nesta categoria —
           troque o filtro de nível ou de categoria para ver mais.
@@ -390,22 +390,22 @@ export const KanjiPage: React.FC = () => {
               onClick={() => handleSelect(kanji)}
               className={`relative rounded-2xl p-4 border-2 transition-all active:scale-95 flex flex-col items-center gap-1 ${
                 selected?.id === kanji.id
-                  ? 'border-sakura-500 bg-sakura-50/70 dark:bg-slate-800 ring-2 ring-sakura-400/30'
-                  : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-sakura-300 dark:hover:border-slate-600'
+                  ? 'border-[var(--nz-accent-border)] bg-[var(--nz-accent-soft)] ring-2 ring-sakura-500/30'
+                  : 'border-[var(--nz-border)] bg-[var(--nz-inner)] hover:border-sakura-500/40'
               }`}
             >
-              <Volume2 size={13} className="absolute top-2 left-2 text-slate-300 dark:text-slate-600" />
+              <Volume2 size={13} className="absolute top-2 left-2 nz-text-2" />
               <LevelBadge level={kanji.level} className="absolute top-2 right-2" />
-              <span className="font-jp text-5xl font-extrabold text-slate-900 dark:text-white">
+              <span className="font-jp text-5xl font-extrabold ">
                 {kanji.char}
               </span>
-              <span className="text-xs font-bold text-sakura-600 dark:text-sakura-400">
+              <span className="text-xs font-bold text-[var(--nz-accent-text)]">
                 {kanji.meaningPt}
               </span>
-              <span className="font-jp text-xs text-slate-500 dark:text-slate-400">
+              <span className="font-jp text-xs nz-text-2">
                 {kanji.exampleWord.jp}{hideRomaji ? '' : ` (${kanji.exampleWord.romaji})`}
               </span>
-              <span className="text-[10px] font-semibold text-slate-400 dark:text-slate-500">
+              <span className="text-[10px] font-semibold nz-text-2">
                 {unlockedIds.has(kanji.id)
                   ? `✓ no SRS · ${kanjiUnlockLabel(kanji)}`
                   : `🔒 ${kanjiUnlockLabel(kanji)}`}

@@ -123,7 +123,7 @@ export const LessonPlayerPage: React.FC = () => {
       moduleObj.lessons[moduleObj.lessons.length - 1]?.id === lesson.id;
 
     return (
-      <div className="max-w-2xl mx-auto bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-10 text-center shadow-md space-y-6">
+      <div className="max-w-2xl mx-auto nz-card p-6 sm:p-10 text-center space-y-6">
         <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-amber-400 to-sakura-500 text-white flex items-center justify-center mx-auto shadow-lg">
           <Trophy size={40} />
         </div>
@@ -141,7 +141,7 @@ export const LessonPlayerPage: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
-          <div className="rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 p-4">
+          <div className="rounded-2xl bg-amber-500/10 border border-amber-500/20 p-4">
             <span className="text-xs font-bold text-amber-700 dark:text-amber-400 uppercase">
               Recompensa de Estudo
             </span>
@@ -150,8 +150,8 @@ export const LessonPlayerPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="rounded-2xl bg-sakura-50 dark:bg-slate-800 border border-sakura-200 dark:border-slate-700 p-4">
-            <span className="text-xs font-bold text-sakura-700 dark:text-sakura-400 uppercase">
+          <div className="nz-inner p-4">
+            <span className="text-xs font-bold nz-text-2 uppercase">
               Kanas da Lição
             </span>
             <p className="font-jp text-xl font-bold text-slate-900 dark:text-white mt-1">
@@ -175,8 +175,8 @@ export const LessonPlayerPage: React.FC = () => {
             ? Math.round((firstTry / examExercises.length) * 100)
             : 0;
           return (
-            <div className="rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 p-4 text-left space-y-2">
-              <span className="text-xs font-bold text-indigo-700 dark:text-indigo-300 uppercase">
+            <div className="nz-inner p-4 text-left space-y-2">
+              <span className="text-xs font-bold nz-text-2 uppercase">
                 {lesson.exam.title} — placar da primeira tentativa
               </span>
               <p className="text-2xl font-extrabold text-slate-900 dark:text-white">
@@ -204,7 +204,7 @@ export const LessonPlayerPage: React.FC = () => {
           {isLastLessonOfModule ? (
             <Link
               to={`/dialogo/${moduleObj.id}`}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition-all"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-sakura-600 hover:bg-sakura-700 text-white font-bold text-sm shadow-sm transition-all"
             >
               <MessageCircle size={18} />
               <span>
@@ -226,7 +226,7 @@ export const LessonPlayerPage: React.FC = () => {
 
           <Link
             to={`/trilha/${moduleUnit(moduleObj)}`}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm transition-colors"
+            className="w-full sm:w-auto nz-btn-quiet px-5 py-3.5 rounded-2xl"
           >
             <span>Voltar para a Trilha</span>
           </Link>
@@ -257,19 +257,19 @@ export const LessonPlayerPage: React.FC = () => {
         </div>
 
         {/* Barra de Progresso da Lição */}
-        <div className="h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+        <div className="nz-progress">
           <div
-            className="h-full rounded-full bg-sakura-600 transition-all duration-300"
+            
             style={{ width: `${progressPercent}%` }}
           />
         </div>
       </div>
 
       {/* Card do Passo Atual */}
-      <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-8 shadow-sm space-y-6">
+      <div className="nz-card p-5 sm:p-8 space-y-6">
         {/* Cabeçalho do Passo */}
-        <div className="border-b border-slate-100 dark:border-slate-800 pb-4">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sakura-600 dark:text-sakura-400 mb-1">
+        <div className="border-b border-[var(--nz-border)] pb-4">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sakura-600 dark:text-sakura-400/90 mb-1">
             {currentStep.type === 'theory' && (
               <>
                 <BookOpen size={15} /> <span>Explicação Descomplicada</span>
@@ -327,13 +327,13 @@ export const LessonPlayerPage: React.FC = () => {
             )}
 
             {currentStep.tipBox && (
-              <div className="rounded-2xl bg-amber-50/90 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 p-4 flex items-start gap-3">
+              <div className="rounded-2xl bg-amber-500/10 border border-amber-500/20 p-4 flex items-start gap-3">
                 <Lightbulb className="text-amber-500 shrink-0 mt-0.5" size={20} />
                 <div className="space-y-1">
-                  <h3 className="text-sm font-bold text-amber-900 dark:text-amber-300">
+                  <h3 className="text-sm font-bold text-amber-900 dark:text-amber-100/90">
                     {currentStep.tipBox.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-amber-900/90 dark:text-amber-200/90 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-amber-900/80 dark:text-amber-100/70 leading-relaxed">
                     {currentStep.tipBox.text}
                   </p>
                 </div>
@@ -349,12 +349,12 @@ export const LessonPlayerPage: React.FC = () => {
                   {currentStep.examples.map((ex, i) => (
                     <div
                       key={i}
-                      className="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70 p-4 flex flex-wrap items-center justify-between gap-3"
+                      className="nz-inner p-4 flex flex-wrap items-center justify-between gap-3"
                     >
                       <div>
                         <JapaneseText jp={ex.jp} romaji={ex.romaji} pt={ex.pt} size="md" />
                         {ex.literalPt && (
-                          <p className="text-xs text-indigo-600 dark:text-indigo-400 mt-1">
+                          <p className="text-xs nz-text-2 mt-1">
                             🧱 Ordem literal: &ldquo;{ex.literalPt}&rdquo;
                           </p>
                         )}
@@ -397,14 +397,14 @@ export const LessonPlayerPage: React.FC = () => {
                 return (
                   <div
                     key={v.id}
-                    className="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 p-4 flex flex-col justify-between gap-3"
+                    className="nz-inner p-4 flex flex-col justify-between gap-3"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <JapaneseText jp={v.jp} romaji={v.romaji} pt={v.pt} size="lg" />
                       <AudioButtons text={v.jp} size="sm" />
                     </div>
                     {v.note && (
-                      <p className="text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200/70 dark:border-slate-700/60 pt-2">
+                      <p className="text-xs nz-text-2 border-t border-[var(--nz-border)] pt-2">
                         💡 {v.note}
                       </p>
                     )}
@@ -526,7 +526,7 @@ export const LessonPlayerPage: React.FC = () => {
           type="button"
           onClick={handlePrevStep}
           disabled={stepIndex === 0}
-          className="inline-flex items-center gap-2 px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+          className="nz-btn-quiet px-4 py-3 rounded-2xl disabled:opacity-40 disabled:cursor-not-allowed"
         >
           <ArrowLeft size={16} />
           <span>Anterior</span>

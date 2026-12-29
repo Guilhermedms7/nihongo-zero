@@ -1,10 +1,10 @@
 # Mapa JLPT N4 — cobertura da Unidade N4 (25 módulos, fechada)
 
 > Estado final desta etapa, com selo honesto: a Unidade N4 tem 25 módulos
-> (numerados do 1 dentro da unidade, depois dos 33 do N5) e fecha o
+> (numerados do 1 dentro da unidade, depois dos 36 do N5) e fecha o
 > **curso de japonês básico completo do zero ao N4** — gramática do nível
 > ensinada e praticada, vocabulário acumulado na faixa estimada das
-> ~1.500 palavras de conteúdo, 297 kanji apresentados, leitura em kanji
+> ~1.620 palavras de conteúdo, 297 kanji apresentados, leitura em kanji
 > misto cobrada, listening cronometrado e simulado final no formato da
 > prova. As ressalvas reais estão no fim deste mapa; a régua da
 > conferência (fontes e fatos) está em
@@ -15,9 +15,9 @@
 
 | Critério | N4 acumulado (referência aprox.) | Trilha (N5 + Unidade N4) |
 |---|---|---|
-| Módulos / lições | — | 58 módulos (33 N5 + 25 N4), 174 lições (99 + 75), 58 mini-diálogos (129 + 100 = 229 trocas) |
-| Exercícios | — | **1.081** (514 N5 + 567 N4). Na Unidade N4: 262 múltipla escolha, 87 escuta, 71 construtor em blocos, 144 digitação (produção) e 3 shadowing (produção oral guiada) |
-| Cartões de vocabulário | ~1.500 palavras acumuladas | **1.715 cartões** (828 N5 + 887 novos no N4), ~1.500 de conteúdo (estimativa abaixo) |
+| Módulos / lições | — | 61 módulos (36 N5 + 25 N4), 183 lições (108 + 75), 61 mini-diálogos (138 + 100 = 238 trocas) |
+| Exercícios | — | **1.135** (568 N5 + 567 N4). Na Unidade N4: 262 múltipla escolha, 87 escuta, 71 construtor em blocos, 144 digitação (produção) e 3 shadowing (produção oral guiada) |
+| Cartões de vocabulário | ~1.500 palavras acumuladas | **1.835 cartões** (948 N5 + 887 novos no N4), ~1.620 de conteúdo (estimativa abaixo) |
 | Kanji | ~300 acumulados | **297 apresentados**: 104 da lista padrão do N5 + 193 do N4, nenhum extra |
 | Gramática | lista padrão N4 | coberta (abaixo), com parcial declarado |
 
@@ -29,9 +29,11 @@ atendimento, que também viram flashcard. Descontando esses baldes, são
 **cerca de 823 palavras de conteúdo** novas no N4 (os módulos temáticos
 16–24 acrescentaram 378 palavras de conteúdo, ensinadas em contexto e
 recicladas; os 15 cartões duplicados do N5 foram removidos na auditoria
-final). Somando às 682 de conteúdo do N5, o acumulado fica em
-**~1.500 palavras de conteúdo** (faixa razoável: ~1.475–1.530) — a
-estimativa das listas padrão para o N4 acumulado. Nenhuma lista é
+final). Somando às ~802 de conteúdo do N5 (após os módulos-ponte 34–36), o
+acumulado fica em **~1.620 palavras de conteúdo** (faixa honesta:
+~1.595–1.650) — acima da estimativa clássica de ~1.500 das listas
+padrão para o N4 acumulado, porque as listas de referência variam e o
+reforço do N5 soma ao N4 completo. Nenhuma lista é
 oficial do JLPT desde 2010 (ver `padrao-basico.md`).
 
 ### Kanji: 297 apresentados, rótulos corrigidos
@@ -75,10 +77,14 @@ kanji já apresentados.
   áudio uma única vez, 45s por questão, placar da primeira tentativa,
   incluindo contrações da fala casual (〜てる/〜ちゃう/〜なきゃ/〜とく)
   e shadowing guiado.
-- **Simulado final**: 20 questões nas quatro seções (vocabulário em uso,
-  gramática, leitura, escuta) cobrindo os módulos 1–24, tempos declarados
-  por questão, placar por seção, arco de formatura — sem prometer nota
-  oficial (a prova real dura 115 min; este é uma amostra de estudo).
+- **Simulado final**: 20 questões em quatro categorias de prática
+  (vocabulário em uso, gramática, leitura, escuta) cobrindo os módulos
+  1–24, tempos declarados por questão, placar por categoria, arco de
+  formatura — sem prometer nota oficial. A prova real do N4 tem três
+  seções (vocabulário 25 min; gramática/leitura 55 min; listening
+  35 min; 115 min no total), agrupadas em duas seções de pontuação
+  (conhecimento da língua/leitura 0–120 e listening 0–60); as quatro
+  categorias do app são uma divisão de estudo, não o formato oficial.
 - **Narrativa**: a Yumi acompanha o aluno do N5 à formatura do N4 com
   papel consistente (amiga/guia), e o diálogo final fecha o arco
   (prova, viagem, até logo).
@@ -102,9 +108,10 @@ kanji já apresentados.
   não cobra fala/escrita).
 - **Escrita à mão**: regras gerais da ordem dos traços na página de
   kanji; a ordem exata traço a traço de cada kanji é treino fora do app.
-- **Áudio**: conteúdo novo sem MP3 pré-gerado usa a voz `ja-JP` do
-  navegador (fallback); a lista única para regenerar está em
-  [`audio-pendente.md`](audio-pendente.md).
+- **Áudio**: os MP3 de todo o conteúdo atual foram gerados e
+  versionados (5.983 textos); conteúdo futuro sem MP3 usa a voz
+  `ja-JP` do navegador (fallback) até a regeneração com
+  `node scripts/generate-audio.cjs`.
 
 ## 🔴 Fora do escopo (não é buraco do N4)
 

@@ -1,8 +1,9 @@
-# Mapa JLPT N5 — cobertura da trilha (33 módulos)
+# Mapa JLPT N5 — cobertura da trilha (36 módulos)
 
 > Estado desta etapa, sem selo exagerado: a gramática da lista padrão do N5
-> está coberta e praticada; o vocabulário de conteúdo é mais fino que o do
-> exame; kanji é reconhecimento, não leitura cobrada. Abaixo, o que está
+> está coberta e praticada; o vocabulário de conteúdo fecha na faixa da
+> estimativa clássica após os módulos-ponte 34–36; kanji é reconhecimento
+> e leitura em kanji misto no N4, não leitura cobrada nesta unidade. Abaixo, o que está
 > coberto, o que está parcial e o que falta — com os números contados no
 > código, não de memória.
 
@@ -10,13 +11,13 @@
 
 | Critério | N5 (referência aprox.) | Trilha |
 |---|---|---|
-| Módulos / lições | — | 33 módulos, 99 lições, 33 mini-diálogos (129 trocas, ≥3 opções cada) |
-| Exercícios | — | **514**: 226 múltipla escolha, 98 escuta, 104 construtor em blocos, 86 digitação (produção) |
+| Módulos / lições | — | 36 módulos, 108 lições, 36 mini-diálogos (138 trocas, ≥3 opções cada) |
+| Exercícios | — | **568**: 253 múltipla escolha, 107 escuta, 104 construtor em blocos, 104 digitação (produção) |
 | Cartões de vocabulário | ~800 palavras | **948 cartões**, **~802 palavras de conteúdo** após o reforço dos módulos-ponte 34–36 (baldes abaixo) |
 | Kanji | ~100 | **104** da lista padrão do N5 (297 com o N4; rótulos corrigidos na auditoria final) |
 | Gramática | lista padrão N5 | coberta (abaixo), com parcial/faltando declarados |
 
-### Os 828 cartões, por balde
+### Os 948 cartões, por balde
 
 Nem todo cartão é "palavra nova": padrões, partículas, números e frases
 prontas também viram flashcard — e é honesto separar.
@@ -45,16 +46,16 @@ lista de 800 palavras de conteúdo, e nenhuma lista é oficial do JLPT.
 - Adjetivos い/な completos (presente, negativo, passado, 〜かった/〜くなかった/〜じゃなかった), 〜くなります/〜になります
 - Indefinidos なにか・どこか・だれか・いつか × だれも・なにも〜ない
 - Números até まん, preços, horas, calendário (meses, dias do mês, duração), contadores, noites de hotel, **まる** para ler quarto/telefone dígito a dígito (さんまるご = 305)
-- **Mecânica de estudo**: produção por digitação (86 exercícios, kana ou romaji), alternativas embaralhadas a cada entrada na lição, ocultação progressiva do romaji (some dos kana dominados; modo Nunca só ao clicar), SRS nos 828 cartões, e **reciclagem**: os módulos temáticos 24–32 praticam a gramática dos módulos 1–23 em contexto novo
+- **Mecânica de estudo**: produção por digitação (104 exercícios, kana ou romaji), alternativas embaralhadas a cada entrada na lição, ocultação progressiva do romaji (some dos kana dominados; modo Nunca só ao clicar), SRS nos 948 cartões, e **reciclagem**: os módulos temáticos 24–32 praticam a gramática dos módulos 1–23 em contexto novo
 - **Módulo 33**: conteúdo final assumido (conectores, frequência, despedidas) ensinado antes de cobrado, revisão guiada que mistura a trilha inteira e simulado de 10 questões com 4 alternativas
 
 ## 🟡 Parcial
 
 - **Vocabulário de conteúdo**: ~802 palavras contra ~800 da estimativa clássica (reforço dos módulos-ponte 34–36). A cobertura temática (comida, casa, cidade, escola/trabalho, natureza, saúde, pessoas, lazer/cultura, calendário) é ampla, mas item a item não é a lista do exame — e não existe lista oficial para conferir.
-- **Kanji**: 103 do N5 + 23 extras apresentados com leituras, mnemônico e exemplo — para **reconhecimento**. A trilha ensina e cobra em kana por desenho pedagógico; ler texto em kanji misto, como o exame cobra, é treino que fica por conta do aluno com a página /kanji.
+- **Kanji**: 104 da lista padrão do N5 apresentados com leituras, mnemônico e exemplo — para **reconhecimento** nesta unidade (a leitura cobrada em kanji misto entra na Unidade N4). A trilha do N5 ensina e cobra em kana por desenho pedagógico.
 - **Simulado**: 10 questões estilo exame (leitura em kana, listening, 4 alternativas, tempo sugerido, contagem da primeira tentativa e faixas de prontidão), mas **não é simulado oficial**: o app não impõe cronômetro, não limita repetições de áudio e não promete nota. Quem impõe as regras é o aluno.
 - **Forma simples (plain)**: ensinada como peça gramatical (つもり/まえに/ことができる/と思います/といいます/とき) e no sistema de conjugação, não como registro informal completo de conversa entre amigos.
-- **Listening**: 98 exercícios de escuta com áudio repetível e velocidade lenta — ótimo para estudar, diferente da prova, onde o áudio toca uma vez.
+- **Listening**: 107 exercícios de escuta com áudio repetível e velocidade lenta — ótimo para estudar, diferente da prova, onde o áudio toca uma vez.
 
 ## 🔴 Faltando nesta etapa (fechado na Unidade N4)
 
@@ -63,7 +64,7 @@ lista de 800 palavras de conteúdo, e nenhuma lista é oficial do JLPT.
 - Listening **cronometrado** e simulado por seções — fechados no módulo
   25 do N4 (áudio uma vez, placar da primeira tentativa).
 - (Fechado no reforço 34–36) As ~120 palavras de conteúdo que separavam os 682 dos ~800 —
-  o acumulado fecha em ~1.500 palavras de conteúdo no fim do N4.
+  o acumulado fecha em ~1.620 palavras de conteúdo no fim do N4 (ver mapa do N4).
 - Registro informal completo e keigo avançado seguem fora do básico
   (parcial declarado no mapa do N4).
 
@@ -71,6 +72,6 @@ lista de 800 palavras de conteúdo, e nenhuma lista é oficial do JLPT.
 
 Forma potencial, passiva, causativa, condicionais 〜たら/〜ば/〜なら/〜と,
 〜ように/〜ために/〜のに/〜はず, 〜てしまう/〜ておく/〜てみる, keigo básico,
-297 kanji e ~1.500 palavras de conteúdo no acumulado. Mapa completo em
+297 kanji e ~1.620 palavras de conteúdo no acumulado. Mapa completo em
 [`mapa-n4.md`](mapa-n4.md); a régua da conferência, em
 [`padrao-basico.md`](padrao-basico.md).

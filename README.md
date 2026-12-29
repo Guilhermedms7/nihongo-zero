@@ -1,6 +1,6 @@
 # 🌸 Nihongo Zero — Japonês do Absoluto Zero
 
-Aplicação web **100% estática, gratuita e sem backend** para ensinar Japonês do Absoluto Zero para falantes de Português Brasileiro, pronta para deploy gratuito no **Cloudflare Pages**. A trilha cobre o **N5 completo** (33 módulos).
+Aplicação web **100% estática, gratuita e sem backend** para ensinar Japonês do Absoluto Zero para falantes de Português Brasileiro, pronta para deploy gratuito no **Cloudflare Pages**. A trilha tem duas unidades: o **N5 completo** (33 módulos) e a **Unidade N4** (15 módulos, numerados do 1 dentro da unidade).
 
 ## ✨ Funcionalidades Principais
 
@@ -30,12 +30,28 @@ Aplicação web **100% estática, gratuita e sem backend** para ensinar Japonês
   23. *Adjetivos Completos & Indefinidos* (passado/negativo de adjetivos, `〜くなります`/`〜になります`, `なにか`/`だれも〜ない`).
   24–32. *Vocabulário temático com reciclagem da gramática* (comida, casa, cidade, escola/trabalho, natureza, saúde, pessoas, lazer/cultura, calendário/contadores — cerca de 45 cartões novos por módulo, praticados nas estruturas dos módulos 1–23).
   33. *Revisão & Simulado honesto* (conteúdo final assumido — conectores incl. `だから`, frequência e despedidas —, revisão guiada, simulado de 10 questões com 4 alternativas e tempo sugerido, e diálogo de formatura).
-- **828 cartões de vocabulário** desbloqueados ao longo da trilha, com notas em português. Nem todos são "palavras de conteúdo": são 682 de conteúdo, 36 padrões gramaticais, 16 partículas, 62 números/contadores e 32 formas prontas (contagem e baldes em [`docs/mapa-n5.md`](docs/mapa-n5.md)).
+- **Unidade N4 em 15 Módulos (45 lições + 15 mini-diálogos, 60 trocas de conversa)**, numerados do 1 dentro da unidade, depois do N5:
+  1. *Consigo Fazer: A Forma Potencial* (receita por grupo a partir de `〜ことができる`, objeto com `が`, `みえる`/`きこえる` × `みられる`/`きける`).
+  2. *Se e Quando: 〜たら e 〜と* (hipótese, sequência e descoberta com `〜たら`; resultado natural com `〜と`, sem pedido depois).
+  3. *Se... Então: 〜ば e 〜なら* (condição geral e conselho `〜ばいい`; `〜なら` sobre o tópico do outro; os quatro condicionais lado a lado).
+  4. *Acabei Fazendo, Deixei Pronto, Vou Experimentar* (`〜てしまう`, `〜ておく`, `〜てみる`; `〜ちゃう` só para reconhecer).
+  5. *Fui Elogiado, Fui Pego pela Chuva* (passiva por grupo, agente com `に`, passiva de incômodo e das coisas feitas).
+  6. *Fazer, Deixar e Pedir Licença* (causativa por grupo, `〜に〜させる` × `〜を〜させる`, `〜させてください`; causativa-passiva só para reconhecer).
+  7. *Finalidade & Mudança* (`〜ために` × `〜ように`, `〜ようになる`, `〜ようにする`, `〜ことにする` × `〜ことになる`).
+  8. *Aparência & Inferência* (`〜そうです` × `〜そうだ`, `〜らしい`/`〜みたい`/`〜ようだ`, `〜はずだ`, `〜わけだ` — pela fonte da informação).
+  9. *Keigo Básico* (sonkeigo e kenjougo essenciais, `お〜ください`, `〜ていただけませんか`, roteiros de loja/hotel/telefone).
+  10. *Quem Faz, o Que Acontece* (pares `じどうし` × `たどうし` e resultado intencional com `〜てある` × `〜ている`).
+  11. *O Tempo em Foco* (`〜ところ`, `〜たばかり`, `〜ばかり`, `〜うちに`, `〜あいだ` × `〜あいだに`).
+  12. *Revisão & Simulado da Leva* (`〜まま`, `〜っぱなし` para reconhecimento, discurso indireto com `〜といっていました`/`〜とききました` e simulado guiado de 7 questões com tempo sugerido).
+  13. *Trabalho e Sociedade* (empresa e reunião com `ぎじろく`/`ていあん`/`ぎろん`/`しょうにん`, contrato e férias `けいやく`/`ゆうきゅう`/`てんしょく`, salário e impostos `しょうきゅう`/`ぜいきん`/`のうぜい`, sociedade `しゃかい`/`けいざい`/`せいじ`/`ほうりつ`/`けんり`/`ぎむ`/`せんきょ` — e `〜てほしい` × `〜たい` e `〜てもらう`/`〜ていただく` aprofundados).
+  14. *Saúde e Vida Diária* (sintomas `しょうじょう`/`ずつう`/`はきけ`/`めまい`/`アレルギー`, `しんだん`/`けんさ`/`ちりょう`/`しゅじゅつ`, prevenção e seguro `よぼう`/`ワクチン`/`けんこうほけん`, prefeitura e banco `しやくしょ`/`まどぐち`/`じゅうみんひょう`/`こうざ` — e `〜たて`/`〜がち`/`〜っぽい` só para reconhecer, com o aviso de que as listas variam entre N4 e N3).
+  15. *Natureza, Notícias e Opiniões* (clima e desastres `きこう`/`こうう`/`ぼうさい`/`さいがい`/`つなみ`, meio ambiente `かんきょう`/`おんだんか`/`おせん`/`エネルギー`/`リサイクル`, notícias `きじ`/`ほうどう`/`とうけい`/`こくさい`, opiniões `はんたい`/`さんせい`/`けんかい`/`へいわ`/`ふっこう` — e `〜について`, `〜によって` e `〜にたいして` ao lado do `〜によると`).
+- **1.340 cartões de vocabulário** desbloqueados ao longo da trilha, com notas em português — 828 do N5 e 512 novos do N4. Nem todos são "palavras de conteúdo": no N5 são 682 de conteúdo, 36 padrões gramaticais, 16 partículas, 62 números/contadores e 32 formas prontas (contagem e baldes em [`docs/mapa-n5.md`](docs/mapa-n5.md)); no N4, cerca de 460 dos 512 são conteúdo, para um acumulado estimado de ~1.140 palavras de conteúdo, em direção às ~1.500 do N4 (estimativa e limites em [`docs/mapa-n4.md`](docs/mapa-n4.md)).
 - **Apoio Inteligente de Romaji, com ocultação progressiva:** o romaji some sozinho das palavras formadas só por kana já dominados (modo inteligente), pode ficar sempre visível ou só aparecer ao clicar (modo Nunca) — para a leitura em kana virar hábito, não muleta.
 - **Áudio Nativo Gratuito (`ja-JP`):** Áudios pré-gerados + Web Speech API com reprodução em velocidade normal (`1.0x`) e lenta (`0.65x`), mais aviso amigável de fallback. Conteúdo sem arquivo de áudio (por exemplo, texto novo ainda não incluído no manifesto) usa a voz `ja-JP` do navegador automaticamente — ver [Áudio: fallback e geração](#-áudio-fallback-e-geração).
 - **Tabela Kana Completa:** 92 caracteres básicos (46 Hiragana + 46 Katakana) com som, mnemônicos visuais em português e palavra de exemplo — **mais o kana avançado**: dakuten/handakuten (`が ざ だ ば ぱ...`), combinações yōon (`きゃ しゃ ちゃ...`) e os sons especiais `っ`, `ー` e vogais longas.
-- **Kanji:** 126 no total — os 103 da lista padrão do N5 e 23 extras úteis fora das listas (marcados como extra) — com leituras on/kun, mnemônico, palavra de exemplo com áudio e quiz de reconhecimento. É apresentação para **reconhecimento**; a trilha ensina e cobra em kana.
-- **508 exercícios** (220 de múltipla escolha, 98 de escuta, 104 de construtor de frases em blocos e 86 de digitação/produção em kana ou romaji) — com alternativas **embaralhadas** a cada entrada na lição (a resposta certa não mora sempre na primeira opção), romaji/tradução ocultos por padrão com revelar por clique, feedback explicativo e chat simulado nos diálogos.
+- **Kanji:** 297 no total — os 103 da lista padrão do N5, 171 do N4 (274 da lista padrão acumulada, rumo aos ~300) e 23 extras úteis fora das listas (marcados como extra) — com leituras on/kun, mnemônico e palavra de exemplo com áudio. É apresentação para **reconhecimento**; a trilha ensina e cobra em kana.
+- **819 exercícios** — 508 no N5 (220 de múltipla escolha, 98 de escuta, 104 de construtor de frases em blocos e 86 de digitação/produção em kana ou romaji) e 311 na Unidade N4 (132, 45, 44 e 90, respectivamente) — com alternativas **embaralhadas** a cada entrada na lição (a resposta certa não mora sempre na primeira opção), feedback explicativo e chat simulado nos diálogos.
 - **Flashcards com Repetição Espaçada (SRS):** cada cartão é agendado (estilo SM-2 simplificado) conforme sua avaliação — *Errei / Difícil / Bom / Fácil* — com fila de vencidos, estatísticas, meta diária de revisões e XP sem farm. Progresso antigo é migrado automaticamente.
 - **Conquistas:** marcos de lições, kana, ofensiva, revisões e XP na página de configurações.
 - **Persistência Local + Backup JSON:** Salva progresso, XP, ofensiva diária, Kanas dominados e agendamento SRS no `localStorage`, com exportação e importação em `.json` (com sanitização dos dados importados).
@@ -55,7 +71,7 @@ npm run validate  # só a validação de conteúdo (ids referenciados, exercíci
 npm run build     # type-check + build de produção
 ```
 
-A validação de conteúdo garante que lições, kana, vocabulário, exercícios e diálogos não tenham referências quebradas nem opções corretas duplicadas — e que a **progressão pedagógica** se sustente: todo kana desbloqueado foi apresentado em `kana-intro` na mesma lição ou antes (sem desbloqueios fantasma ou duplicados), os 92 kana básicos são apresentados até o fim da trilha e cada palavra é desbloqueada exatamente na lição declarada. Rode antes de adicionar conteúdo novo. O CI (GitHub Actions) executa validação, testes e build a cada push/PR.
+A validação de conteúdo garante que lições, kana, vocabulário, exercícios e diálogos das duas unidades (N5 e N4) não tenham referências quebradas nem opções corretas duplicadas — e que a **progressão pedagógica** se sustente: todo kana desbloqueado foi apresentado em `kana-intro` na mesma lição ou antes (sem desbloqueios fantasma ou duplicados), os 92 kana básicos são apresentados até o fim da trilha e cada palavra é desbloqueada exatamente na lição declarada. Rode antes de adicionar conteúdo novo. O CI (GitHub Actions) executa validação, testes e build a cada push/PR.
 
 ## 🔊 Áudio: fallback e geração
 
@@ -82,5 +98,8 @@ O script coleta os textos de kana, kanji (pela leitura em kana), vocabulário e 
 
 ## 🎯 Cobertura do JLPT N5 — sem selo exagerado
 
-A trilha cobre a gramática da lista padrão do N5 e apresenta 828 cartões (682 palavras de conteúdo — o exame cobra cerca de 800 palavras, então o vocabulário de conteúdo é o ponto mais fino da cobertura) e 126 kanji para reconhecimento (103 do N5 + 23 extras). Limites ditos com todas as letras: a leitura em kanji misto do exame aqui é **reconhecimento** na página de kanji, não leitura cobrada em texto; o simulado do módulo 33 **não é oficial** nem cronometrado pelo app (10 questões, tempo sugerido, contagem da primeira tentativa por você); e nenhuma lista de vocabulário/kanji é oficial do JLPT. O mapa detalhado — coberto, parcial e faltando — vive em [`docs/mapa-n5.md`](docs/mapa-n5.md).
+A trilha cobre a gramática da lista padrão do N5 e apresenta 828 cartões (682 palavras de conteúdo — o exame cobra cerca de 800 palavras, então o vocabulário de conteúdo é o ponto mais fino da cobertura) e, dessa etapa, 126 kanji para reconhecimento (103 do N5 + 23 extras; a Unidade N4 acrescentou 171, totalizando 297). Limites ditos com todas as letras: a leitura em kanji misto do exame aqui é **reconhecimento** na página de kanji, não leitura cobrada em texto; o simulado do módulo 33 **não é oficial** nem cronometrado pelo app (10 questões, tempo sugerido, contagem da primeira tentativa por você); e nenhuma lista de vocabulário/kanji é oficial do JLPT. O mapa detalhado — coberto, parcial e faltando — vive em [`docs/mapa-n5.md`](docs/mapa-n5.md).
 
+## 🎯 Cobertura do JLPT N4 — sem selo exagerado
+
+A Unidade N4 (15 módulos, 45 lições, 15 diálogos) cobre o núcleo gramatical do nível — potencial, os quatro condicionais, `〜てしまう`/`〜ておく`/`〜てみる`, passiva, causativa, `〜ように`/`〜ために`/`〜ようになる`/`〜ことにする`, `〜そう`/`〜らしい`/`〜みたい`/`〜ようだ`/`〜はず`/`〜わけ`, keigo básico, transitividade com `〜てある`, `〜ところ`/`〜ばかり`/`〜うちに`/`〜あいだに`, `〜まま`, discurso indireto básico, `〜てほしい`/`〜てもらう` aprofundados e `〜について`/`〜によって`/`〜にたいして` — e os módulos temáticos 13–15 fecham trabalho/sociedade, saúde/vida diária e natureza/notícias. Mas **não é o N4 inteiro**: são 512 cartões novos (~460 de conteúdo; acumulado estimado de ~1.140 palavras de conteúdo, em direção às ~1.500 do nível, faltando ~360) e 297 kanji apresentados (103 N5 + 171 N4 + 23 extras; 274 só da lista padrão, rumo a ~300), ainda para **reconhecimento**. Causativa-passiva, `〜っぱなし` e os sufixos de fronteira `〜たて`/`〜がち`/`〜っぽい` entram só para reconhecer, o simulado do módulo 12 é guiado e da primeira leva (7 questões, **não oficial**, sem cronômetro do app, sem cobrir os módulos 13–15), e leitura em kanji misto e listening cronometrado em condições de prova ainda não existem. O mapa detalhado — coberto, parcial e faltando, com os números contados no código — vive em [`docs/mapa-n4.md`](docs/mapa-n4.md).

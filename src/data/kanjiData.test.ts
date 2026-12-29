@@ -44,11 +44,10 @@ const N4_2 = [
 const KANA_ONLY = /^[぀-ヿー・！？。、\s]+$/;
 
 describe('kanjiData', () => {
-  it('tem os 103 kanji do N5 e 23 extras (e 171 do N4 quando a unidade entra), todos com level preenchido', () => {
-    const n4Count = KANJI_LIST.filter((k) => k.level === 'n4').length;
-    expect([0, 171]).toContain(n4Count);
-    expect(KANJI_LIST).toHaveLength(126 + n4Count);
+  it('tem os 103 kanji do N5, 171 do N4 e 23 extras, todos com level preenchido', () => {
+    expect(KANJI_LIST).toHaveLength(297);
     expect(KANJI_LIST.filter((k) => k.level === 'n5')).toHaveLength(103);
+    expect(KANJI_LIST.filter((k) => k.level === 'n4')).toHaveLength(171);
     expect(KANJI_LIST.filter((k) => k.level === 'extra')).toHaveLength(23);
     for (const kanji of KANJI_LIST) {
       expect(['n5', 'n4', 'extra'], `${kanji.id} sem level válido`).toContain(kanji.level);
@@ -62,10 +61,7 @@ describe('kanjiData', () => {
     expect(allN4).toHaveLength(171);
     expect(new Set(allN4).size).toBe(171);
     const n4Chars = KANJI_LIST.filter((k) => k.level === 'n4').map((k) => k.char);
-    // Na branch só-N5 a leva ainda não entrou; com a Unidade N4, é exata.
-    if (n4Chars.length > 0) {
-      expect([...n4Chars].sort()).toEqual([...allN4].sort());
-    }
+    expect([...n4Chars].sort()).toEqual([...allN4].sort());
     for (const char of allN4) {
       expect(EXTRAS, `${char} não pode ser extra e n4`).not.toContain(char);
       expect(FORMERLY_MISSING_N5, `${char} não pode ser n5 e n4`).not.toContain(char);

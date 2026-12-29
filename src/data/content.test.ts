@@ -30,11 +30,12 @@ function expectUnique(ids: string[], label: string) {
 }
 
 describe('estrutura geral', () => {
-  it('Unidade N5: 33 módulos/99 lições; Unidade N4 ainda vazia nesta branch', () => {
+  it('Unidade N5: 33 módulos/99 lições; Unidade N4: 15 módulos numerados do 1', () => {
     expect(N5_MODULES_LIST).toHaveLength(33);
     expect(N5_LESSONS).toHaveLength(99);
-    // N4 entra em PR próprio; nesta branch a unidade vem vazia.
-    expect(N4_MODULES_LIST).toHaveLength(0);
+    // N4 é criado em paralelo: antes da integração a lista vem vazia;
+    // depois, são exatamente os 9 módulos planejados.
+    expect(N4_MODULES_LIST).toHaveLength(15);
     expect(N4_LESSONS).toHaveLength(N4_MODULES_LIST.length * 3);
     expect(MODULES_LIST).toHaveLength(N5_MODULES_LIST.length + N4_MODULES_LIST.length);
     expect(ALL_LESSONS).toHaveLength(N5_LESSONS.length + N4_LESSONS.length);

@@ -32,6 +32,21 @@ import { MODULE_30 } from './modules/module30';
 import { MODULE_31 } from './modules/module31';
 import { MODULE_32 } from './modules/module32';
 import { MODULE_33 } from './modules/module33';
+import { N4_MODULE_1 } from './modules/n4module1';
+import { N4_MODULE_2 } from './modules/n4module2';
+import { N4_MODULE_3 } from './modules/n4module3';
+import { N4_MODULE_4 } from './modules/n4module4';
+import { N4_MODULE_5 } from './modules/n4module5';
+import { N4_MODULE_6 } from './modules/n4module6';
+import { N4_MODULE_7 } from './modules/n4module7';
+import { N4_MODULE_8 } from './modules/n4module8';
+import { N4_MODULE_9 } from './modules/n4module9';
+import { N4_MODULE_10 } from './modules/n4module10';
+import { N4_MODULE_11 } from './modules/n4module11';
+import { N4_MODULE_12 } from './modules/n4module12';
+import { N4_MODULE_13 } from './modules/n4module13';
+import { N4_MODULE_14 } from './modules/n4module14';
+import { N4_MODULE_15 } from './modules/n4module15';
 
 export const N5_MODULES_LIST: Module[] = [
   MODULE_1,
@@ -69,8 +84,27 @@ export const N5_MODULES_LIST: Module[] = [
   MODULE_33,
 ];
 
-/** Unidade N4: ainda sem módulos nesta branch (entra em PR próprio). */
-export const N4_MODULES_LIST: Module[] = [];
+/**
+ * Unidade N4: módulos numerados do 1 dentro da unidade (unit: 'n4',
+ * ids 'mod-n4-<n>' / 'n4-m<n>-l<k>' / 'dlg-n4-m<n>').
+ */
+export const N4_MODULES_LIST: Module[] = [
+  N4_MODULE_1,
+  N4_MODULE_2,
+  N4_MODULE_3,
+  N4_MODULE_4,
+  N4_MODULE_5,
+  N4_MODULE_6,
+  N4_MODULE_7,
+  N4_MODULE_8,
+  N4_MODULE_9,
+  N4_MODULE_10,
+  N4_MODULE_11,
+  N4_MODULE_12,
+  N4_MODULE_13,
+  N4_MODULE_14,
+  N4_MODULE_15,
+];
 
 /** Trilha completa, em ordem de estudo: N5 inteiro, depois N4. */
 export const MODULES_LIST: Module[] = [...N5_MODULES_LIST, ...N4_MODULES_LIST];

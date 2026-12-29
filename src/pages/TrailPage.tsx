@@ -5,6 +5,7 @@ import {
   Puzzle,
   Coffee,
   Compass,
+  MapPin,
   CheckCircle2,
   Play,
   MessageCircle,
@@ -23,6 +24,8 @@ const MODULE_ICONS = {
   Puzzle,
   Coffee,
   Compass,
+  MapPin,
+  Clock,
 };
 
 const ACCENT_STYLES: Record<
@@ -62,6 +65,20 @@ const ACCENT_STYLES: Record<
     headerBg: 'bg-gradient-to-r from-emerald-50/90 to-teal-50/30 dark:from-slate-900 dark:to-slate-900',
     iconBg: 'bg-emerald-600 text-white',
     btn: 'bg-emerald-600 hover:bg-emerald-700 text-white',
+  },
+  sky: {
+    badge: 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-200 border border-sky-200 dark:border-sky-800',
+    border: 'border-slate-200 dark:border-slate-800',
+    headerBg: 'bg-gradient-to-r from-sky-50/90 to-cyan-50/30 dark:from-slate-900 dark:to-slate-900',
+    iconBg: 'bg-sky-600 text-white',
+    btn: 'bg-sky-600 hover:bg-sky-700 text-white',
+  },
+  violet: {
+    badge: 'bg-violet-100 text-violet-800 dark:bg-violet-950 dark:text-violet-200 border border-violet-200 dark:border-violet-800',
+    border: 'border-slate-200 dark:border-slate-800',
+    headerBg: 'bg-gradient-to-r from-violet-50/90 to-purple-50/30 dark:from-slate-900 dark:to-slate-900',
+    iconBg: 'bg-violet-600 text-white',
+    btn: 'bg-violet-600 hover:bg-violet-700 text-white',
   },
 };
 

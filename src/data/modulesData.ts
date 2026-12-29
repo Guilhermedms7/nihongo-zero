@@ -3,8 +3,10 @@ import { MODULE_1 } from './modules/module1';
 import { MODULE_2 } from './modules/module2';
 import { MODULE_3 } from './modules/module3';
 import { MODULE_4 } from './modules/module4';
+import { MODULE_5 } from './modules/module5';
+import { MODULE_6 } from './modules/module6';
 
-export const MODULES_LIST: Module[] = [MODULE_1, MODULE_2, MODULE_3, MODULE_4];
+export const MODULES_LIST: Module[] = [MODULE_1, MODULE_2, MODULE_3, MODULE_4, MODULE_5, MODULE_6];
 
 export const ALL_LESSONS: Lesson[] = MODULES_LIST.flatMap((m) => m.lessons);
 

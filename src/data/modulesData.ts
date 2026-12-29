@@ -13,6 +13,12 @@ import { MODULE_11 } from './modules/module11';
 import { MODULE_12 } from './modules/module12';
 import { MODULE_13 } from './modules/module13';
 import { MODULE_14 } from './modules/module14';
+import { MODULE_15 } from './modules/module15';
+import { MODULE_16 } from './modules/module16';
+import { MODULE_17 } from './modules/module17';
+import { MODULE_18 } from './modules/module18';
+import { MODULE_19 } from './modules/module19';
+import { MODULE_20 } from './modules/module20';
 
 export const MODULES_LIST: Module[] = [
   MODULE_1,
@@ -29,6 +35,12 @@ export const MODULES_LIST: Module[] = [
   MODULE_12,
   MODULE_13,
   MODULE_14,
+  MODULE_15,
+  MODULE_16,
+  MODULE_17,
+  MODULE_18,
+  MODULE_19,
+  MODULE_20,
 ];
 
 export const ALL_LESSONS: Lesson[] = MODULES_LIST.flatMap((m) => m.lessons);

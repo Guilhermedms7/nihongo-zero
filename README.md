@@ -4,7 +4,7 @@ Aplicação web **100% estática, gratuita e sem backend** para ensinar Japonês
 
 ## ✨ Funcionalidades Principais
 
-- **Trilha Guiada em 14 Módulos (42 Lições Completas + 14 Mini-Diálogos):**
+- **Trilha Guiada em 20 Módulos (60 Lições Completas + 20 Mini-Diálogos) — rumo ao JLPT N5:**
   1. *Boas-vindas ao Japonês & Primeiros Sons* (Hiragana/Katakana/Kanji em 1 min, Vogais, Linha K e cumprimentos).
   2. *Quem Sou Eu & Peças de Lego* (Novos Hiraganas, `Watashi wa ... desu`, partículas `は` e `か`).
   3. *Katakana Descomplicado & Pedidos* (Palavras estrangeiras como `コーヒー`, `ゲーム`, `テレビ`, `ホテル`, `これ/それ` e `... ください`).
@@ -19,11 +19,17 @@ Aplicação web **100% estática, gratuita e sem backend** para ensinar Japonês
   12. *Compras, Roupas & Cores* (cores com `[cor]の[peça]`, roupas e tamanho, experimentar com `〜てみてもいいですか`, razões com `から`).
   13. *Dinheiro, Preços & Ienes* (números grandes `ひゃく`/`せん`/`まん` com mudanças sonoras, preços em `えん`, total com `ぜんぶで`, troco, cartão × dinheiro vivo, liquidação `セール`/`はんがく`/`ただ`).
   14. *Trabalho, Estudos & Planos* (`しごと`/`かいしゃ`/`アルバイト`, ação em curso e estado com `〜ています`, planos com `つもり`, `いそがしい` × `ひま` e `やすみ`).
-- **236 palavras de vocabulário** desbloqueadas ao longo da trilha, com notas em português.
+  15. *Sequência & Rotina* (`〜てから`, `〜まえに`, `〜あとで`, `〜たり〜たりします`).
+  16. *Experiências & Conselhos* (`〜たことがあります`, `まだ〜ていません`, `〜たほうがいい`/`〜ないほうがいい`).
+  17. *Forma ない: Regras & Obrigações* (forma `ない` completa, `〜ないでください`, `〜てはいけません`, `〜なければなりません`, `〜なくてもいいです`).
+  18. *Dar, Receber & Favores* (`あげます`/`もらいます`/`くれます`, favores com forma `て`).
+  19. *Viagem & Hotel* (reserva, check-in, contador de noites, aeroporto e baldeação).
+  20. *Opiniões, Potencial & Formatura* (`〜と思います`, `〜ことができます`, `〜でしょう`, kanji `本`/`語` e diálogo final).
+- **332 palavras de vocabulário** desbloqueadas ao longo da trilha, com notas em português.
 - **Apoio Inteligente de Romaji:** Alterne globalmente entre *"Mostrar Romaji sempre"* e *"Esconder Romaji dos Kanas que já aprendi"*.
 - **Áudio Nativo Gratuito (`ja-JP`):** Áudios pré-gerados + Web Speech API com reprodução em velocidade normal (`1.0x`) e lenta (`0.65x`), mais aviso amigável de fallback. Conteúdo sem arquivo de áudio usa a voz do navegador automaticamente.
 - **Tabela Kana Completa:** 92 caracteres básicos (46 Hiragana + 46 Katakana) com som, mnemônicos visuais em português e palavra de exemplo — **mais o kana avançado**: dakuten/handakuten (`が ざ だ ば ぱ...`), combinações yōon (`きゃ しゃ ちゃ...`) e os sons especiais `っ`, `ー` e vogais longas.
-- **Primeiros Kanji:** 20 kanji essenciais (números, dias da semana, natureza e `人`) com leituras on/kun, mnemônico e palavra de exemplo com áudio.
+- **Primeiros Kanji:** 22 kanji essenciais (números, dias da semana, natureza, `人` e a dupla `本`/`語` de `日本語`) com leituras on/kun, mnemônico e palavra de exemplo com áudio.
 - **Construtor de Frases em Blocos, Quizzes Explicativos e Chat Simulado.**
 - **Flashcards com Repetição Espaçada (SRS):** cada cartão é agendado (estilo SM-2 simplificado) conforme sua avaliação — *Errei / Difícil / Bom / Fácil* — com fila de vencidos, estatísticas, meta diária de revisões e XP sem farm. Progresso antigo é migrado automaticamente.
 - **Conquistas:** marcos de lições, kana, ofensiva, revisões e XP na página de configurações.
@@ -53,3 +59,7 @@ A validação de conteúdo garante que lições, kana, vocabulário, exercícios
    - **Build command:** `npm run build`
    - **Build output directory:** `dist`
 3. O arquivo `public/_redirects` (`/* /index.html 200`) é copiado automaticamente para `dist/_redirects`, garantindo suporte total às rotas SPA do React Router sem erro 404.
+
+## 🎯 Rumo ao JLPT N5
+
+A trilha está sendo expandida até cobrir o N5 de verdade (gramática, vocabulário e kanji), em levas com qualidade pedagógica acima de velocidade. O mapa de cobertura — coberto / parcial / faltando — vive em [`docs/mapa-n5.md`](docs/mapa-n5.md).

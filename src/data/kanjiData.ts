@@ -11,12 +11,11 @@ export interface KanjiCharacter {
     pt: string;
   };
   mnemonic: string; // Dica visual criativa em português
-  category: 'numero' | 'tempo' | 'natureza' | 'pessoa';
+  category: 'numero' | 'tempo' | 'natureza' | 'pessoa' | 'lingua';
 }
 
-// Primeiros kanji: números de 1 a 10, os sete da semana/natureza (日月火水木金土)
-// e 人・山・川 — 20 no total. 本 (livro/origem) e 語 (língua) ficam para a
-// próxima leva, junto de 日本語 (nihongo) por inteiro.
+// Primeiros kanji: números de 1 a 10, os sete da semana/natureza (日月火水木金土),
+// 人・山・川 e a dupla 本・語 (de 日本語) — 22 no total.
 //
 // IDs: números pelo som mais comum ao contar (yon, nana, kyuu) e os demais pelo
 // kunyomi, que é a palavra quando o kanji aparece sozinho (yama, kawa, hito).
@@ -226,6 +225,27 @@ export const KANJI_LIST: KanjiCharacter[] = [
     exampleWord: { jp: '川', kana: 'かわ', romaji: 'kawa', pt: 'Rio' },
     mnemonic: 'Três linhas de água descendo em paralelo: a correnteza de um RIO.',
     category: 'natureza',
+  },
+  // Língua e livros (a dupla de 日本語)
+  {
+    id: 'kanji-hon',
+    char: '本',
+    meaningPt: 'Livro / origem',
+    onyomi: 'ホン (hon)',
+    kunyomi: 'もと (moto)',
+    exampleWord: { jp: '本', kana: 'ほん', romaji: 'hon', pt: 'Livro' },
+    mnemonic: 'Uma árvore (木) com um traço marcando a raiz: a ORIGEM. Do papel da árvore nasce o LIVRO — e 日本 (nihon) é a origem do sol!',
+    category: 'lingua',
+  },
+  {
+    id: 'kanji-kotoba',
+    char: '語',
+    meaningPt: 'Língua / palavra',
+    onyomi: 'ゴ (go)',
+    kunyomi: 'かた・る (kataru)',
+    exampleWord: { jp: '日本語', kana: 'にほんご', romaji: 'nihongo', pt: 'Língua japonesa' },
+    mnemonic: 'À esquerda, o radical de falar; à direita, cinco bocas contando histórias: é a LÍNGUA, a palavra falada. 日本語 = língua da origem do sol!',
+    category: 'lingua',
   },
 ];
 

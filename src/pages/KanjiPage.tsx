@@ -10,6 +10,7 @@ const CATEGORIES: { key: KanjiCharacter['category'] | 'all'; label: string }[] =
   { key: 'tempo', label: 'Dias e tempo' },
   { key: 'natureza', label: 'Natureza' },
   { key: 'pessoa', label: 'Pessoa' },
+  { key: 'lingua', label: 'Língua e livros' },
 ];
 
 export const KanjiPage: React.FC = () => {
@@ -33,7 +34,7 @@ export const KanjiPage: React.FC = () => {
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
             Kanji são os caracteres de origem chinesa: cada um carrega um significado. Comece por
-            estes {KANJI_LIST.length} — números, dias da semana e natureza — que aparecem em todo
+            estes {KANJI_LIST.length} — números, dias da semana, natureza e a dupla de 日本語 — que aparecem em todo
             lugar no Japão. Toque em um kanji para ouvir uma palavra de exemplo.
           </p>
         </div>

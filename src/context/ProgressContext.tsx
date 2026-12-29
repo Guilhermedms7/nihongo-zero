@@ -4,7 +4,7 @@ import { computeNextStreak, isValidISODate, todayLocalISO } from '../lib/dates';
 import { reviewXp, sanitizeSrsCards, scheduleReview } from '../lib/srs';
 import { LESSON_BY_ID, MODULE_BY_ID } from '../data/modulesData';
 import { KANA_BY_ID } from '../data/kanaData';
-import { ADVANCED_KANA_LIST } from '../data/kanaAdvanced';
+import { ADVANCED_KANA_BY_ID, ADVANCED_KANA_LIST } from '../data/kanaAdvanced';
 import { VOCAB_BY_ID } from '../data/vocabularyData';
 
 const STORAGE_KEY = 'nihongo_zero_progress_v1';
@@ -150,7 +150,7 @@ export const ProgressProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     const alreadyDone = progress.completedLessons.includes(lessonId);
     const xpGained = alreadyDone ? 15 : lesson.xpReward;
     const kanaCharsFromLesson = lesson.unlockedKanaIds
-      .map((id) => KANA_BY_ID[id]?.char)
+      .map((id) => (KANA_BY_ID[id] ?? ADVANCED_KANA_BY_ID[id])?.char)
       .filter((c): c is string => Boolean(c));
     const newlyUnlockedKana = kanaCharsFromLesson.filter(
       (c) => !progress.masteredKana.includes(c)

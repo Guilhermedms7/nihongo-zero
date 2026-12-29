@@ -23,8 +23,8 @@ function expectUnique(ids: string[], label: string) {
 }
 
 describe('estrutura geral', () => {
-  it('tem 6 módulos numerados em sequência, cada um com 3 lições e 1 diálogo', () => {
-    expect(MODULES_LIST).toHaveLength(6);
+  it('tem 8 módulos numerados em sequência, cada um com 3 lições e 1 diálogo', () => {
+    expect(MODULES_LIST).toHaveLength(8);
     MODULES_LIST.forEach((mod, i) => {
       expect(mod.number).toBe(i + 1);
       expect(mod.lessons).toHaveLength(3);
@@ -141,5 +141,54 @@ describe('exercícios e diálogos', () => {
       const exercises = lesson.steps.filter((s) => s.type === 'exercise');
       expect(exercises.length, `${lesson.id} com poucos exercícios`).toBeGreaterThanOrEqual(2);
     }
+  });
+});
+
+describe('progressão pedagógica (pré-requisitos)', () => {
+  it('todo kana desbloqueado foi apresentado em kana-intro na mesma lição ou antes, sem duplicar', () => {
+    const introduced = new Set<string>();
+    const unlockedOnce = new Set<string>();
+    for (const lesson of ALL_LESSONS) {
+      for (const step of lesson.steps) {
+        if (step.type === 'kana-intro') step.kanaIds.forEach((id) => introduced.add(id));
+      }
+      for (const id of lesson.unlockedKanaIds) {
+        expect(introduced.has(id), `${lesson.id} desbloqueia ${id} sem kana-intro prévio`).toBe(true);
+        expect(unlockedOnce.has(id), `${id} desbloqueado duas vezes (${lesson.id})`).toBe(false);
+        unlockedOnce.add(id);
+      }
+    }
+  });
+
+  it('os 92 kana básicos são apresentados e desbloqueados até o fim da trilha', () => {
+    const introduced = new Set<string>();
+    const unlocked = new Set<string>();
+    for (const lesson of ALL_LESSONS) {
+      for (const step of lesson.steps) {
+        if (step.type === 'kana-intro') step.kanaIds.forEach((id) => introduced.add(id));
+      }
+      lesson.unlockedKanaIds.forEach((id) => unlocked.add(id));
+    }
+    for (const kana of ALL_KANA) {
+      expect(introduced.has(kana.id), `${kana.id} (${kana.char}) nunca é apresentado`).toBe(true);
+      expect(unlocked.has(kana.id), `${kana.id} (${kana.char}) nunca é desbloqueado`).toBe(true);
+    }
+  });
+
+  it('vocabulário é desbloqueado exatamente na lição declarada, uma única vez', () => {
+    const unlockCount = new Map<string, number>();
+    for (const lesson of ALL_LESSONS) {
+      for (const id of lesson.unlockedVocabIds) {
+        unlockCount.set(id, (unlockCount.get(id) ?? 0) + 1);
+        expect(VOCAB_BY_ID[id]?.lessonId, `${id} desbloqueado em ${lesson.id}, declarado em ${VOCAB_BY_ID[id]?.lessonId}`).toBe(lesson.id);
+      }
+    }
+    for (const [id, count] of unlockCount) {
+      expect(count, `${id} desbloqueado ${count} vezes`).toBe(1);
+    }
+  });
+
+  it('ids de steps são únicos em toda a trilha', () => {
+    expectUnique(ALL_LESSONS.flatMap((l) => l.steps.map((s) => s.id)), 'steps');
   });
 });

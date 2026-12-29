@@ -246,18 +246,18 @@ export const TrailPage: React.FC = () => {
     progress.completedLessons.includes(l.id)
   ).length;
 
-  // Trilha agrupada por unidade: N5 (33 módulos) e N4 (numeração recomeça
-  // do 1). Unidade vazia (N4 antes da integração do conteúdo) não aparece.
+  // Trilha agrupada por seção: N5 (33 módulos) e N4 (numeração recomeça
+  // do 1). Seção vazia (N4 antes da integração do conteúdo) não aparece.
   const units = [
     {
       key: 'n5' as const,
-      label: 'Unidade N5',
+      label: 'Seção 1 · N5',
       subtitle: 'Do zero absoluto ao básico completo: kana, frases do dia a dia e os primeiros kanji.',
       modules: N5_MODULES_LIST,
     },
     {
       key: 'n4' as const,
-      label: 'Unidade N4',
+      label: 'Seção 2 · N4',
       subtitle: 'O próximo nível: gramática intermediária inicial, mais vocabulário e kanji.',
       modules: N4_MODULES_LIST,
     },
@@ -436,7 +436,7 @@ export const TrailPage: React.FC = () => {
         );
       })()}
 
-      {/* Trilha visual agrupada por unidade (N5, depois N4) */}
+      {/* Trilha visual agrupada por seção (N5, depois N4) */}
       {units.map((unit) => {
         const unitLessons = unit.modules.flatMap((m) => m.lessons);
         const unitDone = unitLessons.filter((l) =>
@@ -524,7 +524,7 @@ export const TrailPage: React.FC = () => {
                   {mod.lessons.map((lesson, idx) => {
                     const isDone = progress.completedLessons.includes(lesson.id);
                     const isNext = nextLesson.id === lesson.id && !isDone;
-                    // Número da lição dentro da unidade (N5: 1–99; N4 recomeça do 1).
+                    // Número da lição dentro da seção (N5: 1–99; N4 recomeça do 1).
                     const unitLessonNumber =
                       unit.modules
                         .slice(0, modIdx)

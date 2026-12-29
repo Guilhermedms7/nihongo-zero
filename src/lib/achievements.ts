@@ -57,11 +57,11 @@ export function computeAchievements(progress: UserProgress): Achievement[] {
     },
     {
       // Id legado mantido (não quebrar conquistas já exibidas); a meta deixou
-      // de ser o 99 fixo e deriva da Unidade N5.
+      // de ser o 99 fixo e deriva da Seção 1 · N5.
       id: 'trinta-licoes',
       emoji: '🏯',
       title: 'Quase um sensei',
-      description: `Complete todas as ${N5_LESSONS.length} lições da Unidade N5`,
+      description: `Complete todas as ${N5_LESSONS.length} lições da Seção 1 · N5`,
       current: n5Done,
       target: N5_LESSONS.length,
     },
@@ -139,7 +139,7 @@ export function computeAchievements(progress: UserProgress): Achievement[] {
       id: 'n4-metade',
       emoji: '🧭',
       title: 'Meio caminho do N4',
-      description: `Complete metade das ${N4_LESSONS.length} lições da Unidade N4`,
+      description: `Complete metade das ${N4_LESSONS.length} lições da Seção 2 · N4`,
       current: n4Done,
       target: Math.ceil(N4_LESSONS.length / 2),
     },
@@ -163,7 +163,7 @@ export function computeAchievements(progress: UserProgress): Achievement[] {
       id: 'simulado-final',
       emoji: '🎓',
       title: 'Formatura do básico',
-      description: 'Conclua o simulado final da Unidade N4',
+      description: 'Conclua o simulado final da Seção 2 · N4',
       current: finalExamDone,
       target: 1,
     },

@@ -3,7 +3,7 @@
 > Estado desta etapa, sem selo exagerado: a gramática da lista padrão do N5
 > está coberta e praticada; o vocabulário de conteúdo fecha na faixa da
 > estimativa clássica após os módulos-ponte 34–36; kanji é reconhecimento
-> e leitura em kanji misto no N4, não leitura cobrada nesta unidade. Abaixo, o que está
+> e leitura em kanji misto no N4, não leitura cobrada nesta seção. Abaixo, o que está
 > coberto, o que está parcial e o que falta — com os números contados no
 > código, não de memória.
 
@@ -52,12 +52,12 @@ lista de 800 palavras de conteúdo, e nenhuma lista é oficial do JLPT.
 ## 🟡 Parcial
 
 - **Vocabulário de conteúdo**: ~802 palavras contra ~800 da estimativa clássica (reforço dos módulos-ponte 34–36). A cobertura temática (comida, casa, cidade, escola/trabalho, natureza, saúde, pessoas, lazer/cultura, calendário) é ampla, mas item a item não é a lista do exame — e não existe lista oficial para conferir.
-- **Kanji**: 104 da lista padrão do N5 apresentados com leituras, mnemônico e exemplo — para **reconhecimento** nesta unidade (a leitura cobrada em kanji misto entra na Unidade N4). A trilha do N5 ensina e cobra em kana por desenho pedagógico.
+- **Kanji**: 104 da lista padrão do N5 apresentados com leituras, mnemônico e exemplo — para **reconhecimento** nesta seção (a leitura cobrada em kanji misto entra na Seção 2 · N4). A trilha do N5 ensina e cobra em kana por desenho pedagógico.
 - **Simulado**: 10 questões estilo exame (leitura em kana, listening, 4 alternativas, tempo sugerido, contagem da primeira tentativa e faixas de prontidão), mas **não é simulado oficial**: o app não impõe cronômetro, não limita repetições de áudio e não promete nota. Quem impõe as regras é o aluno.
 - **Forma simples (plain)**: ensinada como peça gramatical (つもり/まえに/ことができる/と思います/といいます/とき) e no sistema de conjugação, não como registro informal completo de conversa entre amigos.
 - **Listening**: 107 exercícios de escuta com áudio repetível e velocidade lenta — ótimo para estudar, diferente da prova, onde o áudio toca uma vez.
 
-## 🔴 Faltando nesta etapa (fechado na Unidade N4)
+## 🔴 Faltando nesta etapa (fechado na Seção 2 · N4)
 
 - Leitura cobrada em **kanji misto** — fechada nos módulos 16–25 do N4
   (furigana revelável, cronômetro no módulo final).
@@ -68,7 +68,7 @@ lista de 800 palavras de conteúdo, e nenhuma lista é oficial do JLPT.
 - Registro informal completo e keigo avançado seguem fora do básico
   (parcial declarado no mapa do N4).
 
-## Unidade N4 (fechada)
+## Seção 2 · N4 (fechada)
 
 Forma potencial, passiva, causativa, condicionais 〜たら/〜ば/〜なら/〜と,
 〜ように/〜ために/〜のに/〜はず, 〜てしまう/〜ておく/〜てみる, keigo básico,

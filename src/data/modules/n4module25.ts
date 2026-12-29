@@ -1,7 +1,7 @@
 import { Module } from '../../types';
 
 // N4 Módulo 25 — Leitura, Escuta e Simulado Final (formatura).
-// Fecha a unidade: leitura em kanji misto cronometrada, listening em
+// Fecha a seção: leitura em kanji misto cronometrada, listening em
 // condições de prova (áudio uma vez) e simulado de 20 questões nas
 // quatro categorias de prática, cobrindo os módulos 1–24. Placar da primeira
 // tentativa por seção; sem promessa de nota oficial.
@@ -12,7 +12,7 @@ export const N4_MODULE_25: Module = {
   title: 'Leitura, Escuta e Simulado Final',
   subtitle: 'Kanji misto cronometrado, listening uma vez só e a formatura do básico',
   description:
-    'O módulo de encerramento da Unidade N4 e do curso básico: leitura de textos cotidianos em kanji misto com cronômetro e furigana revelável, listening em condições de prova (áudio uma única vez) e um simulado final de 20 questões — vocabulário em uso, gramática, leitura e escuta — cobrindo todos os módulos da unidade, com placar por categoria e arco de formatura com a Yumi. Formato próximo ao da prova real (115 minutos, só múltipla escolha), sem prometer nota oficial.',
+    'O módulo de encerramento da Seção 2 · N4 e do curso básico: leitura de textos cotidianos em kanji misto com cronômetro e furigana revelável, listening em condições de prova (áudio uma única vez) e um simulado final de 20 questões — vocabulário em uso, gramática, leitura e escuta — cobrindo todos os módulos da seção, com placar por categoria e arco de formatura com a Yumi. Formato próximo ao da prova real (115 minutos, só múltipla escolha), sem prometer nota oficial.',
   iconName: 'GraduationCap',
   accentColor: 'amber',
   lessons: [
@@ -528,10 +528,10 @@ export const N4_MODULE_25: Module = {
         {
           id: 'n4-m25-l3-s1',
           type: 'theory',
-          title: 'Simulado Final da Unidade N4',
+          title: 'Simulado Final da Seção 2 · N4',
           subtitle: 'Vocabulário, gramática, leitura e escuta',
           paragraphs: [
-            'Este é o simulado de encerramento do básico: 20 questões cobrindo os módulos 1–24 da Unidade N4, em quatro categorias de prática — vocabulário em uso, gramática, leitura de textos e escuta. (A prova real do N4 tem três seções: vocabulário; gramática e leitura juntas; e listening.) Tempos declarados: 45 segundos por questão de vocabulário/gramática, 60 por leitura, 45 por escuta com áudio uma única vez. Total sugerido: cerca de 20 minutos.',
+            'Este é o simulado de encerramento do básico: 20 questões cobrindo os módulos 1–24 da Seção 2 · N4, em quatro categorias de prática — vocabulário em uso, gramática, leitura de textos e escuta. (A prova real do N4 tem três seções: vocabulário; gramática e leitura juntas; e listening.) Tempos declarados: 45 segundos por questão de vocabulário/gramática, 60 por leitura, 45 por escuta com áudio uma única vez. Total sugerido: cerca de 20 minutos.',
             'A prova real do JLPT N4 dura 115 minutos no total (conhecimento da língua, leitura e listening) e é só múltipla escolha — sem fala nem escrita. Este simulado é uma amostra honesta desse formato, não a prova: o placar mostra sua primeira tentativa por seção e não promete nota oficial. Abaixo de 60%, revise os módulos das seções fracas; acima de 80%, você está pronto para o próximo degrau.',
           ],
           tipBox: {
@@ -948,7 +948,7 @@ export const N4_MODULE_25: Module = {
           title: 'Formatura do Básico',
           subtitle: 'Do zero ao N4: o que você construiu',
           paragraphs: [
-            'Você começou do absoluto zero: kana, primeiras frases, o N5 inteiro. Depois veio a Unidade N4 — potencial, condicionais, passiva, causativa, keigo, e os temas da vida adulta: trabalho, saúde, cidade, casa, estudo, comida, esporte, dinheiro, sentimentos, campo e cultura. São 61 módulos, 183 lições e uma língua que deixou de ser código para virar ferramenta.',
+            'Você começou do absoluto zero: kana, primeiras frases, o N5 inteiro. Depois veio a Seção 2 · N4 — potencial, condicionais, passiva, causativa, keigo, e os temas da vida adulta: trabalho, saúde, cidade, casa, estudo, comida, esporte, dinheiro, sentimentos, campo e cultura. São 61 módulos, 183 lições e uma língua que deixou de ser código para virar ferramenta.',
             'O que vem depois é escolha sua: consolidar com os flashcards (SRS) e reler os diálogos, mirar o N3, ou usar o japonês de verdade — séries sem legenda, conversa, viagem. Seja qual for o caminho, o básico está fechado e é seu. おつかれさまでした。そして、おめでとうございます！',
           ],
           tipBox: {

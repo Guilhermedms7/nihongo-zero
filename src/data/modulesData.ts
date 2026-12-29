@@ -101,7 +101,7 @@ export const N5_MODULES_LIST: Module[] = [
 ];
 
 /**
- * Unidade N4: módulos numerados do 1 dentro da unidade (unit: 'n4',
+ * Seção 2 · N4: módulos numerados do 1 dentro da seção (unit: 'n4',
  * ids 'mod-n4-<n>' / 'n4-m<n>-l<k>' / 'dlg-n4-m<n>').
  */
 export const N4_MODULES_LIST: Module[] = [

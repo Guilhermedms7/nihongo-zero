@@ -10,7 +10,7 @@ export const MODULE_36: Module = {
   title: 'Reforço N5: Verbos e Expressões',
   subtitle: 'でかけます・もどります・いってきます・ひさしぶり — falar como gente',
   description:
-    'Módulo-ponte do reforço N5: verbos do dia a dia e as expressões sociais da lista padrão que faltavam (saudações de ida e volta, agradecimentos e reações), ensinados em contexto e reciclando forma て, pedidos e o passado. É a ponte de vocabulário para a Unidade N4.',
+    'Módulo-ponte do reforço N5: verbos do dia a dia e as expressões sociais da lista padrão que faltavam (saudações de ida e volta, agradecimentos e reações), ensinados em contexto e reciclando forma て, pedidos e o passado. É a ponte de vocabulário para a Seção 2 · N4.',
   iconName: 'Users',
   accentColor: 'green',
   lessons: [

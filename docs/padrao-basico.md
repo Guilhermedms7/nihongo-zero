@@ -1,6 +1,6 @@
 # Padrão do japonês básico (N5 + N4) — o que a conferência mostrou
 
-> Registro da pesquisa feita em 2026-12-29 para fechar a Unidade N4 com
+> Registro da pesquisa feita em 2026-12-29 para fechar a Seção 2 · N4 com
 > selo honesto. Fontes consultadas: JLPT oficial (jlpt.jp), JLPT Sensei,
 > Hanabira, Minna no Nihongo e Genki (cursos de referência), moji.study.
 > Este documento é a régua contra a qual o curso foi auditado; os mapas

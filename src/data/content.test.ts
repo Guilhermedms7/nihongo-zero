@@ -23,8 +23,8 @@ function expectUnique(ids: string[], label: string) {
 }
 
 describe('estrutura geral', () => {
-  it('tem 26 módulos numerados em sequência, cada um com 3 lições e 1 diálogo', () => {
-    expect(MODULES_LIST).toHaveLength(26);
+  it('tem 29 módulos numerados em sequência, cada um com 3 lições e 1 diálogo', () => {
+    expect(MODULES_LIST).toHaveLength(29);
     MODULES_LIST.forEach((mod, i) => {
       expect(mod.number).toBe(i + 1);
       expect(mod.lessons).toHaveLength(3);

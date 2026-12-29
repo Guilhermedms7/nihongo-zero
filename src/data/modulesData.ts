@@ -25,6 +25,9 @@ import { MODULE_23 } from './modules/module23';
 import { MODULE_24 } from './modules/module24';
 import { MODULE_25 } from './modules/module25';
 import { MODULE_26 } from './modules/module26';
+import { MODULE_27 } from './modules/module27';
+import { MODULE_28 } from './modules/module28';
+import { MODULE_29 } from './modules/module29';
 
 export const MODULES_LIST: Module[] = [
   MODULE_1,
@@ -53,6 +56,9 @@ export const MODULES_LIST: Module[] = [
   MODULE_24,
   MODULE_25,
   MODULE_26,
+  MODULE_27,
+  MODULE_28,
+  MODULE_29,
 ];
 
 export const ALL_LESSONS: Lesson[] = MODULES_LIST.flatMap((m) => m.lessons);

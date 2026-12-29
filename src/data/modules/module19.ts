@@ -6,7 +6,7 @@ export const MODULE_19: Module = {
   title: 'Viagem & Hotel',
   subtitle: 'Reserve o hotel, faça check-in e se desloque sem se perder',
   description:
-    'O módulo de botar o pé na estrada: viagem e reserva (りょこう・よやく・とまります) com o contador de noites (いっぱく・にはく・さんぱく), o check-in no hotel (チェックイン・かぎ・ばんごう・おふろ・タオル) reciclando パスポート e あさごはん, e o aeroporto com os verbos de transporte (ひこうき・のります・おります・のりかえます・ちず).',
+    'O módulo de botar o pé na estrada: viagem e reserva (りょこう・よやく・とまります) com o contador de noites (いっぱく・にはく・さんぱく), o check-in no hotel (チェックイン・かぎ・ばんごう・おふろ・タオル) reciclando パスポート e あさごはん, as direções educadas こちら・そちら・あちら, e o aeroporto com os verbos de transporte (ひこうき・のります・おります・のりかえます・ちず) — uma viagem saindo de Osaka, onde você mora.',
   iconName: 'Plane',
   accentColor: 'green',
   lessons: [
@@ -16,10 +16,10 @@ export const MODULE_19: Module = {
       order: 1,
       title: 'Reserva de Viagem: りょこう・よやく・とまります',
       subtitle: 'Reserve o hotel e conte as noites do jeito certo',
-      estimatedMinutes: 11,
+      estimatedMinutes: 13,
       xpReward: 155,
       unlockedKanaIds: [],
-      unlockedVocabIds: ['v-ryokou', 'v-yoyaku', 'v-yoyaku-shimasu', 'v-tomarimasu', 'v-nanpaku', 'v-ippaku'],
+      unlockedVocabIds: ['v-ryokou', 'v-yoyaku', 'v-yoyaku-shimasu', 'v-tomarimasu', 'v-nanpaku', 'v-ippaku', 'v-toukyou'],
       steps: [
         {
           id: 'm19-l1-s1',
@@ -30,7 +30,7 @@ export const MODULE_19: Module = {
             'Viagem é りょこう (ryokou) e reserva é よやく (yoyaku). Colando o します que você já conhece, nasce o verbo reservar: よやくします (yoyaku shimasu). Com o を de objeto reciclado: ホテルをよやくします (Hoteru o yoyaku shimasu = Vou reservar um hotel). E no passado ました que você domina: ホテルをよやくしました (Hoteru o yoyaku shimashita = Reservei um hotel). Para dizer que gosta de viajar, recicle o 〜がすき: りょこうがすきです (Ryokou ga suki desu = Eu gosto de viajar / de viagem).',
             'Hospedar-se, ficar (num hotel, na casa de alguém) é とまります (tomarimasu). O lugar onde você fica leva に — o mesmo に de destino e existência: ホテルにとまります (Hoteru ni tomarimasu = Vou ficar num hotel). どこにとまりますか？ (Doko ni tomarimasu ka? = Onde você vai ficar?) E com o 〜たい de vontade reciclado, na forma prontinha とまりたい: ホテルにとまりたいです (Hoteru ni tomaritai desu = Quero ficar num hotel).',
             'Agora o contador novo: noites de hospedagem têm contador próprio, e ele muda de som! Decore a lista fechada, prontinha: いっぱく (ippaku = 1 noite), にはく (nihaku = 2 noites), さんぱく (sanpaku = 3 noites). E para perguntar: なんぱく (nanpaku = quantas noites?). なんぱくとまりますか？ (Nanpaku tomarimasu ka? = Quantas noites você vai ficar?) Resposta: にはくとまります (Nihaku tomarimasu = Vou ficar duas noites). Atenção: noite de hotel NÃO usa o ひとつ・ふたつ dos objetos — é ぱく・はく, do jeitinho da lista!',
-            'Juntando a reserva inteira, só com peças conhecidas: らいしゅう、ホテルにとまります。さんぱくとまります。もうホテルをよやくしました。(Raishuu, hoteru ni tomarimasu. Sanpaku tomarimasu. Mou hoteru o yoyaku shimashita. = Semana que vem vou ficar num hotel. Vou ficar três noites. Já reservei o hotel.) O もう (já) reciclado fecha a frase como um viajante experiente!',
+            'Juntando a reserva inteira, só com peças conhecidas: らいしゅう、ホテルにとまります。さんぱくとまります。もうホテルをよやくしました。(Raishuu, hoteru ni tomarimasu. Sanpaku tomarimasu. Mou hoteru o yoyaku shimashita. = Semana que vem vou ficar num hotel. Vou ficar três noites. Já reservei o hotel.) O もう (já) reciclado fecha a frase como um viajante experiente! E a cena é a sua: você mora em Osaka e vai passar uns dias em とうきょう (Toukyou = Tóquio) — hotel reservado, passaporte na mão.',
           ],
           tipBox: {
             title: 'Noites: いっぱく・にはく・さんぱく',
@@ -70,13 +70,10 @@ export const MODULE_19: Module = {
             id: 'ex-m19-l1-1',
             type: 'multiple-choice',
             prompt: 'Como dizer "duas noites" de hospedagem?',
-            highlightJp: 'にはく',
-            highlightRomaji: 'nihaku',
-            audioText: 'にはく',
             options: [
               {
                 id: 'opt-nihaku',
-                label: 'にはく (nihaku)',
+                label: 'にはく',
                 jp: 'にはく',
                 romaji: 'nihaku',
                 isCorrect: true,
@@ -84,7 +81,7 @@ export const MODULE_19: Module = {
               },
               {
                 id: 'opt-futatsu',
-                label: 'ふたつ (futatsu)',
+                label: 'ふたつ',
                 jp: 'ふたつ',
                 romaji: 'futatsu',
                 isCorrect: false,
@@ -92,7 +89,7 @@ export const MODULE_19: Module = {
               },
               {
                 id: 'opt-nipaku',
-                label: 'にぱく (nipaku)',
+                label: 'にぱく',
                 jp: 'にぱく',
                 romaji: 'nipaku',
                 isCorrect: false,
@@ -115,7 +112,7 @@ export const MODULE_19: Module = {
             options: [
               {
                 id: 'opt-ja-reservei',
-                label: 'Já reservei o hotel (もうホテルをよやくしました)',
+                label: 'Já reservei o hotel',
                 jp: 'もう ホテル を よやくしました',
                 romaji: 'mou hoteru o yoyaku shimashita',
                 isCorrect: true,
@@ -123,7 +120,7 @@ export const MODULE_19: Module = {
               },
               {
                 id: 'opt-quero-hotel',
-                label: 'Quero ficar num hotel (ホテルにとまりたいです)',
+                label: 'Quero ficar num hotel',
                 jp: 'ホテル に とまりたいです',
                 romaji: 'hoteru ni tomaritai desu',
                 isCorrect: false,
@@ -131,7 +128,7 @@ export const MODULE_19: Module = {
               },
               {
                 id: 'opt-tres-noites',
-                label: 'Vou ficar três noites (さんぱくとまります)',
+                label: 'Vou ficar três noites',
                 jp: 'さんぱく とまります',
                 romaji: 'sanpaku tomarimasu',
                 isCorrect: false,
@@ -172,13 +169,10 @@ export const MODULE_19: Module = {
             id: 'ex-m19-l1-4',
             type: 'multiple-choice',
             prompt: 'Na recepção, perguntam quantas noites você vai ficar. Qual é a pergunta?',
-            highlightJp: 'なんぱく とまりますか？',
-            highlightRomaji: 'Nanpaku tomarimasu ka?',
-            audioText: 'なんぱくとまりますか',
             options: [
               {
                 id: 'opt-nanpaku',
-                label: 'なんぱくとまりますか？ (Nanpaku tomarimasu ka?)',
+                label: 'なんぱくとまりますか？',
                 jp: 'なんぱく とまりますか',
                 romaji: 'nanpaku tomarimasu ka',
                 isCorrect: true,
@@ -186,7 +180,7 @@ export const MODULE_19: Module = {
               },
               {
                 id: 'opt-ikutsu',
-                label: 'いくつとまりますか？ (Ikutsu tomarimasu ka?)',
+                label: 'いくつとまりますか？',
                 jp: 'いくつ とまりますか',
                 romaji: 'ikutsu tomarimasu ka',
                 isCorrect: false,
@@ -194,7 +188,7 @@ export const MODULE_19: Module = {
               },
               {
                 id: 'opt-doko-tomari',
-                label: 'どこにとまりますか？ (Doko ni tomarimasu ka?)',
+                label: 'どこにとまりますか？',
                 jp: 'どこ に とまりますか',
                 romaji: 'doko ni tomarimasu ka',
                 isCorrect: false,
@@ -202,6 +196,22 @@ export const MODULE_19: Module = {
               },
             ],
             explanation: 'なんぱくとまりますか？ (Quantas noites vai ficar?) × どこにとまりますか？ (Onde vai ficar?) — as duas perguntas da recepção!',
+          },
+        },
+        {
+          id: 'm19-l1-s7',
+          type: 'exercise',
+          title: 'Digite: Duas Noites',
+          exercise: {
+            id: 'ex-m19-l1-t1',
+            type: 'typing',
+            prompt: 'Complete: 「ホテルに＿とまります」(Vou ficar duas noites no hotel). Digite o contador de noites, em kana ou romaji.',
+            acceptedAnswers: ['にはく', 'nihaku'],
+            answerJp: 'にはく',
+            answerRomaji: 'nihaku',
+            answerPt: 'duas noites',
+            hint: 'Duas noites muda o som: não é にぱく.',
+            explanation: 'にはくとまります — 1 noite いっぱく, 2 noites にはく, 3 noites さんぱく: o som muda na lista.',
           },
         },
       ],
@@ -212,10 +222,10 @@ export const MODULE_19: Module = {
       order: 2,
       title: 'Check-in & Quarto: チェックイン・かぎ・おふろ',
       subtitle: 'Chegue ao hotel, pegue a chave e confira o café da manhã',
-      estimatedMinutes: 11,
+      estimatedMinutes: 14,
       xpReward: 160,
       unlockedKanaIds: [],
-      unlockedVocabIds: ['v-chekkuin', 'v-kagi', 'v-bangou', 'v-ofuro', 'v-taoru'],
+      unlockedVocabIds: ['v-chekkuin', 'v-kagi', 'v-bangou', 'v-ofuro', 'v-taoru', 'v-kochira', 'v-sochira', 'v-achira', 'v-maru'],
       steps: [
         {
           id: 'm19-l2-s1',
@@ -223,7 +233,8 @@ export const MODULE_19: Module = {
           title: 'Chegando ao Hotel: チェックイン',
           subtitle: 'Chave, número do quarto, banho e toalha — com o que você já sabe',
           paragraphs: [
-            'Check-in em japonês é katakana puro: チェックイン (chekkuin). Com o します reciclado, vira verbo: チェックインします (Chekkuin shimasu = Vou fazer check-in). E o bloco mágico dos pedidos educados, para decorar prontinho: おねがいします (onegaishimasu = por favor). Ele fecha qualquer pedido: チェックインをおねがいします (Chekkuin o onegaishimasu = Check-in, por favor). Na recepção, vão pedir seu documento — e aqui recicla o 〜なければなりません da obrigação, na forma prontinha みせなければなりません (misenakereba narimasen = tenho que mostrar): パスポートをみせなければなりません (Pasupooto o misenakereba narimasen = Tenho que mostrar o passaporte).',
+            'Check-in em japonês é katakana puro: チェックイン (chekkuin). Com o します reciclado, vira verbo: チェックインします (Chekkuin shimasu = Vou fazer check-in). E o bloco mágico dos pedidos educados, para decorar prontinho: おねがいします (onegaishimasu = por favor). Ele fecha qualquer pedido: チェックインをおねがいします (Chekkuin o onegaishimasu = Check-in, por favor).',
+            'Na recepção, vão pedir seu documento — e aqui recicla o 〜なければなりません da obrigação, na forma prontinha みせなければなりません (misenakereba narimasen = tenho que mostrar): パスポートをみせなければなりません (Pasupooto o misenakereba narimasen = Tenho que mostrar o passaporte).',
             'A chave é かぎ (kagi) e número é ばんごう (bangou). Juntando com o へや (quarto) que você conhece e o の: へやのばんごう (heya no bangou = número do quarto). A pergunta recicla o なん: へやのばんごうはなんですか？ (Heya no bangou wa nan desu ka? = Qual é o número do quarto?) E pedir a chave: かぎをおねがいします (Kagi o onegaishimasu = A chave, por favor). Se perder a chave, o 〜がありません reciclado resolve: かぎがありません (Kagi ga arimasen = Não estou com a chave / a chave sumiu).',
             'No quarto, duas palavras de conforto: おふろ (ofuro = banho/banheira — o banho japonês é sagrado!) e タオル (taoru = toalha, katakana do inglês "towel"). Com o あります de existência reciclado: へやにおふろがありますか？ (Heya ni ofuro ga arimasu ka? = Tem banheira no quarto?) タオルがありますか？ (Taoru ga arimasu ka? = Tem toalha?) E a pergunta que todo hóspede faz, reciclando o あさごはん: あさごはんはありますか？ (Asagohan wa arimasu ka? = Tem café da manhã?)',
             'O check-in completo, em quatro frases: チェックインをおねがいします。パスポートをみせなければなりません。へやのばんごうはなんですか？あさごはんはありますか？(Chekkuin o onegaishimasu. Pasupooto o misenakereba narimasen. Heya no bangou wa nan desu ka? Asagohan wa arimasu ka? = Check-in, por favor. Tenho que mostrar o passaporte. Qual é o número do quarto? Tem café da manhã?) Você acabou de fazer check-in em japonês!',
@@ -252,6 +263,38 @@ export const MODULE_19: Module = {
           ],
         },
         {
+          id: 'm19-l2-s1b',
+          type: 'theory',
+          title: 'Por Aqui, Por Ali: こちら・そちら・あちら',
+          subtitle: 'A versão educada de ここ・そこ・あそこ, perfeita para a recepção',
+          paragraphs: [
+            'Você conhece ここ (aqui), そこ (aí) e あそこ (lá longe). Na recepção do hotel, a equipe usa a versão educada da mesma família: こちら (kochira = por aqui / este lado), そちら (sochira = por aí / esse lado) e あちら (achira = por ali / aquele lado). こちらへどうぞ (Kochira e douzo = Por aqui, por favor) — com o どうぞ de entregar e convidar que você viu no aniversário da Yumi.',
+            'Para indicar onde as coisas ficam: おふろはあちらです (Ofuro wa achira desu = O banho fica por ali). へやはそちらです (Heya wa sochira desu = O quarto fica por aí, desse lado). E a pergunta educada de onde fica algo troca o どこ pelo どちら (dochira), que você já viu comparando duas opções: おふろはどちらですか？ (Ofuro wa dochira desu ka? = Onde fica o banho?)',
+            'O mapa completo, do informal ao educado: ここ → こちら (perto de mim), そこ → そちら (perto de você), あそこ → あちら (longe dos dois), どこ → どちら (pergunta). Com amigos, ここ está ótimo; com a recepção, こちら soa do jeitinho certo.',
+          ],
+          tipBox: {
+            title: 'ここ × こちら',
+            text: 'ここ・そこ・あそこ・どこ é o mapa do dia a dia. こちら・そちら・あちら・どちら é o mesmo mapa em versão educada — o da recepção, da loja e das placas.',
+          },
+          examples: [
+            {
+              jp: 'こちら へ どうぞ。',
+              romaji: 'Kochira e douzo.',
+              pt: 'Por aqui, por favor.',
+            },
+            {
+              jp: 'おふろ は あちら です。',
+              romaji: 'Ofuro wa achira desu.',
+              pt: 'O banho fica por ali.',
+            },
+            {
+              jp: 'へや は どちら ですか？',
+              romaji: 'Heya wa dochira desu ka?',
+              pt: 'Onde fica o quarto?',
+            },
+          ],
+        },
+        {
           id: 'm19-l2-s2',
           type: 'vocab-intro',
           title: 'Palavras do Hotel',
@@ -266,13 +309,10 @@ export const MODULE_19: Module = {
             id: 'ex-m19-l2-1',
             type: 'multiple-choice',
             prompt: 'Como pedir "A chave, por favor" na recepção?',
-            highlightJp: 'かぎ を おねがいします。',
-            highlightRomaji: 'Kagi o onegaishimasu.',
-            audioText: 'かぎをおねがいします',
             options: [
               {
                 id: 'opt-kagi-onegai',
-                label: 'かぎをおねがいします (Kagi o onegaishimasu)',
+                label: 'かぎをおねがいします',
                 jp: 'かぎ を おねがいします',
                 romaji: 'kagi o onegaishimasu',
                 isCorrect: true,
@@ -280,7 +320,7 @@ export const MODULE_19: Module = {
               },
               {
                 id: 'opt-taoru-onegai',
-                label: 'タオルをおねがいします (Taoru o onegaishimasu)',
+                label: 'タオルをおねがいします',
                 jp: 'タオル を おねがいします',
                 romaji: 'taoru o onegaishimasu',
                 isCorrect: false,
@@ -288,7 +328,7 @@ export const MODULE_19: Module = {
               },
               {
                 id: 'opt-kagi-arimasu',
-                label: 'かぎがあります (Kagi ga arimasu)',
+                label: 'かぎがあります',
                 jp: 'かぎ が あります',
                 romaji: 'kagi ga arimasu',
                 isCorrect: false,
@@ -311,7 +351,7 @@ export const MODULE_19: Module = {
             options: [
               {
                 id: 'opt-cafe-manha',
-                label: 'Se tem café da manhã (あさごはんはありますか？)',
+                label: 'Se tem café da manhã',
                 jp: 'あさごはん は ありますか',
                 romaji: 'asagohan wa arimasu ka',
                 isCorrect: true,
@@ -319,7 +359,7 @@ export const MODULE_19: Module = {
               },
               {
                 id: 'opt-banheira',
-                label: 'Se tem banheira no quarto (へやにおふろがありますか？)',
+                label: 'Se tem banheira no quarto',
                 jp: 'へや に おふろ が ありますか',
                 romaji: 'heya ni ofuro ga arimasu ka',
                 isCorrect: false,
@@ -327,7 +367,7 @@ export const MODULE_19: Module = {
               },
               {
                 id: 'opt-toalha',
-                label: 'Se tem toalha (タオルがありますか？)',
+                label: 'Se tem toalha',
                 jp: 'タオル が ありますか',
                 romaji: 'taoru ga arimasu ka',
                 isCorrect: false,
@@ -399,6 +439,22 @@ export const MODULE_19: Module = {
             explanation: 'へやのばんごう = número do quarto. ばんごう (número) combina com qualquer coisa: でんわのばんごう seria o número do telefone!',
           },
         },
+        {
+          id: 'm19-l2-s7',
+          type: 'exercise',
+          title: 'Digite: Por Aqui, Por Favor',
+          exercise: {
+            id: 'ex-m19-l2-t1',
+            type: 'typing',
+            prompt: 'Você trabalha na recepção e indica o caminho: 「＿へどうぞ」(Por aqui, por favor). Digite a palavra educada para este lado.',
+            acceptedAnswers: ['こちら', 'kochira'],
+            answerJp: 'こちら',
+            answerRomaji: 'kochira',
+            answerPt: 'por aqui (educado)',
+            hint: 'É a versão educada de ここ.',
+            explanation: 'こちらへどうぞ — こちら é o aqui educado da recepção; o par é そちら・あちら.',
+          },
+        },
       ],
     },
     {
@@ -407,10 +463,10 @@ export const MODULE_19: Module = {
       order: 3,
       title: 'Aeroporto & Deslocamento: くうこう・ひこうき・のります',
       subtitle: 'Embarque, desça e faça baldeação com as partículas certas',
-      estimatedMinutes: 12,
+      estimatedMinutes: 14,
       xpReward: 165,
       unlockedKanaIds: [],
-      unlockedVocabIds: ['v-kuukou', 'v-hikouki', 'v-norimasu', 'v-orimasu', 'v-norikaemasu', 'v-chizu'],
+      unlockedVocabIds: ['v-kuukou', 'v-hikouki', 'v-norimasu', 'v-orimasu', 'v-norikaemasu', 'v-chizu', 'v-tsugi'],
       steps: [
         {
           id: 'm19-l3-s1',
@@ -420,7 +476,8 @@ export const MODULE_19: Module = {
           paragraphs: [
             'Aeroporto é くうこう (kuukou) e avião é ひこうき (hikouki). Com o へ de destino reciclado: くうこうへいきます (Kuukou e ikimasu = Vou ao aeroporto). E o meio de transporte com o で que você já conhece: ひこうきでいきます (Hikouki de ikimasu = Vou de avião). Até aqui, tudo reciclado!',
             'Agora o par novo: embarcar/pegar um transporte é のります (norimasu) e descer dele é おります (orimasu). E aqui mora o detalhe de ouro: você embarca NO transporte com に, mas desce NA estação/local com で. でんしゃにのります (Densha ni norimasu = Pego o trem / embarco no trem). えきでおります (Eki de orimasu = Desço na estação). Repare: のります pede に (o veículo), おります pede で (o lugar onde você desce). Decore o par com as partículas coladas!',
-            'Quando precisa trocar de trem ou ônibus, entra o のりかえます (norikaemasu = fazer baldeação/trocar): つぎのえきでのりかえます (Tsugi no eki de norikaemasu = Faço baldeação na próxima estação) — o つぎ (próximo) reciclado e o で do lugar da troca. E para não se perder, mapa é ちず (chizu): ちずをみます (Chizu o mimasu = Olho o mapa). Com o 〜てください de pedido reciclado: ちずをみせてください (Chizu o misete kudasai = Mostre-me o mapa, por favor).',
+            'As formas de のります, agora pela regra do Grupo 1 que você aprendeu: のる → のって (notte) e のった (notta) — でんしゃにのったことがあります (Densha ni notta koto ga arimasu = Já peguei trem). E おります é Grupo 2: おりる → おりて・おりた.',
+            'Quando precisa trocar de trem ou ônibus, entra o のりかえます (norikaemasu = fazer baldeação/trocar) e a palavra nova つぎ (tsugi = próximo): つぎのえきでのりかえます (Tsugi no eki de norikaemasu = Faço baldeação na próxima estação) — o つぎ colado com の e o で do lugar da troca. E para não se perder, mapa é ちず (chizu): ちずをみます (Chizu o mimasu = Olho o mapa). Com o 〜てください de pedido reciclado: ちずをみせてください (Chizu o misete kudasai = Mostre-me o mapa, por favor).',
             'A viagem inteira numa sequência: くうこうへいきます。ひこうきにのります。えきでおります。つぎのえきでのりかえます。(Kuukou e ikimasu. Hikouki ni norimasu. Eki de orimasu. Tsugi no eki de norikaemasu. = Vou ao aeroporto. Embarco no avião. Desço na estação. Faço baldeação na próxima estação.) Aeroporto, avião, trem e baldeação — você se desloca em japonês!',
           ],
           tipBox: {
@@ -461,13 +518,10 @@ export const MODULE_19: Module = {
             id: 'ex-m19-l3-1',
             type: 'multiple-choice',
             prompt: 'Como dizer "Embarco no avião"?',
-            highlightJp: 'ひこうき に のります。',
-            highlightRomaji: 'Hikouki ni norimasu.',
-            audioText: 'ひこうきにのります',
             options: [
               {
                 id: 'opt-hikouki-ni',
-                label: 'ひこうきにのります (Hikouki ni norimasu)',
+                label: 'ひこうきにのります',
                 jp: 'ひこうき に のります',
                 romaji: 'hikouki ni norimasu',
                 isCorrect: true,
@@ -475,7 +529,7 @@ export const MODULE_19: Module = {
               },
               {
                 id: 'opt-hikouki-de-nori',
-                label: 'ひこうきでのります (Hikouki de norimasu)',
+                label: 'ひこうきでのります',
                 jp: 'ひこうき で のります',
                 romaji: 'hikouki de norimasu',
                 isCorrect: false,
@@ -483,7 +537,7 @@ export const MODULE_19: Module = {
               },
               {
                 id: 'opt-hikouki-wo',
-                label: 'ひこうきをのります (Hikouki o norimasu)',
+                label: 'ひこうきをのります',
                 jp: 'ひこうき を のります',
                 romaji: 'hikouki o norimasu',
                 isCorrect: false,
@@ -506,7 +560,7 @@ export const MODULE_19: Module = {
             options: [
               {
                 id: 'opt-baldeacao',
-                label: 'Fazer baldeação na próxima estação (つぎのえきでのりかえます)',
+                label: 'Fazer baldeação na próxima estação',
                 jp: 'つぎ の えき で のりかえます',
                 romaji: 'tsugi no eki de norikaemasu',
                 isCorrect: true,
@@ -514,7 +568,7 @@ export const MODULE_19: Module = {
               },
               {
                 id: 'opt-descer',
-                label: 'Descer na próxima estação (つぎのえきでおります)',
+                label: 'Descer na próxima estação',
                 jp: 'つぎ の えき で おります',
                 romaji: 'tsugi no eki de orimasu',
                 isCorrect: false,
@@ -522,7 +576,7 @@ export const MODULE_19: Module = {
               },
               {
                 id: 'opt-embarcar',
-                label: 'Pegar o trem na próxima estação (つぎのえきででんしゃにのります)',
+                label: 'Pegar o trem na próxima estação',
                 jp: 'つぎ の えき で でんしゃ に のります',
                 romaji: 'tsugi no eki de densha ni norimasu',
                 isCorrect: false,
@@ -562,13 +616,10 @@ export const MODULE_19: Module = {
             id: 'ex-m19-l3-4',
             type: 'multiple-choice',
             prompt: 'Você está perdido e quer ver o mapa. Como pedir educadamente?',
-            highlightJp: 'ちず を みせてください。',
-            highlightRomaji: 'Chizu o misete kudasai.',
-            audioText: 'ちずをみせてください',
             options: [
               {
                 id: 'opt-chizu-misete',
-                label: 'ちずをみせてください (Chizu o misete kudasai)',
+                label: 'ちずをみせてください',
                 jp: 'ちず を みせてください',
                 romaji: 'chizu o misete kudasai',
                 isCorrect: true,
@@ -576,7 +627,7 @@ export const MODULE_19: Module = {
               },
               {
                 id: 'opt-chizu-norimasu',
-                label: 'ちずにのります (Chizu ni norimasu)',
+                label: 'ちずにのります',
                 jp: 'ちず に のります',
                 romaji: 'chizu ni norimasu',
                 isCorrect: false,
@@ -584,7 +635,7 @@ export const MODULE_19: Module = {
               },
               {
                 id: 'opt-kuukou-misete',
-                label: 'くうこうをみせてください (Kuukou o misete kudasai)',
+                label: 'くうこうをみせてください',
                 jp: 'くうこう を みせてください',
                 romaji: 'kuukou o misete kudasai',
                 isCorrect: false,
@@ -592,6 +643,22 @@ export const MODULE_19: Module = {
               },
             ],
             explanation: 'ちずをみせてください (Mostre-me o mapa, por favor) — pedido com 〜てください reciclado e a palavra nova ちず.',
+          },
+        },
+        {
+          id: 'm19-l3-s7',
+          type: 'exercise',
+          title: 'Digite: Já Peguei Trem',
+          exercise: {
+            id: 'ex-m19-l3-t1',
+            type: 'typing',
+            prompt: 'Complete a experiência: 「でんしゃに＿ことがあります」(Já peguei trem). Digite a forma た de のる.',
+            acceptedAnswers: ['のった', 'notta'],
+            answerJp: 'のった',
+            answerRomaji: 'notta',
+            answerPt: 'peguei (forma た)',
+            hint: 'のる é Grupo 1 terminado em る: vira った.',
+            explanation: 'でんしゃにのったことがあります — のる → のった pela regra do Grupo 1 (る → った).',
           },
         },
       ],
@@ -628,6 +695,14 @@ export const MODULE_19: Module = {
             isCorrect: false,
             feedback: 'Mas você já reservou! Diga もうよやくしました (já fiz a reserva) e peça o check-in com おねがいします.',
           },
+          {
+            id: 'd19-e1-c3',
+            jp: 'はい、ホテル に とまりたいです。',
+            romaji: 'Hai, hoteru ni tomaritai desu.',
+            pt: 'Sim, quero ficar no hotel.',
+            isCorrect: false,
+            feedback: 'Querer não é reservar! Você já reservou: もうよやくしました, com o チェックインをおねがいします.',
+          },
         ],
       },
       {
@@ -655,6 +730,14 @@ export const MODULE_19: Module = {
             isCorrect: false,
             feedback: 'ふたつ conta objetos! Noites usam o contador ぱく・はく: にはくとまります. E não esqueça o passaporte!',
           },
+          {
+            id: 'd19-e2-c3',
+            jp: 'はい、パスポートです。さんぱく とまります。',
+            romaji: 'Hai, pasupooto desu. Sanpaku tomarimasu.',
+            pt: 'Aqui está o passaporte. Vou ficar três noites.',
+            isCorrect: false,
+            feedback: 'O passaporte está certo, mas são duas noites: にはくとまります. Confira a reserva!',
+          },
         ],
       },
       {
@@ -681,6 +764,49 @@ export const MODULE_19: Module = {
             pt: 'Uma toalha, por favor.',
             isCorrect: false,
             feedback: 'Pedido válido em outro momento, mas primeiro agradeça a chave e descubra o número do quarto: へやのばんごうはなんですか？',
+          },
+          {
+            id: 'd19-e3-c3',
+            jp: 'あさごはん は ありますか？',
+            romaji: 'Asa-gohan wa arimasu ka?',
+            pt: 'Tem café da manhã?',
+            isCorrect: false,
+            feedback: 'Ela acabou de dizer que tem! Agradeça a chave e pergunte o número do quarto.',
+          },
+        ],
+      },
+      {
+        id: 'd19-e4',
+        speakerName: 'Recepcionista',
+        speakerAvatar: '🏨',
+        npcJp: 'へや の ばんごう は さんまるご です。へや は あちら です。あさごはん は しちじ から です。',
+        npcRomaji: 'Heya no bangou wa san-maru-go desu. Heya wa achira desu. Asa-gohan wa shichi-ji kara desu.',
+        npcPt: 'O número do quarto é 305. O quarto fica por ali. O café da manhã é a partir das sete.',
+        promptPt: 'Agradeça e confirme que entendeu, fechando o check-in:',
+        choices: [
+          {
+            id: 'd19-e4-c1',
+            jp: 'ありがとうございます。さんまるご ですね。あさごはん は しちじ から ですね。',
+            romaji: 'Arigatou gozaimasu. San-maru-go desu ne. Asa-gohan wa shichi-ji kara desu ne.',
+            pt: 'Muito obrigado. É o 305, né? E o café da manhã é a partir das sete, né?',
+            isCorrect: true,
+            feedback: 'Perfeito! Você repetiu o número e o horário para confirmar — check-in completo, chave na mão e café da manhã garantido. Boa estadia em Tóquio!',
+          },
+          {
+            id: 'd19-e4-c2',
+            jp: 'へや の ばんごう は なんですか？',
+            romaji: 'Heya no bangou wa nan desu ka?',
+            pt: 'Qual é o número do quarto?',
+            isCorrect: false,
+            feedback: 'Ela acabou de responder: さんまるご (305)! Agora agradeça e confirme repetindo o número.',
+          },
+          {
+            id: 'd19-e4-c3',
+            jp: 'チェックイン を おねがいします。',
+            romaji: 'Chekkuin o onegaishimasu.',
+            pt: 'Check-in, por favor.',
+            isCorrect: false,
+            feedback: 'O check-in já terminou! Feche agradecendo e confirmando o quarto 305 e o café das sete.',
           },
         ],
       },

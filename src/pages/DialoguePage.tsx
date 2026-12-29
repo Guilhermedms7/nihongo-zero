@@ -9,7 +9,7 @@ import {
   Trophy,
   Languages,
 } from 'lucide-react';
-import { MODULE_BY_ID, MODULES_LIST, moduleUnitLabel } from '../data/modulesData';
+import { MODULE_BY_ID, MODULES_LIST, moduleUnit, moduleUnitLabel } from '../data/modulesData';
 import { DialogueChoice } from '../types';
 import { useProgress } from '../context/ProgressContext';
 import { AudioButtons } from '../components/AudioButtons';
@@ -104,7 +104,7 @@ export const DialoguePage: React.FC = () => {
       {/* Cabeçalho */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
-          to="/"
+          to={`/trilha/${moduleUnit(moduleObj)}`}
           className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-sakura-600"
         >
           <ArrowLeft size={16} />
@@ -292,7 +292,7 @@ export const DialoguePage: React.FC = () => {
                 </Link>
               )}
               <Link
-                to="/"
+                to={`/trilha/${moduleUnit(moduleObj)}`}
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-sm"
               >
                 <span>Voltar para a Trilha</span>

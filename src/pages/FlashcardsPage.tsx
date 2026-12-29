@@ -60,7 +60,7 @@ const GRADE_BUTTONS: { grade: ReviewGrade; label: string; hint: string; classNam
     grade: 'easy',
     label: 'Fácil',
     hint: 'espaça mais',
-    className: 'bg-sky-600 hover:bg-sky-700 text-white',
+    className: 'bg-sakura-600 hover:bg-sakura-700 text-white',
   },
 ];
 

@@ -78,7 +78,7 @@ const LevelBadge: React.FC<{ level: KanjiCharacter['level']; className?: string 
       level === 'n5'
         ? 'bg-sakura-100 text-sakura-700 dark:bg-sakura-900 dark:text-sakura-300'
         : level === 'n4'
-          ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900 dark:text-indigo-300'
+          ? 'bg-sakura-100 text-sakura-700 dark:bg-sakura-900 dark:text-sakura-300'
           : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
     } ${className}`}
     title={

@@ -14,6 +14,8 @@ import {
   Hand,
   Heart,
   Sun,
+  HeartPulse,
+  ShoppingBag,
   Zap,
   BookOpen,
   Languages,
@@ -34,6 +36,8 @@ const MODULE_ICONS = {
   Hand,
   Heart,
   Sun,
+  HeartPulse,
+  ShoppingBag,
 };
 
 const ACCENT_STYLES: Record<
@@ -115,6 +119,20 @@ const ACCENT_STYLES: Record<
     headerBg: 'bg-gradient-to-r from-orange-50/90 to-amber-50/30 dark:from-slate-900 dark:to-slate-900',
     iconBg: 'bg-orange-500 text-white',
     btn: 'bg-orange-500 hover:bg-orange-600 text-white',
+  },
+  red: {
+    badge: 'bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-200 border border-red-200 dark:border-red-800',
+    border: 'border-slate-200 dark:border-slate-800',
+    headerBg: 'bg-gradient-to-r from-red-50/90 to-rose-50/30 dark:from-slate-900 dark:to-slate-900',
+    iconBg: 'bg-red-600 text-white',
+    btn: 'bg-red-600 hover:bg-red-700 text-white',
+  },
+  lime: {
+    badge: 'bg-lime-100 text-lime-800 dark:bg-lime-950 dark:text-lime-200 border border-lime-200 dark:border-lime-800',
+    border: 'border-slate-200 dark:border-slate-800',
+    headerBg: 'bg-gradient-to-r from-lime-50/90 to-green-50/30 dark:from-slate-900 dark:to-slate-900',
+    iconBg: 'bg-lime-600 text-white',
+    btn: 'bg-lime-600 hover:bg-lime-700 text-white',
   },
 };
 

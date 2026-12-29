@@ -220,7 +220,7 @@ export const N4_MODULE_12: Module = {
       estimatedMinutes: 16,
       xpReward: 185,
       unlockedKanaIds: [],
-      unlockedVocabIds: ['v-n4-tsutaeru', 'v-n4-tsutawaru', 'v-n4-renraku', 'v-n4-dengon', 'v-n4-kotaeru', 'v-n4-kaitou', 'v-n4-happyou', 'v-n4-houkoku', 'v-n4-soudan', 'v-n4-naiyou', 'v-n4-iken'],
+      unlockedVocabIds: ['v-n4-tsutaeru', 'v-n4-tsutawaru', 'v-n4-dengon', 'v-n4-kotaeru', 'v-n4-kaitou', 'v-n4-happyou', 'v-n4-houkoku', 'v-n4-soudan', 'v-n4-naiyou', 'v-n4-iken'],
       steps: [
         {
           id: 'n4-m12-l2-s1',
@@ -247,7 +247,7 @@ export const N4_MODULE_12: Module = {
           type: 'vocab-intro',
           title: 'Palavras da Transmissão',
           introText: 'Toque em cada palavra: transmitir, ser transmitido, contato/aviso, recado, responder e resposta:',
-          vocabIds: ['v-n4-tsutaeru', 'v-n4-tsutawaru', 'v-n4-renraku', 'v-n4-dengon', 'v-n4-kotaeru', 'v-n4-kaitou'],
+          vocabIds: ['v-n4-tsutaeru', 'v-n4-tsutawaru', 'v-renraku', 'v-n4-dengon', 'v-n4-kotaeru', 'v-n4-kaitou'],
         },
         {
           id: 'n4-m12-l2-s3',
@@ -411,7 +411,7 @@ export const N4_MODULE_12: Module = {
       estimatedMinutes: 20,
       xpReward: 200,
       unlockedKanaIds: [],
-      unlockedVocabIds: ['v-n4-mondai', 'v-n4-kotae', 'v-n4-seikai', 'v-n4-machigai', 'v-n4-seigen', 'v-n4-aseru', 'v-n4-ochitsuku', 'v-n4-minaosu', 'v-n4-saigo', 'v-n4-tassei', 'v-n4-shuuryou'],
+      unlockedVocabIds: ['v-n4-seikai', 'v-n4-machigai', 'v-n4-seigen', 'v-n4-aseru', 'v-n4-ochitsuku', 'v-n4-minaosu', 'v-n4-saigo', 'v-n4-tassei', 'v-n4-shuuryou'],
       steps: [
         {
           id: 'n4-m12-l3-s1',
@@ -438,7 +438,7 @@ export const N4_MODULE_12: Module = {
           type: 'vocab-intro',
           title: 'Palavras da Prova',
           introText: 'Toque em cada palavra: questão, resposta, acerto, erro, limite e apressar-se:',
-          vocabIds: ['v-n4-mondai', 'v-n4-kotae', 'v-n4-seikai', 'v-n4-machigai', 'v-n4-seigen', 'v-n4-aseru'],
+          vocabIds: ['v-mondai', 'v-kotae', 'v-n4-seikai', 'v-n4-machigai', 'v-n4-seigen', 'v-n4-aseru'],
         },
         {
           id: 'n4-m12-l3-s3',

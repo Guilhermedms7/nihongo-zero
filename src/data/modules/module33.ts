@@ -42,7 +42,7 @@ export const MODULE_33: Module = {
           subtitle: 'Como este módulo funciona — e o que é conteúdo novo, dito com todas as letras',
           paragraphs: [
             'Este módulo tem três lições com papéis diferentes. Nas Lições 1 e 2, você faz uma revisão guiada da trilha inteira: cada exercício mistura pontos de vários módulos, e o feedback explica a estratégia, não só a resposta. Na Lição 3, depois de praticar as despedidas, vem um simulado de 10 questões para você contar os acertos da primeira tentativa. É essa contagem — e só ela — que mede prontidão aqui.',
-            'Honestidade sobre o formato: o app permite repetir exercícios e ouvir o áudio de novo, então ele não consegue impor cronômetro nem nota. Quem impõe as regras do simulado é você, seguindo as instruções da Lição 3. Em troca, nada aqui finge ser o que não é: sem nota oficial prometida e sem chamar de “revisão” o que você ainda não viu.',
+            'Honestidade sobre o formato: o simulado da Lição 3 é cronometrado pelo app (45 segundos por questão) e o placar conta a primeira tentativa, mas continua sendo amostra de estudo — sem nota oficial prometida. Em troca, nada aqui finge ser o que não é: sem nota oficial prometida e sem chamar de “revisão” o que você ainda não viu.',
             'E há conteúdo novo, assumido como conteúdo final: os conectores desta lição, a frequência da Lição 2 e as despedidas da Lição 3. Eles são vocabulário do N5 que faltava fechar, então são ensinados primeiro, praticados com feedback e só depois aparecem misturados. Nada é cobrado antes de ser apresentado. Na prova de verdade, lembre: vocabulário em 20 minutos, gramática e leitura em 40, listening em 30, textos com kanji básicos misturados ao kana — aqui os textos são só em kana, então a página de kanji do app faz parte da sua revisão final.'
           ],
           tipBox: {
@@ -873,6 +873,11 @@ export const MODULE_33: Module = {
         'v-ki-o-tsukete',
         'v-mata-aimashou'
       ],
+      exam: {
+        title: 'Simulado do N5',
+        minutes: 12,
+        note: '10 questões, múltipla escolha e escuta cronometradas (45s cada), placar da primeira tentativa. Amostra de estudo, não nota oficial.',
+      },
       steps: [
         {
           id: 'm33-l3-s1',
@@ -1021,6 +1026,8 @@ export const MODULE_33: Module = {
           exercise: {
             id: 'ex-m33-l3-3',
             type: 'multiple-choice',
+            timeLimitSec: 45,
+            examSection: 'Simulado N5',
             prompt: 'Escolha a palavra que completa a frase:',
             highlightJp: 'この レストラン の ＿＿ は ラーメン です。',
             options: [
@@ -1063,6 +1070,8 @@ export const MODULE_33: Module = {
           exercise: {
             id: 'ex-m33-l3-4',
             type: 'multiple-choice',
+            timeLimitSec: 45,
+            examSection: 'Simulado N5',
             prompt: 'Escolha a forma que completa a frase:',
             highlightJp: 'えき で でんしゃ を ＿＿、バス に のります。',
             options: [
@@ -1105,6 +1114,8 @@ export const MODULE_33: Module = {
           exercise: {
             id: 'ex-m33-l3-5',
             type: 'multiple-choice',
+            timeLimitSec: 45,
+            examSection: 'Simulado N5',
             prompt: 'Escolha o contador que completa a frase:',
             highlightJp: 'ペン を ＿＿ かいました。',
             options: [
@@ -1147,6 +1158,8 @@ export const MODULE_33: Module = {
           exercise: {
             id: 'ex-m33-l3-6',
             type: 'multiple-choice',
+            timeLimitSec: 45,
+            examSection: 'Simulado N5',
             prompt: 'Leia o texto. Qual frase combina com ele?',
             highlightJp: 'らいげつ の とおか から みっかかん、ともだち ふたり と りょこうします。',
             options: [
@@ -1189,6 +1202,8 @@ export const MODULE_33: Module = {
           exercise: {
             id: 'ex-m33-l3-7',
             type: 'audio-listen',
+            timeLimitSec: 45,
+            examSection: 'Simulado N5',
             prompt: 'Ouça uma vez, responda, e só depois repita se quiser conferir. O que a pessoa vai fazer hoje?',
             audioText: 'のどがいたいですねつもありますだからきょうはびょういんへいきます',
             options: [
@@ -1231,6 +1246,8 @@ export const MODULE_33: Module = {
           exercise: {
             id: 'ex-m33-l3-8',
             type: 'audio-listen',
+            timeLimitSec: 45,
+            examSection: 'Simulado N5',
             prompt: 'Ouça uma vez e responda. Por que a pessoa não compra a bolsa?',
             audioText: 'このかばんはさんぜんえんですさいふにせんえんしかありませんだからかいません',
             options: [
@@ -1273,6 +1290,8 @@ export const MODULE_33: Module = {
           exercise: {
             id: 'ex-m33-l3-9',
             type: 'multiple-choice',
+            timeLimitSec: 45,
+            examSection: 'Simulado N5',
             prompt: 'Leia o diário. Qual frase combina com ele?',
             highlightJp: 'しゅうまつ、ともだち と まつり へ いきました。てんき は よかった です。さくら を みながら、しゃしん を とりました。とても たのしかった です。らいねんも いきたい と おもいます。',
             options: [
@@ -1315,6 +1334,8 @@ export const MODULE_33: Module = {
           exercise: {
             id: 'ex-m33-l3-10',
             type: 'multiple-choice',
+            timeLimitSec: 45,
+            examSection: 'Simulado N5',
             prompt: 'Escolha a forma que completa a frase:',
             highlightJp: 'にほんご の しんぶん を ＿＿こと が できますか。',
             options: [

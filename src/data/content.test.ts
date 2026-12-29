@@ -30,12 +30,12 @@ function expectUnique(ids: string[], label: string) {
 }
 
 describe('estrutura geral', () => {
-  it('Unidade N5: 33 módulos/99 lições; Unidade N4: 15 módulos numerados do 1', () => {
-    expect(N5_MODULES_LIST).toHaveLength(33);
-    expect(N5_LESSONS).toHaveLength(99);
-    // N4 é criado em paralelo: antes da integração a lista vem vazia;
-    // depois, são exatamente os 9 módulos planejados.
-    expect(N4_MODULES_LIST).toHaveLength(15);
+  it('Unidade N5: 36 módulos/108 lições; Unidade N4: 25 módulos numerados do 1', () => {
+    expect(N5_MODULES_LIST).toHaveLength(36);
+    expect(N5_LESSONS).toHaveLength(108);
+    // N4 completo: 15 módulos de núcleo/temas + 9 temáticos de vocabulário
+    // e gramática de ligação + módulo final de leitura/escuta/simulado.
+    expect(N4_MODULES_LIST).toHaveLength(25);
     expect(N4_LESSONS).toHaveLength(N4_MODULES_LIST.length * 3);
     expect(MODULES_LIST).toHaveLength(N5_MODULES_LIST.length + N4_MODULES_LIST.length);
     expect(ALL_LESSONS).toHaveLength(N5_LESSONS.length + N4_LESSONS.length);
@@ -143,6 +143,9 @@ describe('exercícios e diálogos', () => {
             expect(blockIds.has(id), `${ex.id} ordem cita bloco inexistente ${id}`).toBe(true);
           }
           expect(ex.correctOrderIds.length).toBeGreaterThanOrEqual(2);
+        } else if (ex.type === 'shadowing') {
+          expect(ex.phraseJp.length).toBeGreaterThan(0);
+          expect(ex.phrasePt.length).toBeGreaterThan(0);
         } else if (ex.type === 'typing') {
           expect(ex.acceptedAnswers.length, `${ex.id} sem respostas aceitas`).toBeGreaterThan(0);
           expect(ex.answerJp.length).toBeGreaterThan(0);
@@ -273,7 +276,10 @@ describe('áudio sem kanji (TTS sem voz japonesa não lê kanji)', () => {
           if (ex.type === 'block-builder') {
             audioTexts.push([ex.id, ex.fullJp]);
             ex.availableBlocks.forEach((b) => audioTexts.push([b.id, b.jp]));
-          } else if (ex.type === 'typing') {
+          } else if (ex.type === 'shadowing') {
+          expect(ex.phraseJp.length).toBeGreaterThan(0);
+          expect(ex.phrasePt.length).toBeGreaterThan(0);
+        } else if (ex.type === 'typing') {
             audioTexts.push([ex.id, ex.answerJp]);
           } else {
             if (ex.audioText) audioTexts.push([ex.id, ex.audioText]);
@@ -287,5 +293,93 @@ describe('áudio sem kanji (TTS sem voz japonesa não lê kanji)', () => {
     for (const [id, text] of audioTexts) {
       expect(CJK.test(text), `${id} manda kanji para o áudio: "${text}"`).toBe(false);
     }
+  });
+});
+
+describe('fechamento do N4 (módulos 16–25)', () => {
+  it('sem vocabulário duplicado entre N5 e N4 (homônimos reais à parte)', () => {
+    // Homônimos legítimos: mesma grafia em kana, sentidos diferentes.
+    const HOMONYMS = new Set(['はる', 'きかい', 'は', 'に', 'きます', 'いま', 'おきます', 'はな']);
+    const byJp = new Map<string, string[]>();
+    for (const v of VOCABULARY_LIST) {
+      byJp.set(v.jp, [...(byJp.get(v.jp) ?? []), v.id]);
+    }
+    const dupes = [...byJp.entries()]
+      .filter(([jp, ids]) => ids.length > 1 && !HOMONYMS.has(jp))
+      .map(([jp, ids]) => `${jp}: ${ids.join(', ')}`);
+    expect(dupes).toEqual([]);
+  });
+
+  it('gramática de ligação/explicação está ensinada e praticada', () => {
+    const text = JSON.stringify(N4_MODULES_LIST);
+    for (const pattern of ['のに', 'ので', 'ても', 'かどうか', 'かもしれない', 'にくい', 'やすい', 'すぎる', 'んです', 'だし', 'ようとおもう']) {
+      expect(text.includes(pattern), `padrão ${pattern} ausente da Unidade N4`).toBe(true);
+    }
+  });
+
+  it('leitura em kanji misto usa só kanji já apresentados e furigana em kana', () => {
+    const presented = new Set(KANJI_LIST.map((k) => k.char));
+    const CJK = /[㐀-鿿]/g;
+    let readings = 0;
+    for (const lesson of ALL_LESSONS) {
+      for (const step of lesson.steps) {
+        if (step.type !== 'exercise') continue;
+        const ex = step.exercise;
+        if (ex.type !== 'multiple-choice' || !ex.readingSegments) continue;
+        readings += 1;
+        for (const seg of ex.readingSegments) {
+          for (const ch of seg.base.match(CJK) ?? []) {
+            expect(presented.has(ch), `${ex.id} usa kanji não apresentado ${ch}`).toBe(true);
+          }
+          if (seg.reading) {
+            expect(/^[぀-ヿー]+$/.test(seg.reading), `${ex.id} furigana não-kana`).toBe(true);
+          }
+        }
+        expect(ex.readingTranslationPt?.length ?? 0).toBeGreaterThan(0);
+      }
+    }
+    expect(readings).toBeGreaterThanOrEqual(15);
+  });
+
+  it('módulo final tem leitura/listening cronometrados e simulado por seções', () => {
+    const finalModule = N4_MODULES_LIST[N4_MODULES_LIST.length - 1];
+    expect(finalModule.number).toBe(25);
+    for (const lesson of finalModule.lessons) {
+      expect(lesson.exam, `${lesson.id} sem metadados de simulado`).toBeDefined();
+    }
+    const exercises = finalModule.lessons.flatMap((l) =>
+      l.steps.filter((s) => s.type === 'exercise').map((s) => (s.type === 'exercise' ? s.exercise : null))
+    ).filter((e): e is NonNullable<typeof e> => e !== null);
+    const timed = exercises.filter((e) => 'timeLimitSec' in e && e.timeLimitSec);
+    const once = exercises.filter((e) => 'audioOnce' in e && e.audioOnce);
+    // Shadowing é produção oral guiada, sem cronômetro; o resto é cronometrado.
+    expect(timed.length).toBe(exercises.filter((e) => e.type !== 'shadowing').length);
+    expect(once.length).toBeGreaterThanOrEqual(8);
+    const sections = new Set(
+      exercises.map((e) => ('examSection' in e ? e.examSection : undefined)).filter(Boolean)
+    );
+    expect([...sections].sort()).toEqual(['Escuta', 'Gramática', 'Leitura', 'Vocabulário']);
+  });
+
+  it('cue de comprimento: correta não é sistematicamente a mais longa nos módulos novos', () => {
+    let total = 0;
+    let longest = 0;
+    for (const mod of N4_MODULES_LIST.filter((m) => m.number >= 16)) {
+      for (const lesson of mod.lessons) {
+        for (const step of lesson.steps) {
+          if (step.type !== 'exercise') continue;
+          const ex = step.exercise;
+          if (ex.type !== 'multiple-choice' && ex.type !== 'audio-listen') continue;
+          total += 1;
+          const lens = ex.options.map((o) => o.label.length);
+          const correct = ex.options.findIndex((o) => o.isCorrect);
+          if (lens[correct] === Math.max(...lens) && lens.filter((l) => l === Math.max(...lens)).length === 1) {
+            longest += 1;
+          }
+        }
+      }
+    }
+    // Chance com 4 opções seria 25%; tolerância para 40%.
+    expect(longest / total).toBeLessThan(0.4);
   });
 });

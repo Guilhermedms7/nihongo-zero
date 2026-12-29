@@ -2,17 +2,17 @@ import { describe, expect, it } from 'vitest';
 import { KANJI_LIST } from './kanjiData';
 
 /**
- * Cobertura da página de kanji: a lista padrão do JLPT N5 inteira (103),
- * as duas levas do JLPT N4 (91 + 80 = 171, quase os ~300 acumulados do
- * N5 + N4) e os extras úteis marcados como level 'extra' (23). Auditoria de
- * 2026-12-28 encontrou 23 kanji do N5 faltando e 23 extras sem marcação.
+ * Cobertura da página de kanji: 297 no total — 104 da lista padrão do
+ * JLPT N5 e 193 da do N4 (os ~300 acumulados dos dois níveis), sem
+ * extras. Auditoria de 2026-12-29: dos 23 antes marcados 'extra', 22
+ * são N4 padrão e 私 é N5 padrão; os rótulos foram corrigidos.
  */
 
 // Os 23 que faltavam na página (百千万円 do módulo de compras inclusive).
 const FORMERLY_MISSING_N5 = [...'百千万円年名空魚上下中外右左南北国道何言多少立'];
 
-// Fora da lista padrão do N5, mantidos de propósito como vocabulário útil.
-const EXTRAS = [...'兄姉弟妹私朝昼夜雪春夏秋冬海病院帰知思黒赤青力'];
+// Antes marcados 'extra': 22 são N4 padrão; 私 é N5 padrão.
+const EXTRAS = [...'兄姉弟妹朝昼夜雪春夏秋冬海病院帰知思黒赤青力'];
 
 // Primeira leva do N4: verbos do dia a dia, adjetivos, natureza, sociedade,
 // lugares, língua, tempo, posições e contadores.
@@ -44,11 +44,11 @@ const N4_2 = [
 const KANA_ONLY = /^[぀-ヿー・！？。、\s]+$/;
 
 describe('kanjiData', () => {
-  it('tem os 103 kanji do N5, 171 do N4 e 23 extras, todos com level preenchido', () => {
+  it('tem 297 kanji: 104 do N5 e 193 do N4, sem extras', () => {
     expect(KANJI_LIST).toHaveLength(297);
-    expect(KANJI_LIST.filter((k) => k.level === 'n5')).toHaveLength(103);
-    expect(KANJI_LIST.filter((k) => k.level === 'n4')).toHaveLength(171);
-    expect(KANJI_LIST.filter((k) => k.level === 'extra')).toHaveLength(23);
+    expect(KANJI_LIST.filter((k) => k.level === 'n5')).toHaveLength(104);
+    expect(KANJI_LIST.filter((k) => k.level === 'n4')).toHaveLength(193);
+    expect(KANJI_LIST.filter((k) => k.level === 'extra')).toHaveLength(0);
     for (const kanji of KANJI_LIST) {
       expect(['n5', 'n4', 'extra'], `${kanji.id} sem level válido`).toContain(kanji.level);
     }
@@ -57,15 +57,16 @@ describe('kanjiData', () => {
   it('marca como n4 exatamente as duas levas do N4, sem duplicar N5/extras', () => {
     expect(N4).toHaveLength(91);
     expect(N4_2).toHaveLength(80);
-    const allN4 = [...N4, ...N4_2];
-    expect(allN4).toHaveLength(171);
-    expect(new Set(allN4).size).toBe(171);
+    const allN4 = [...N4, ...N4_2, ...EXTRAS];
+    expect(allN4).toHaveLength(193);
+    expect(new Set(allN4).size).toBe(193);
     const n4Chars = KANJI_LIST.filter((k) => k.level === 'n4').map((k) => k.char);
     expect([...n4Chars].sort()).toEqual([...allN4].sort());
     for (const char of allN4) {
-      expect(EXTRAS, `${char} não pode ser extra e n4`).not.toContain(char);
       expect(FORMERLY_MISSING_N5, `${char} não pode ser n5 e n4`).not.toContain(char);
     }
+    // 私 é N5 padrão, não extra nem N4.
+    expect(KANJI_LIST.find((k) => k.char === '私')?.level).toBe('n5');
   });
 
   it('inclui os 23 kanji do N5 que faltavam, marcados como n5', () => {
@@ -77,9 +78,8 @@ describe('kanjiData', () => {
     }
   });
 
-  it('marca como extra exatamente os kanji fora da lista do N5', () => {
-    const extraChars = KANJI_LIST.filter((k) => k.level === 'extra').map((k) => k.char);
-    expect([...extraChars].sort()).toEqual([...EXTRAS].sort());
+  it('não sobra nenhum kanji marcado como extra', () => {
+    expect(KANJI_LIST.filter((k) => k.level === 'extra')).toHaveLength(0);
   });
 
   it('ids e caracteres são únicos', () => {

@@ -27,7 +27,7 @@ export const N4_MODULE_11: Module = {
       estimatedMinutes: 16,
       xpReward: 180,
       unlockedKanaIds: [],
-      unlockedVocabIds: ['v-n4-tokoro', 'v-n4-shuppatsu', 'v-n4-norikae', 'v-n4-kaisatsu', 'v-n4-houmu', 'v-n4-tsuukin', 'v-n4-shimekiri', 'v-n4-teishutsu', 'v-n4-machiawase', 'v-n4-girigiri', 'v-n4-zangyou'],
+      unlockedVocabIds: ['v-n4-tokoro', 'v-n4-shuppatsu', 'v-n4-norikae', 'v-n4-tsuukin', 'v-n4-shimekiri', 'v-n4-teishutsu', 'v-n4-machiawase', 'v-n4-girigiri'],
       steps: [
         {
           id: 'n4-m11-l1-s1',
@@ -54,14 +54,14 @@ export const N4_MODULE_11: Module = {
           type: 'vocab-intro',
           title: 'Palavras do Trajeto',
           introText: 'Toque em cada palavra: ponto/momento, partida, baldeação, catraca, plataforma e ida ao trabalho:',
-          vocabIds: ['v-n4-tokoro', 'v-n4-shuppatsu', 'v-n4-norikae', 'v-n4-kaisatsu', 'v-n4-houmu', 'v-n4-tsuukin'],
+          vocabIds: ['v-n4-tokoro', 'v-n4-shuppatsu', 'v-n4-norikae', 'v-kaisatsu', 'v-hoomu', 'v-n4-tsuukin'],
         },
         {
           id: 'n4-m11-l1-s3',
           type: 'vocab-intro',
           title: 'Palavras do Prazo',
           introText: 'E estas: prazo final, entrega/submissão, encontro marcado, em cima da hora e hora extra:',
-          vocabIds: ['v-n4-shimekiri', 'v-n4-teishutsu', 'v-n4-machiawase', 'v-n4-girigiri', 'v-n4-zangyou'],
+          vocabIds: ['v-n4-shimekiri', 'v-n4-teishutsu', 'v-n4-machiawase', 'v-n4-girigiri', 'v-zangyou'],
         },
         {
           id: 'n4-m11-l1-s4',
@@ -218,7 +218,7 @@ export const N4_MODULE_11: Module = {
       estimatedMinutes: 16,
       xpReward: 185,
       unlockedKanaIds: [],
-      unlockedVocabIds: ['v-n4-bakari', 'v-n4-nareru', 'v-n4-fukushuu', 'v-n4-yoshuu', 'v-n4-kadai', 'v-n4-repooto', 'v-n4-oyatsu', 'v-n4-sentaku', 'v-n4-asobi', 'v-n4-shousetsu', 'v-n4-manga'],
+      unlockedVocabIds: ['v-n4-bakari', 'v-n4-nareru', 'v-n4-yoshuu', 'v-n4-kadai', 'v-n4-repooto', 'v-n4-oyatsu', 'v-n4-manga'],
       steps: [
         {
           id: 'n4-m11-l2-s1',
@@ -245,14 +245,14 @@ export const N4_MODULE_11: Module = {
           type: 'vocab-intro',
           title: 'Palavras do Recém-Chegado',
           introText: 'Toque em cada palavra: só/recém, acostumar-se, revisão, preparação prévia, tarefa e relatório:',
-          vocabIds: ['v-n4-bakari', 'v-n4-nareru', 'v-n4-fukushuu', 'v-n4-yoshuu', 'v-n4-kadai', 'v-n4-repooto'],
+          vocabIds: ['v-n4-bakari', 'v-n4-nareru', 'v-fukushuu', 'v-n4-yoshuu', 'v-n4-kadai', 'v-n4-repooto'],
         },
         {
           id: 'n4-m11-l2-s3',
           type: 'vocab-intro',
           title: 'Palavras do Só Isso',
           introText: 'E estas: lanche, lavagem de roupa, diversão/brincadeira, romance e mangá:',
-          vocabIds: ['v-n4-oyatsu', 'v-n4-sentaku', 'v-n4-asobi', 'v-n4-shousetsu', 'v-n4-manga'],
+          vocabIds: ['v-n4-oyatsu', 'v-sentaku', 'v-asobi', 'v-shousetsu', 'v-n4-manga'],
         },
         {
           id: 'n4-m11-l2-s4',
@@ -410,7 +410,7 @@ export const N4_MODULE_11: Module = {
       estimatedMinutes: 16,
       xpReward: 190,
       unlockedKanaIds: [],
-      unlockedVocabIds: ['v-n4-uchini', 'v-n4-aida', 'v-n4-aidani', 'v-n4-wakai', 'v-n4-nemui', 'v-n4-rusu', 'v-n4-takuhaibin', 'v-n4-uketoru', 'v-n4-saichuu', 'v-n4-tochuu', 'v-n4-yuugata'],
+      unlockedVocabIds: ['v-n4-uchini', 'v-n4-aida', 'v-n4-aidani', 'v-n4-rusu', 'v-n4-takuhaibin', 'v-n4-uketoru', 'v-n4-saichuu', 'v-n4-tochuu', 'v-n4-yuugata'],
       steps: [
         {
           id: 'n4-m11-l3-s1',
@@ -437,7 +437,7 @@ export const N4_MODULE_11: Module = {
           type: 'vocab-intro',
           title: 'Palavras da Janela do Tempo',
           introText: 'Toque em cada palavra: enquanto ainda, durante, durante (em algum ponto), jovem, sonolento e entardecer:',
-          vocabIds: ['v-n4-uchini', 'v-n4-aida', 'v-n4-aidani', 'v-n4-wakai', 'v-n4-nemui', 'v-n4-yuugata'],
+          vocabIds: ['v-n4-uchini', 'v-n4-aida', 'v-n4-aidani', 'v-wakai', 'v-nemui', 'v-n4-yuugata'],
         },
         {
           id: 'n4-m11-l3-s3',

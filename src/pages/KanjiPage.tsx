@@ -4,6 +4,7 @@ import { KANJI_LIST, KanjiCharacter } from '../data/kanjiData';
 import { AudioButtons } from '../components/AudioButtons';
 import { ttsService } from '../services/ttsService';
 import { useProgress } from '../context/ProgressContext';
+import { kanjiUnlockLabel, unlockedKanji } from '../lib/kanjiUnlock';
 
 const CATEGORIES: { key: KanjiCharacter['category'] | 'all'; label: string }[] = [
   { key: 'all', label: 'Todos' },
@@ -27,8 +28,8 @@ const EXTRA_COUNT = KANJI_LIST.filter((k) => k.level === 'extra').length;
 const LEVELS: { key: LevelFilter; label: string }[] = [
   { key: 'all', label: `Todos (${KANJI_LIST.length})` },
   { key: 'n5', label: `N5 (${N5_COUNT})` },
-  { key: 'n4', label: `N4 (${N4_COUNT})` },
-  { key: 'extra', label: `Extras (${EXTRA_COUNT})` },
+  ...(N4_COUNT > 0 ? [{ key: 'n4' as LevelFilter, label: `N4 (${N4_COUNT})` }] : []),
+  ...(EXTRA_COUNT > 0 ? [{ key: 'extra' as LevelFilter, label: `Extras (${EXTRA_COUNT})` }] : []),
 ];
 
 function shuffle<T>(items: T[]): T[] {
@@ -107,7 +108,10 @@ export const KanjiPage: React.FC = () => {
 
   // O quiz pratica o filtro atual; se ele tiver kanji de menos para montar
   // perguntas (ex.: Extras + Números), volta para a lista inteira.
-  const quizPool = visible.length >= 4 ? visible : KANJI_LIST;
+  const unlockedIds = new Set(unlockedKanji(progress.completedLessons).map((k) => k.id));
+  const visibleUnlocked = visible.filter((k) => unlockedIds.has(k.id));
+  // O quiz só cobra kanji já apresentados (desbloqueados pelo módulo).
+  const quizPool = visibleUnlocked.length >= 4 ? visibleUnlocked : visible.length >= 4 ? visible : KANJI_LIST;
   const quizUsesFilter = quizPool === visible && visible.length < KANJI_LIST.length;
 
   const [quiz, setQuiz] = useState<QuizQuestion>(() => makeQuestion(KANJI_LIST));
@@ -150,18 +154,37 @@ export const KanjiPage: React.FC = () => {
       <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
         <div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
-            Kanji N5 e N4
+            {N4_COUNT > 0 ? 'Kanji N5 e N4' : 'Kanji do N5'}
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
             Kanji são os caracteres de origem chinesa: cada um carrega um significado. Aqui são{' '}
             {KANJI_LIST.length} no total — os {N5_COUNT} da lista padrão do JLPT N5 (selo{' '}
-            <strong>N5</strong>) e {N4_COUNT} do JLPT N4 (selo <strong>N4</strong>), quase os
-            cerca de 300 kanji acumulados dos dois níveis, mais{' '}
-            {EXTRA_COUNT} extras úteis fora dessas listas (selo <strong>Extra</strong>), como os
-            irmãos mais velhos, as estações do ano e as cores. Toque em um kanji para ouvir uma
-            palavra de exemplo, ou treine a leitura no quiz abaixo.
+            <strong>N5</strong>) e {N4_COUNT} do JLPT N4 (selo <strong>N4</strong>): os cerca de
+            300 kanji acumulados dos dois níveis (listas padrão; o JLPT não publica lista
+            oficial). Cada kanji é apresentado num módulo da trilha — os com 🔒 ainda não foram
+            apresentados; os desbloqueados entram também nos Flashcards (SRS). Toque em um kanji
+            para ouvir uma palavra de exemplo, ou treine a leitura no quiz abaixo.
           </p>
         </div>
+        <details className="rounded-2xl bg-amber-50/80 dark:bg-slate-800/70 border border-amber-200/80 dark:border-slate-700 p-4">
+          <summary className="text-sm font-bold text-slate-900 dark:text-white cursor-pointer">
+            ✍️ Ordem básica dos traços (para escrever à mão)
+          </summary>
+          <ul className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 space-y-1 list-disc pl-5">
+            <li>De cima para baixo: 一 → 二 → 三 (o traço de cima vem primeiro).</li>
+            <li>Da esquerda para a direita: 川, e o lado esquerdo antes do direito em 明.</li>
+            <li>Horizontal antes de vertical quando se cruzam: 十 começa pelo traço deitado.</li>
+            <li>Centro antes das laterais simétricas: 小 começa pelo traço do meio.</li>
+            <li>Caixa: lados e topo antes do conteúdo, base por último: 日, 国.</li>
+            <li>Traços que cortam o todo vêm por último: o vertical de 中 fecha o kanji.</li>
+          </ul>
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">
+            São as regras gerais que geram a ordem de quase todos os 297 kanji daqui.
+            A ordem exata, traço a traço de cada kanji, é treino de escrita à mão —
+            fora do que a prova cobra (o JLPT não tem prova de escrita) e registrado
+            como limite honesto no mapa do N4.
+          </p>
+        </details>
         <div className="flex flex-wrap gap-2">
           <div className="inline-flex flex-wrap gap-1 p-1 rounded-2xl bg-slate-100 dark:bg-slate-800">
             {CATEGORIES.map((cat) => (
@@ -381,6 +404,11 @@ export const KanjiPage: React.FC = () => {
               </span>
               <span className="font-jp text-xs text-slate-500 dark:text-slate-400">
                 {kanji.exampleWord.jp}{hideRomaji ? '' : ` (${kanji.exampleWord.romaji})`}
+              </span>
+              <span className="text-[10px] font-semibold text-slate-400 dark:text-slate-500">
+                {unlockedIds.has(kanji.id)
+                  ? `✓ no SRS · ${kanjiUnlockLabel(kanji)}`
+                  : `🔒 ${kanjiUnlockLabel(kanji)}`}
               </span>
             </button>
           ))}

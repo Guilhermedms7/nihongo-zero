@@ -1,198 +1,127 @@
-# Mapa JLPT N4 — cobertura da Unidade N4 (15 módulos)
+# Mapa JLPT N4 — cobertura da Unidade N4 (25 módulos, fechada)
 
-> Estado desta etapa, sem selo exagerado: a Unidade N4 tem 15 módulos
-> (numerados do 1 dentro da unidade, depois dos 33 do N5) — o núcleo
-> gramatical do N4 apresentado e praticado nos módulos 1–12, e os módulos
-> temáticos 13–15 (trabalho/sociedade, saúde/vida diária e
-> natureza/notícias) reciclando essa gramática. Não é o N4 inteiro: o
-> vocabulário de conteúdo ainda está a caminho do total acumulado do
-> nível, e há padrões em reconhecimento, não em produção.
-> Abaixo, o que está coberto, o que está parcial e o que falta — com os
-> números contados no código, não de memória. O mapa da etapa anterior
+> Estado final desta etapa, com selo honesto: a Unidade N4 tem 25 módulos
+> (numerados do 1 dentro da unidade, depois dos 33 do N5) e fecha o
+> **curso de japonês básico completo do zero ao N4** — gramática do nível
+> ensinada e praticada, vocabulário acumulado na faixa estimada das
+> ~1.500 palavras de conteúdo, 297 kanji apresentados, leitura em kanji
+> misto cobrada, listening cronometrado e simulado final no formato da
+> prova. As ressalvas reais estão no fim deste mapa; a régua da
+> conferência (fontes e fatos) está em
+> [`padrao-basico.md`](padrao-basico.md). O mapa da etapa anterior
 > continua em [`mapa-n5.md`](mapa-n5.md).
 
 ## Números (contados no código)
 
 | Critério | N4 acumulado (referência aprox.) | Trilha (N5 + Unidade N4) |
 |---|---|---|
-| Módulos / lições | — | 48 módulos (33 N5 + 15 N4), 144 lições (99 + 45), 48 mini-diálogos (129 + 60 = 189 trocas) |
-| Exercícios | — | **819** (508 N5 + 311 N4). Na Unidade N4: 132 múltipla escolha, 45 escuta, 44 construtor em blocos, 90 digitação (produção) |
-| Cartões de vocabulário | ~1.500 palavras acumuladas | **1.340 cartões** (828 N5 + 512 novos no N4), mas nem todos são palavras de conteúdo (estimativa abaixo) |
-| Kanji | ~300 acumulados | **297 apresentados**: 103 da lista padrão do N5 + 171 do N4 + 23 extras marcados como extra |
-| Gramática | lista padrão N4 | núcleo coberto (abaixo), com parcial/faltando declarados |
+| Módulos / lições | — | 58 módulos (33 N5 + 25 N4), 174 lições (99 + 75), 58 mini-diálogos (129 + 100 = 229 trocas) |
+| Exercícios | — | **1.081** (514 N5 + 567 N4). Na Unidade N4: 262 múltipla escolha, 87 escuta, 71 construtor em blocos, 144 digitação (produção) e 3 shadowing (produção oral guiada) |
+| Cartões de vocabulário | ~1.500 palavras acumuladas | **1.715 cartões** (828 N5 + 887 novos no N4), ~1.500 de conteúdo (estimativa abaixo) |
+| Kanji | ~300 acumulados | **297 apresentados**: 104 da lista padrão do N5 + 193 do N4, nenhum extra |
+| Gramática | lista padrão N4 | coberta (abaixo), com parcial declarado |
 
-### Os 512 cartões novos do N4, e quantos são conteúdo
+### Vocabulário: como a conta fecha
 
-Os 512 cartões novos se distribuem pelos 15 módulos da unidade
-(33 + 33 + 34 + 29 + 30 + 27 + 35 + 35 + 35 + 33 + 33 + 33 + 41 + 40 + 41). Como no N5,
-nem todo cartão é "palavra nova": padrões gramaticais (`〜てしまう`,
-`〜ために`, `〜はずだ`, `〜てある`, `〜まま`…), termos de gramática
-(`うけみ`, `じどうし` × `たどうし`) e frases prontas de atendimento
-(`かしこまりました`, `おまちください`…) também viram flashcard — e a
-categoria `expressao` do código mistura padrão, advérbio e frase feita,
-então não existe uma contagem exata de "conteúdo" sem classificar cartão a
-cartão na mão.
+Os 887 cartões novos do N4 incluem padrões gramaticais (`〜てしまう`,
+`〜ために`, `〜はずだ`, `〜のに`, `〜かどうか`…) e frases prontas de
+atendimento, que também viram flashcard. Descontando esses baldes, são
+**cerca de 823 palavras de conteúdo** novas no N4 (os módulos temáticos
+16–24 acrescentaram 378 palavras de conteúdo, ensinadas em contexto e
+recicladas; os 15 cartões duplicados do N5 foram removidos na auditoria
+final). Somando às 682 de conteúdo do N5, o acumulado fica em
+**~1.500 palavras de conteúdo** (faixa razoável: ~1.475–1.530) — a
+estimativa das listas padrão para o N4 acumulado. Nenhuma lista é
+oficial do JLPT desde 2010 (ver `padrao-basico.md`).
 
-Estimativa honesta, descontando esses baldes: dos 512 cartões novos,
-**cerca de 460 são palavras de conteúdo** (substantivos, verbos, adjetivos,
-advérbios). A conta fecha assim: nos módulos 1–12 eram ~350 de conteúdo em
-390 cartões; os módulos 13–15 acrescentaram 122 cartões, dos quais só 8 são
-padrões gramaticais (`〜てほしい`, `〜てもらう`, `〜たて`, `〜がち`,
-`〜っぽい`, `〜について`, `〜によって`, `〜にたいして`) e os outros 114
-são palavras de conteúdo. Somando aos 682 de conteúdo do N5, o acumulado
-fica em **~1.140 palavras de conteúdo** (faixa razoável: 1.110–1.165) — em
-direção às ~1.500 do N4 acumulado, mas ainda faltando **~360 palavras de
-conteúdo** (faixa: ~335–390). E nenhuma lista de vocabulário é oficial do JLPT: as referências
-(~800 no N5, ~1.500 acumuladas no N4) são aproximações das listas padrão
-que circulam, não um gabarito do exame.
+### Kanji: 297 apresentados, rótulos corrigidos
 
-### Kanji: 297 apresentados, duas leituras da meta
-
-São 297 kanji na página `/kanji` — 274 das listas padrão (103 N5 + 171 N4)
-mais 23 extras úteis fora delas. Para chegar a **~300 apresentados** faltam
-só **~3**; se a meta for **~300 só da lista padrão** (a leitura mais
-rigorosa, porque extra não substitui item da lista), faltam **~26** da
-lista. Como no N5, é apresentação para **reconhecimento** (leituras on/kun, mnemônico,
-palavra de exemplo com áudio): a trilha ensina e cobra em kana.
+São 297 kanji — 104 da lista padrão do N5 e 193 da do N4. Na auditoria
+final, os 23 antes marcados como "extra" foram reclassificados: 22 são
+N4 padrão (兄姉弟妹朝昼夜雪春夏秋冬海病院帰知思黒赤青力) e 私 é N5
+padrão. Cada kanji tem **desbloqueio por módulo** (apresentado ao longo
+da trilha, com 🔒 e o módulo na página `/kanji`), entra nos
+**flashcards com SRS** depois de desbloqueado e é cobrado em **leitura
+em kanji misto** (textos cotidianos como o japonês real escreve, furigana
+oculto e revelável, tradução só depois de responder), usando apenas
+kanji já apresentados.
 
 ## ✅ Coberto
 
-- **Potencial** (módulo 1): receita por grupo a partir da ponte
-  `〜ことができる` do N5, objeto com `が`, e o contraste
-  `みえる`/`きこえる` (percepção espontânea) × `みられる`/`きける`
-  (capacidade/oportunidade)
-- **Condicionais, os quatro** (módulos 2–3): `〜たら` (hipótese, "quando"
-  sequencial, descoberta), `〜と` (resultado natural/invariável, sem pedido
-  depois), `〜ば` (condição geral e conselho `〜ばいい`) e `〜なら`
-  ("se é o caso de", recomendação sobre o tópico do outro), com tabela de
-  contraste e treino de escolha
-- **Parceiros da forma て** (módulo 4): `〜てしまう` (conclusão e
-  arrependimento), `〜ておく` (deixar pronto), `〜てみる`
-  (tentar/experimentar)
-- **Passiva** (módulo 5): receita por grupo, agente com `に`, passiva de
-  incômodo (`あめにふられました`) e passiva das coisas feitas
-- **Causativa** (módulo 6): receita por grupo, `〜に〜させる` ×
-  `〜を〜させる` (fazer × deixar) e o pedido de permissão
-  `〜させてください`
-- **Finalidade, mudança e decisão** (módulo 7): `〜ために` × `〜ように`,
-  `〜ようになる`, `〜ようにする`, `〜ことにする` × `〜ことになる`
-- **Aparência e inferência** (módulo 8): `〜そうです` (aparência) ×
-  `〜そうだ` (boato), `〜らしい`, `〜みたい`, `〜ようだ`, `〜はずだ`,
-  `〜わけだ`/`〜わけではない` — organizados pela fonte da informação
-- **Keigo básico** (módulo 9): sonkeigo essencial (`いらっしゃる`,
-  `おっしゃる`, `ごらんになる`, `めしあがる`, `なさる`, `くださる`),
-  kenjougo essencial (`まいる`, `もうす`, `いたす`, `いただく`,
-  `さしあげる`, `うかがう`…), `お〜ください`, `〜ていただけませんか` e
-  roteiros de loja, hotel e telefone
-- **Transitividade** (módulo 10): pares `じどうし` × `たどうし`
-  (`ドアがあく` × `ドアをあける` e companhia) e resultado intencional com
-  `〜てある` × estado com `〜ている`
-- **Tempo em foco** (módulo 11): `〜ところ` (prestes a / no meio de /
-  acabou de), `〜たばかり`, `〜ばかり`, `〜うちに`, `〜あいだ` ×
-  `〜あいだに`
-- **Fechamento da primeira leva** (módulo 12): `〜まま`, discurso indireto básico
-  (`〜といっていました` × `〜とききました`), revisão do `〜ようだ` e
-  simulado guiado de 7 questões (primeira tentativa, tempo sugerido,
-  autoavaliação por faixas — sem nota prometida)
-- **Trabalho e sociedade** (módulo 13): empresa e reunião (`きぎょう`,
-  `しゃいん`, `たんとう`, `ぎじろく`, `ていあん`, `ぎろん`, `しょうにん`,
-  `しょるい`, `しんせい`, `いんかん`, `めいし`, `しゅっちょう`), contrato
-  e férias (`けいやく`, `きゅうか`, `ゆうきゅう`, `てんしょく`, `さいよう`,
-  `たいしょく`), salário e impostos (`しょうきゅう`, `ふりこみ`,
-  `しゅうにゅう`, `よさん`, `ぜいきん`, `のうぜい`, `ししゅつ`) e sociedade
-  (`しゃかい`, `けいざい`, `せいじ`, `ほうりつ`, `けんり`, `ぎむ`,
-  `きょういく`, `ふくし`, `しみん`, `せんきょ`, `とうひょう`) — com
-  `〜てほしい` (desejo sobre o outro, contra o `〜たい` sobre você) e
-  `〜てもらう` (receber o favor de alguém fazer, com o keigo `〜ていただく`
-  ao lado) aprofundados a partir do N5
-- **Saúde e vida diária** (módulo 14): sintomas com nome (`しょうじょう`,
-  `ずつう`, `ふくつう`, `はきけ`, `めまい`, `かゆみ`, `アレルギー`,
-  `かふんしょう`), caminho do cuidado (`しんだん`, `けんさ`, `ちりょう`,
-  `しゅじゅつ`, `かんじゃ`), corpo, prevenção e seguro (`ほね`, `きんにく`,
-  `しんぞう`, `けつあつ`, `よぼう`, `ワクチン`, `ほけん`,
-  `けんこうほけん`, `インフルエンザ`, `しょほうせん`), vida cotidiana
-  (`くらし`, `きんじょ`, `ごみ`) e burocracia/banco (`しやくしょ`,
-  `まどぐち`, `ようし`, `きにゅう`, `とどけ`, `じゅうみんひょう`,
-  `こうざ`, `つうちょう`, `ひきだし`, `よきん`, `てすうりょう`)
-- **Natureza, notícias e opiniões** (módulo 15): clima e desastres
-  (`きこう`, `さむさ`, `こうう`, `ぼうさい`, `さいがい`, `つなみ`,
-  `かざん`, `ふんか`), meio ambiente (`しんりん`, `しょくぶつ`, `しぜん`,
-  `ちきゅう`, `おんだんか`, `かんきょう`, `おせん`, `はいしゅつ`,
-  `しげん`, `エネルギー`, `でんりょく`, `せつでん`, `リサイクル`),
-  notícias (`きじ`, `ほうどう`, `ちょうさ`, `とうけい`, `こくさい`,
-  `せんそう`) e opiniões (`はんたい`, `さんせい`, `けんかい`, `たちば`,
-  `えいきょう`, `げんいん`, `こうか`, `へんか`, `へいわ`, `ふっこう`,
-  `しえん`) — com `〜について` (sobre um tema), `〜によって` (dependendo
-  de / por meio de) e `〜にたいして` (em relação a / contra) apresentados e
-  contrastados com o `〜によると` do módulo 8
-- **Mecânica de estudo** (a mesma do N5, agora nos 48 módulos): produção
-  por digitação (90 exercícios só no N4), alternativas embaralhadas,
-  ocultação progressiva do romaji, SRS nos 1.340 cartões e reciclagem da
-  gramática anterior dentro dos módulos novos
+- **Núcleo gramatical (módulos 1–12)**: potencial; os quatro condicionais
+  (`〜たら`/`〜と`/`〜ば`/`〜なら`) contrastados; `〜てしまう`/`〜ておく`/
+  `〜てみる`; passiva (incl. de incômodo); causativa e `〜させてください`;
+  `〜ために` × `〜ように`, `〜ようになる`/`〜ようにする`,
+  `〜ことにする` × `〜ことになる`; aparência/inferência (`〜そう`,
+  `〜らしい`, `〜みたい`, `〜ようだ`, `〜はずだ`, `〜わけだ`); keigo básico
+  (sonkeigo/kenjougo essenciais e roteiros); transitividade e `〜てある`;
+  `〜ところ`/`〜ばかり`/`〜うちに`/`〜あいだに`; `〜まま` e discurso
+  indireto básico.
+- **Temas adultos I (módulos 13–15)**: trabalho/sociedade, saúde/vida
+  diária e natureza/notícias, com `〜てほしい`/`〜てもらう` aprofundados e
+  `〜について`/`〜によって`/`〜にたいして`.
+- **Gramática de ligação/explicação + temas II (módulos 16–24)**, cada um
+  com 42 palavras de conteúdo novas em contexto e reciclagem da gramática
+  anterior: `〜のに` × `〜ので` (cidade/transporte), `〜ても`
+  (casa/moradia), `〜かどうか` (estudo/tecnologia), `〜かもしれない`
+  (comida/compras), `〜やすい` × `〜にくい` (esporte/corpo), `〜すぎる`
+  (dinheiro/vida prática), `〜んです` (pessoas/sentimentos), `〜し〜し`
+  (campo/animais/estações) e volitivo `〜よう`/`〜ようとおもう`
+  (cultura/mídia/eventos).
+- **Leitura em kanji misto**: exercícios nos módulos 16–24 e lição
+  cronometrada no módulo 25 (avisos, e-mails, receitas, convites), com
+  furigana oculto/revelável e tradução pós-resposta.
+- **Listening cronometrado**: lição em condições de prova no módulo 25 —
+  áudio uma única vez, 45s por questão, placar da primeira tentativa,
+  incluindo contrações da fala casual (〜てる/〜ちゃう/〜なきゃ/〜とく)
+  e shadowing guiado.
+- **Simulado final**: 20 questões nas quatro seções (vocabulário em uso,
+  gramática, leitura, escuta) cobrindo os módulos 1–24, tempos declarados
+  por questão, placar por seção, arco de formatura — sem prometer nota
+  oficial (a prova real dura 115 min; este é uma amostra de estudo).
+- **Narrativa**: a Yumi acompanha o aluno do N5 à formatura do N4 com
+  papel consistente (amiga/guia), e o diálogo final fecha o arco
+  (prova, viagem, até logo).
+- **Mecânica de estudo**: produção por digitação (144 exercícios só no
+  N4), alternativas embaralhadas, romaji/tradução ocultos por padrão com
+  revelar por clique, SRS em vocabulário e kanji, conquistas/marcos
+  visíveis na trilha, teoria longa dosada ("continuar lendo") sem quebrar
+  progresso salvo, e cue de comprimento das opções auditado (correta é a
+  mais longa em ~26% das questões, perto dos 25% do acaso com 4 opções).
 
-## 🟡 Parcial
+## 🟡 Parcial (declarado)
 
-- **Vocabulário de conteúdo**: ~1.140 palavras acumuladas contra ~1.500 da
-  referência do N4. Os 512 cartões novos são temáticos e ligados às cenas
-  dos módulos (viagem, prova e entrevista, festa, trabalho, keigo de
-  atendimento, casa/loja, dia corrido, trabalho/sociedade, saúde/vida
-  diária, natureza/notícias); o vocabulário temático restante — as ~360
-  palavras de conteúdo que faltam — ainda não tem módulos.
-- **Kanji**: 297 apresentados (274 da lista padrão + 23 extras), para
-  **reconhecimento**. Ler texto em kanji misto, como o exame cobra,
-  continua sendo treino por conta do aluno com a página `/kanji`.
-- **Reconhecimento, não produção**: causativa-passiva
-  (`たべさせられました`, módulo 6), `〜っぱなし` (módulo 12), a forma
-  coloquial `〜ちゃう` (módulo 4) e os sufixos de fronteira `〜たて`
-  (recém-feito), `〜がち` (tende a) e `〜っぽい` (com jeito de), do módulo
-  14, são ensinados para entender ao ler/ouvir, sem cobrança de produção —
-  e as listas de nível dos três sufixos variam entre N4 e N3. É desenho
-  pedagógico, mas é parcial.
-- **Keigo**: núcleo útil com prática (sonkeigo/kenjougo essenciais e
-  roteiros), não a tabela inteira nem o sistema completo de registros.
-- **Discurso indireto**: o básico (`〜といっていました`,
-  `〜とききました`); perguntas indiretas e ajustes finos de pessoa/tempo
-  ficam para depois.
-- **Condicionais**: os quatro estão cobertos e contrastados, mas a escolha
-  fina entre eles — sobretudo `〜なら` × `〜たら` — pede revisão espaçada
-  dedicada, que ainda não existe como módulo.
-- **Simulado**: o do módulo 12 amostra a primeira leva (módulos 10–12, com
-  ecos do N4 anterior) em 7 questões — não cobre os módulos 13–15. Não é
-  simulado do N4 inteiro, não é oficial, o app não impõe cronômetro nem
-  limita repetições de áudio, e não promete nota — quem impõe as regras é o
-  aluno.
-- **Listening**: 45 exercícios de escuta no N4 com áudio repetível e
-  velocidade lenta — ótimo para estudar, diferente da prova, onde o áudio
-  toca uma vez. Conteúdo novo sem MP3 pré-gerado usa a voz `ja-JP` do
-  navegador (fallback), cuja qualidade varia por aparelho.
-- **Produção livre**: a digitação cobra frases guiadas em kana/romaji; não
-  há correção de fala livre nem de texto livre.
+- **Reconhecimento, não produção**: causativa-passiva, `〜っぱなし`,
+  `〜ちゃう` e os sufixos de fronteira `〜たて`/`〜がち`/`〜っぽい` (as
+  listas variam entre N4 e N3) são ensinados para entender ao ler/ouvir.
+- **Keigo**: núcleo útil com prática, não o sistema completo de registros.
+- **Discurso indireto**: o básico; perguntas indiretas finas ficam para o N3.
+- **Produção livre**: a digitação cobra frases guiadas em kana/romaji e
+  o shadowing guia a produção oral com autoavaliação; não há correção
+  automática de fala livre nem de texto livre (a prova do JLPT também
+  não cobra fala/escrita).
+- **Escrita à mão**: regras gerais da ordem dos traços na página de
+  kanji; a ordem exata traço a traço de cada kanji é treino fora do app.
+- **Áudio**: conteúdo novo sem MP3 pré-gerado usa a voz `ja-JP` do
+  navegador (fallback); a lista única para regenerar está em
+  [`audio-pendente.md`](audio-pendente.md).
 
-## 🔴 Faltando (próximas levas da unidade)
+## 🔴 Fora do escopo (não é buraco do N4)
 
-- **Vocabulário temático restante**: ~360 palavras de conteúdo para fechar
-  o acumulado em direção às ~1.500 (mais módulos temáticos com reciclagem
-  da gramática, como os 13–15 desta unidade e os 24–32 do N5, são o caminho
-  natural)
-- **Kanji restantes**: ~3 para ~300 apresentados (~26 se a meta for só a
-  lista padrão)
-- **Aprofundamentos de gramática**: produção da causativa-passiva e revisão
-  dedicada de `〜なら`/`〜たら` (`〜てほしい` e `〜てもらう` já foram
-  aprofundados no módulo 13)
-- **Padrões de fronteira**: `〜たて`, `〜がち` e `〜っぽい` já entraram no
-  módulo 14, mas só para reconhecimento (as listas variam, muitas os colocam
-  já no N3); produção deles só se a unidade decidir mirar além do núcleo do
-  N4. Já `〜ざるをえない` é N2: fora de propósito, não é buraco do N4.
-- **Leitura cobrada em kanji misto** (textos como os do exame, sem kana de
-  apoio)
-- **Listening cronometrado** em condições de prova (áudio uma vez, sem
-  pausa) e **simulado completo** do nível, com as seções e tempos do JLPT
+- Gramática de N3+ (ex.: `〜ざるをえない` é N2), registro informal
+  completo e keigo avançado.
+- Nota oficial: nenhum simulado de app promete aprovação; o placar é
+  instrumento de estudo.
 
-## Próxima etapa dentro do N4 (quando o Guilherme pedir)
+## Auditoria final (2026-12-29, como aluno do zero)
 
-A estrutura em levas que funcionou no N5 pode continuar: mais módulos
-temáticos de vocabulário reciclando a gramática dos módulos 1–15 (faltam
-~360 palavras de conteúdo), a leva final de kanji da lista padrão, os
-aprofundamentos 🔴 acima e um simulado honesto do N4 inteiro — inclusive
-fechando leitura em kanji misto e listening cronometrado se o objetivo
-virar "passar no exame" em vez de "aprender a língua".
+Percurso N5+N4 conferido contra o padrão pesquisado: nada cobrado antes
+de apresentado (teoria + vocab-intro antes dos exercícios; kanji só
+cobrado depois do módulo que o apresenta); duplicados N5×N4 removidos
+(15); rótulos de kanji corrigidos; opções embaralhadas com cue de
+comprimento mitigado; romaji/tradução ocultos por padrão; produção real
+por digitação em todos os módulos novos; reciclagem da gramática
+anterior dentro de cada módulo temático; histórias coerentes com a Yumi;
+contagens e selo honestos neste mapa e no README. Impeditivos do selo
+encontrados foram corrigidos antes do fechamento; os parciais acima são
+desenho pedagógico declarado, não buraco escondido.

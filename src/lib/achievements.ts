@@ -21,6 +21,12 @@ export function computeAchievements(progress: UserProgress): Achievement[] {
   const n5Done = N5_LESSONS.filter((l) => completed.has(l.id)).length;
   const allDone = ALL_LESSONS.filter((l) => completed.has(l.id)).length;
   const dialogues = progress.completedDialogues.length;
+  const n4Done = N4_LESSONS.filter((l) => completed.has(l.id)).length;
+  const vocab = progress.unlockedVocab.length;
+  const kanjiReviewed = Object.keys(progress.srsCards).filter((id) =>
+    id.startsWith('fc-kanji-')
+  ).length;
+  const finalExamDone = completed.has('n4-m25-l3') ? 1 : 0;
   const kana = progress.masteredKana.length;
   const reviews = progress.reviewedFlashcardsCount;
 
@@ -128,6 +134,38 @@ export function computeAchievements(progress: UserProgress): Achievement[] {
       description: 'Faça 200 revisões de flashcards',
       current: reviews,
       target: 200,
+    },
+    {
+      id: 'n4-metade',
+      emoji: '🧭',
+      title: 'Meio caminho do N4',
+      description: `Complete metade das ${N4_LESSONS.length} lições da Unidade N4`,
+      current: n4Done,
+      target: Math.ceil(N4_LESSONS.length / 2),
+    },
+    {
+      id: 'vocab-1000',
+      emoji: '📚',
+      title: 'Mil palavras',
+      description: 'Desbloqueie 1.000 cartões de vocabulário',
+      current: vocab,
+      target: 1000,
+    },
+    {
+      id: 'kanji-srs-50',
+      emoji: '漢',
+      title: 'Kanji na memória',
+      description: 'Revise 50 kanji diferentes nos flashcards (SRS)',
+      current: kanjiReviewed,
+      target: 50,
+    },
+    {
+      id: 'simulado-final',
+      emoji: '🎓',
+      title: 'Formatura do básico',
+      description: 'Conclua o simulado final da Unidade N4',
+      current: finalExamDone,
+      target: 1,
     },
     {
       id: 'xp-1000',

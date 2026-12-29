@@ -26,6 +26,7 @@ import { AudioButtons } from '../components/AudioButtons';
 import { QuizExercise } from '../components/QuizExercise';
 import { BlockBuilderExercise } from '../components/BlockBuilderExercise';
 import { TypingExercise } from '../components/TypingExercise';
+import { ShadowingExercise } from '../components/ShadowingExercise';
 
 export const LessonPlayerPage: React.FC = () => {
   const { lessonId } = useParams<{ lessonId: string }>();
@@ -38,6 +39,7 @@ export const LessonPlayerPage: React.FC = () => {
   const [stepIndex, setStepIndex] = useState(0);
   const [solvedExerciseIds, setSolvedExerciseIds] = useState<Set<string>>(() => new Set());
   const [exerciseMistakes, setExerciseMistakes] = useState<Record<string, number>>({});
+  const [theoryExpanded, setTheoryExpanded] = useState(false);
   const [finishedStats, setFinishedStats] = useState<{
     xpGained: number;
     newlyUnlockedKana: string[];
@@ -48,6 +50,7 @@ export const LessonPlayerPage: React.FC = () => {
     setSolvedExerciseIds(new Set());
     setExerciseMistakes({});
     setFinishedStats(null);
+    setTheoryExpanded(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [lessonId]);
 
@@ -75,6 +78,7 @@ export const LessonPlayerPage: React.FC = () => {
   const canContinue = !requiresExerciseCheck || exerciseSolved;
 
   const handleNextStep = () => {
+    setTheoryExpanded(false);
     if (stepIndex + 1 < totalSteps) {
       const nextStep = lesson.steps[stepIndex + 1];
       const nextExerciseId =
@@ -95,6 +99,7 @@ export const LessonPlayerPage: React.FC = () => {
   };
 
   const handlePrevStep = () => {
+    setTheoryExpanded(false);
     if (stepIndex > 0) {
       const previousStep = lesson.steps[stepIndex - 1];
       const previousExerciseId =
@@ -153,6 +158,46 @@ export const LessonPlayerPage: React.FC = () => {
             </p>
           </div>
         </div>
+
+        {lesson.exam && (() => {
+          const examExercises = lesson.steps
+            .filter((s) => s.type === 'exercise')
+            .map((s) => (s.type === 'exercise' ? s.exercise : null))
+            .filter((e): e is NonNullable<typeof e> => e !== null);
+          const firstTry = examExercises.filter(
+            (e) => (exerciseMistakes[e.id] ?? 0) === 0
+          ).length;
+          const sections = [...new Set(
+            examExercises.map((e) => ('examSection' in e ? e.examSection : undefined)).filter(Boolean)
+          )] as string[];
+          const pct = examExercises.length
+            ? Math.round((firstTry / examExercises.length) * 100)
+            : 0;
+          return (
+            <div className="rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 p-4 text-left space-y-2">
+              <span className="text-xs font-bold text-indigo-700 dark:text-indigo-300 uppercase">
+                {lesson.exam.title} — placar da primeira tentativa
+              </span>
+              <p className="text-2xl font-extrabold text-slate-900 dark:text-white">
+                {firstTry}/{examExercises.length} ({pct}%)
+              </p>
+              {sections.map((sec) => {
+                const inSec = examExercises.filter(
+                  (e) => 'examSection' in e && e.examSection === sec
+                );
+                const ok = inSec.filter((e) => (exerciseMistakes[e.id] ?? 0) === 0).length;
+                return (
+                  <p key={sec} className="text-sm text-slate-600 dark:text-slate-300">
+                    {sec}: {ok}/{inSec.length}
+                  </p>
+                );
+              })}
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Tempo declarado: {lesson.exam.minutes} min. {lesson.exam.note}
+              </p>
+            </div>
+          );
+        })()}
 
         <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
           {isLastLessonOfModule ? (
@@ -258,7 +303,10 @@ export const LessonPlayerPage: React.FC = () => {
         {/* Conteúdo: Theory */}
         {currentStep.type === 'theory' && (
           <div className="space-y-4">
-            {currentStep.paragraphs.map((p, idx) => (
+            {(theoryExpanded || currentStep.paragraphs.length <= 2
+              ? currentStep.paragraphs
+              : currentStep.paragraphs.slice(0, 2)
+            ).map((p, idx) => (
               <p
                 key={idx}
                 className="text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed"
@@ -266,6 +314,16 @@ export const LessonPlayerPage: React.FC = () => {
                 {p}
               </p>
             ))}
+            {!theoryExpanded && currentStep.paragraphs.length > 2 && (
+              <button
+                type="button"
+                onClick={() => setTheoryExpanded(true)}
+                className="text-sm font-bold text-sakura-600 dark:text-sakura-400 hover:underline"
+              >
+                Continuar lendo ({currentStep.paragraphs.length - 2}{' '}
+                {currentStep.paragraphs.length - 2 === 1 ? 'parágrafo' : 'parágrafos'} a mais) ↓
+              </button>
+            )}
 
             {currentStep.tipBox && (
               <div className="rounded-2xl bg-amber-50/90 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 p-4 flex items-start gap-3">
@@ -376,6 +434,19 @@ export const LessonPlayerPage: React.FC = () => {
                     : undefined
                 }
                 audioText={currentStep.exercise.audioText}
+                readingSegments={
+                  currentStep.exercise.type === 'multiple-choice'
+                    ? currentStep.exercise.readingSegments
+                    : undefined
+                }
+                readingTranslationPt={
+                  currentStep.exercise.type === 'multiple-choice'
+                    ? currentStep.exercise.readingTranslationPt
+                    : undefined
+                }
+                timeLimitSec={currentStep.exercise.timeLimitSec}
+                audioOnce={currentStep.exercise.audioOnce}
+                examSection={currentStep.exercise.examSection}
                 options={currentStep.exercise.options}
                 explanation={currentStep.exercise.explanation}
                 onSolved={(mistakes) => {
@@ -386,6 +457,7 @@ export const LessonPlayerPage: React.FC = () => {
                 }}
               />
             )}
+
 
             {currentStep.exercise.type === 'typing' && (
               <TypingExercise
@@ -398,6 +470,23 @@ export const LessonPlayerPage: React.FC = () => {
                 answerRomaji={currentStep.exercise.answerRomaji}
                 answerPt={currentStep.exercise.answerPt}
                 hint={currentStep.exercise.hint}
+                explanation={currentStep.exercise.explanation}
+                onSolved={(mistakes) => {
+                  if (currentExerciseId) {
+                    setSolvedExerciseIds((prev) => new Set(prev).add(currentExerciseId));
+                    setExerciseMistakes((prev) => ({ ...prev, [currentExerciseId]: mistakes }));
+                  }
+                }}
+              />
+            )}
+
+            {currentStep.exercise.type === 'shadowing' && (
+              <ShadowingExercise
+                exerciseId={currentStep.exercise.id}
+                prompt={currentStep.exercise.prompt}
+                phraseJp={currentStep.exercise.phraseJp}
+                phraseRomaji={currentStep.exercise.phraseRomaji}
+                phrasePt={currentStep.exercise.phrasePt}
                 explanation={currentStep.exercise.explanation}
                 onSolved={(mistakes) => {
                   if (currentExerciseId) {

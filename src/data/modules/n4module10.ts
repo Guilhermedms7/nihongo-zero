@@ -29,7 +29,7 @@ export const N4_MODULE_10: Module = {
       estimatedMinutes: 16,
       xpReward: 180,
       unlockedKanaIds: [],
-      unlockedVocabIds: ['v-n4-jidoushi', 'v-n4-tadoushi', 'v-n4-aku', 'v-n4-akeru', 'v-n4-shimaru', 'v-n4-shimeru', 'v-n4-hajimaru', 'v-n4-hajimeru', 'v-n4-kaaten', 'v-n4-genkan', 'v-n4-rouka'],
+      unlockedVocabIds: ['v-n4-jidoushi', 'v-n4-tadoushi', 'v-n4-aku', 'v-n4-akeru', 'v-n4-shimaru', 'v-n4-shimeru', 'v-n4-hajimaru', 'v-n4-hajimeru', 'v-n4-kaaten'],
       steps: [
         {
           id: 'n4-m10-l1-s1',
@@ -63,7 +63,7 @@ export const N4_MODULE_10: Module = {
           type: 'vocab-intro',
           title: 'Palavras do Começo e da Casa',
           introText: 'E estas: começar (acontecer), começar (fazer), cortina, entrada da casa e corredor:',
-          vocabIds: ['v-n4-hajimaru', 'v-n4-hajimeru', 'v-n4-kaaten', 'v-n4-genkan', 'v-n4-rouka'],
+          vocabIds: ['v-n4-hajimaru', 'v-n4-hajimeru', 'v-n4-kaaten', 'v-genkan', 'v-rouka'],
         },
         {
           id: 'n4-m10-l1-s4',
@@ -412,7 +412,7 @@ export const N4_MODULE_10: Module = {
       estimatedMinutes: 16,
       xpReward: 190,
       unlockedKanaIds: [],
-      unlockedVocabIds: ['v-n4-tearu', 'v-n4-kazaru', 'v-n4-haru', 'v-n4-shimau-putaway', 'v-n4-kakeru-hang', 'v-n4-posutaa', 'v-n4-kabe', 'v-n4-tana', 'v-n4-tenji', 'v-n4-kanban', 'v-n4-nefuda'],
+      unlockedVocabIds: ['v-n4-tearu', 'v-n4-kazaru', 'v-n4-haru', 'v-n4-shimau-putaway', 'v-n4-kakeru-hang', 'v-n4-posutaa', 'v-n4-kabe', 'v-n4-tenji', 'v-n4-kanban', 'v-n4-nefuda'],
       steps: [
         {
           id: 'n4-m10-l3-s1',
@@ -446,7 +446,7 @@ export const N4_MODULE_10: Module = {
           type: 'vocab-intro',
           title: 'Palavras da Lojinha Pronta',
           introText: 'E estas: pôster, parede, prateleira, exposição, letreiro e etiqueta de preço:',
-          vocabIds: ['v-n4-posutaa', 'v-n4-kabe', 'v-n4-tana', 'v-n4-tenji', 'v-n4-kanban', 'v-n4-nefuda'],
+          vocabIds: ['v-n4-posutaa', 'v-n4-kabe', 'v-tana', 'v-n4-tenji', 'v-n4-kanban', 'v-n4-nefuda'],
         },
         {
           id: 'n4-m10-l3-s4',

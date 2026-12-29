@@ -13,6 +13,7 @@ import { useProgress } from '../context/ProgressContext';
 import { ALL_KANA } from '../data/kanaData';
 import { ADVANCED_KANA_LIST } from '../data/kanaAdvanced';
 import { VOCABULARY_LIST } from '../data/vocabularyData';
+import { unlockedKanji } from '../lib/kanjiUnlock';
 import { AudioButtons } from '../components/AudioButtons';
 import {
   buildReviewQueue,
@@ -26,7 +27,9 @@ import { ReviewGrade } from '../types';
 
 interface FlashcardItem {
   id: string;
-  kind: 'kana' | 'vocab';
+  kind: 'kana' | 'vocab' | 'kanji';
+  /** Texto do áudio quando difere da frente (kanji: leitura em kana). */
+  audioText?: string;
   frontJp: string;
   badge: string;
   romaji: string;
@@ -63,7 +66,7 @@ const GRADE_BUTTONS: { grade: ReviewGrade; label: string; hint: string; classNam
 
 export const FlashcardsPage: React.FC = () => {
   const { progress, recordFlashcardReview } = useProgress();
-  const [filter, setFilter] = useState<'all' | 'kana' | 'vocab'>('all');
+  const [filter, setFilter] = useState<'all' | 'kana' | 'vocab' | 'kanji'>('all');
   // Direção do cartão: reconhecimento (JP->PT), produção (PT->JP) ou mistura.
   const [directionMode, setDirectionMode] = useState<'jp-pt' | 'pt-jp' | 'mixed'>('mixed');
   const [useStarterPreview, setUseStarterPreview] = useState(false);
@@ -107,11 +110,29 @@ export const FlashcardsPage: React.FC = () => {
       hintOrMnemonic: v.note,
     }));
 
+    // Kanji entra no SRS conforme os módulos apresentam (desbloqueio por
+    // módulo): frente é o kanji, verso traz significado, leituras e exemplo.
+    const kanjiSource =
+      hasUnlockedContent && !useStarterPreview
+        ? unlockedKanji(progress.completedLessons)
+        : [];
+    const kanjiCards: FlashcardItem[] = kanjiSource.map((k) => ({
+      id: `fc-kanji-${k.id}`,
+      kind: 'kanji',
+      frontJp: k.char,
+      audioText: k.exampleWord.kana,
+      badge: `Kanji ${k.level.toUpperCase()}`,
+      romaji: k.exampleWord.romaji,
+      meaningPt: `${k.meaningPt} — ${k.exampleWord.jp} (${k.exampleWord.kana}): ${k.exampleWord.pt}`,
+      hintOrMnemonic: k.mnemonic,
+    }));
+
     if (filter === 'kana') return kanaCards;
     if (filter === 'vocab') return vocabCards;
-    return [...kanaCards, ...vocabCards];
+    if (filter === 'kanji') return kanjiCards;
+    return [...kanaCards, ...vocabCards, ...kanjiCards];
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [filter, useStarterPreview, progress.masteredKana, progress.unlockedVocab]);
+  }, [filter, useStarterPreview, progress.masteredKana, progress.unlockedVocab, progress.completedLessons]);
 
   const stats = useMemo(() => {
     let due = 0;
@@ -272,11 +293,12 @@ export const FlashcardsPage: React.FC = () => {
               { key: 'all', label: 'Tudo' },
               { key: 'kana', label: 'Letras Kana' },
               { key: 'vocab', label: 'Palavras' },
+              { key: 'kanji', label: 'Kanji' },
             ].map((tab) => (
               <button
                 key={tab.key}
                 type="button"
-                onClick={() => setFilter(tab.key as 'all' | 'kana' | 'vocab')}
+                onClick={() => setFilter(tab.key as 'all' | 'kana' | 'vocab' | 'kanji')}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                   filter === tab.key
                     ? 'bg-white dark:bg-slate-900 text-sakura-600 dark:text-sakura-400 shadow-sm'
@@ -377,7 +399,7 @@ export const FlashcardsPage: React.FC = () => {
                   {isNewCard(cardState) ? ' • novo' : ''}
                 </span>
                 {(direction === 'jp-pt' || flipped) && (
-                  <AudioButtons text={card.frontJp} size="sm" />
+                  <AudioButtons text={card.audioText ?? card.frontJp} size="sm" />
                 )}
               </div>
 

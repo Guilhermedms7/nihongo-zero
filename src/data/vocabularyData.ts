@@ -8137,7 +8137,7 @@ export const VOCABULARY_LIST: VocabularyItem[] = [
     category: 'numero',
     moduleId: 'mod-32',
     lessonId: 'm32-l3',
-    note: 'いもうとははたちです (Imouto wa hatachi desu = Minha irmã mais nova tem 20 anos). Exceção famosa: nunca にじゅっさい!',
+    note: 'いもうとははたちです (Imouto wa hatachi desu = Minha irmã mais nova tem 20 anos). Exceção famosa: 20 anos é はたち (にじゅっさい se entende, mas o padrão é はたち).',
   },
 // Módulo 33, Lição 1 — Conectores & Leitura
   {

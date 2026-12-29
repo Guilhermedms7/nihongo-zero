@@ -20,6 +20,7 @@ import { JapaneseText } from '../components/JapaneseText';
 import { AudioButtons } from '../components/AudioButtons';
 import { QuizExercise } from '../components/QuizExercise';
 import { BlockBuilderExercise } from '../components/BlockBuilderExercise';
+import { TypingExercise } from '../components/TypingExercise';
 
 export const LessonPlayerPage: React.FC = () => {
   const { lessonId } = useParams<{ lessonId: string }>();
@@ -363,6 +364,26 @@ export const LessonPlayerPage: React.FC = () => {
                 }
                 audioText={currentStep.exercise.audioText}
                 options={currentStep.exercise.options}
+                explanation={currentStep.exercise.explanation}
+                onSolved={() => {
+                  if (currentExerciseId) {
+                    setSolvedExerciseIds((prev) => new Set(prev).add(currentExerciseId));
+                  }
+                }}
+              />
+            )}
+
+            {currentStep.exercise.type === 'typing' && (
+              <TypingExercise
+                exerciseId={currentStep.exercise.id}
+                prompt={currentStep.exercise.prompt}
+                promptJp={currentStep.exercise.promptJp}
+                promptRomaji={currentStep.exercise.promptRomaji}
+                acceptedAnswers={currentStep.exercise.acceptedAnswers}
+                answerJp={currentStep.exercise.answerJp}
+                answerRomaji={currentStep.exercise.answerRomaji}
+                answerPt={currentStep.exercise.answerPt}
+                hint={currentStep.exercise.hint}
                 explanation={currentStep.exercise.explanation}
                 onSolved={() => {
                   if (currentExerciseId) {

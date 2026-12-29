@@ -356,6 +356,17 @@ export const TrailPage: React.FC = () => {
           >
             Esconder Kanas aprendidos
           </button>
+          <button
+            type="button"
+            onClick={() => setRomajiMode('never')}
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+              progress.romajiMode === 'never'
+                ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm'
+                : 'text-slate-600 dark:text-slate-400'
+            }`}
+          >
+            Nunca mostrar
+          </button>
         </div>
       </section>
 

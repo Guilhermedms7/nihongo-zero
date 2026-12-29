@@ -1,0 +1,145 @@
+import { describe, expect, it } from 'vitest';
+import { ALL_KANA, KANA_BY_ID } from './kanaData';
+import { ADVANCED_KANA_BY_ID, ADVANCED_KANA_LIST } from './kanaAdvanced';
+import { KANJI_LIST } from './kanjiData';
+import { VOCABULARY_LIST, VOCAB_BY_ID } from './vocabularyData';
+import { ALL_LESSONS, MODULES_LIST } from './modulesData';
+
+/**
+ * Validação de conteúdo: roda com `npm run validate` (e faz parte de `npm test`).
+ * Garante que nenhuma referência entre módulos/lições/kana/vocabulário quebra
+ * silenciosamente quando conteúdo novo é adicionado.
+ */
+
+const ALL_KANA_IDS = new Set([
+  ...Object.keys(KANA_BY_ID),
+  ...Object.keys(ADVANCED_KANA_BY_ID),
+]);
+
+function expectUnique(ids: string[], label: string) {
+  const seen = new Set<string>();
+  const dupes = ids.filter((id) => (seen.has(id) ? true : (seen.add(id), false)));
+  expect(dupes, `${label} duplicados: ${dupes.join(', ')}`).toEqual([]);
+}
+
+describe('estrutura geral', () => {
+  it('tem 6 módulos numerados em sequência, cada um com 3 lições e 1 diálogo', () => {
+    expect(MODULES_LIST).toHaveLength(6);
+    MODULES_LIST.forEach((mod, i) => {
+      expect(mod.number).toBe(i + 1);
+      expect(mod.lessons).toHaveLength(3);
+      expect(mod.miniDialogue.exchanges.length).toBeGreaterThanOrEqual(3);
+      mod.lessons.forEach((lesson, j) => {
+        expect(lesson.moduleId).toBe(mod.id);
+        expect(lesson.order).toBe(j + 1);
+        expect(lesson.steps.length).toBeGreaterThanOrEqual(4);
+        expect(lesson.xpReward).toBeGreaterThan(0);
+      });
+    });
+  });
+
+  it('ids de módulos, lições, diálogos, kana, vocabulário e kanji são únicos', () => {
+    expectUnique(MODULES_LIST.map((m) => m.id), 'módulos');
+    expectUnique(ALL_LESSONS.map((l) => l.id), 'lições');
+    expectUnique(MODULES_LIST.map((m) => m.miniDialogue.id), 'diálogos');
+    expectUnique([...ALL_KANA, ...ADVANCED_KANA_LIST].map((k) => k.id), 'kana');
+    expectUnique(VOCABULARY_LIST.map((v) => v.id), 'vocabulário');
+    expectUnique(KANJI_LIST.map((k) => k.id), 'kanji');
+  });
+
+  it('kana básico tem 92 e avançado tem 116 (58 por sistema)', () => {
+    expect(ALL_KANA).toHaveLength(92);
+    expect(ADVANCED_KANA_LIST).toHaveLength(116);
+  });
+});
+
+describe('referências das lições', () => {
+  it('todo unlockedKanaIds/unlockedVocabIds e kanaIds/vocabIds dos steps existe', () => {
+    for (const lesson of ALL_LESSONS) {
+      for (const id of lesson.unlockedKanaIds) {
+        expect(ALL_KANA_IDS.has(id), `${lesson.id} desbloqueia kana inexistente ${id}`).toBe(true);
+      }
+      for (const id of lesson.unlockedVocabIds) {
+        expect(VOCAB_BY_ID[id], `${lesson.id} desbloqueia vocab inexistente ${id}`).toBeDefined();
+      }
+      for (const step of lesson.steps) {
+        if (step.type === 'kana-intro') {
+          for (const id of step.kanaIds) {
+            expect(ALL_KANA_IDS.has(id), `${step.id} cita kana inexistente ${id}`).toBe(true);
+          }
+        }
+        if (step.type === 'vocab-intro') {
+          for (const id of step.vocabIds) {
+            expect(VOCAB_BY_ID[id], `${step.id} cita vocab inexistente ${id}`).toBeDefined();
+          }
+        }
+      }
+    }
+  });
+
+  it('vocabulário aponta para módulo/lição existentes e é desbloqueado em algum lugar', () => {
+    const lessonIds = new Set(ALL_LESSONS.map((l) => l.id));
+    const moduleIds = new Set(MODULES_LIST.map((m) => m.id));
+    const unlocked = new Set(ALL_LESSONS.flatMap((l) => l.unlockedVocabIds));
+    for (const vocab of VOCABULARY_LIST) {
+      expect(moduleIds.has(vocab.moduleId), `${vocab.id} módulo inválido`).toBe(true);
+      expect(lessonIds.has(vocab.lessonId), `${vocab.id} lição inválida`).toBe(true);
+      expect(unlocked.has(vocab.id), `${vocab.id} nunca é desbloqueado`).toBe(true);
+      expect(vocab.jp.length).toBeGreaterThan(0);
+      expect(vocab.romaji.length).toBeGreaterThan(0);
+      expect(vocab.pt.length).toBeGreaterThan(0);
+    }
+  });
+});
+
+describe('exercícios e diálogos', () => {
+  it('cada exercício de múltipla escolha/escuta tem exatamente 1 opção correta com feedback', () => {
+    for (const lesson of ALL_LESSONS) {
+      for (const step of lesson.steps) {
+        if (step.type !== 'exercise') continue;
+        const ex = step.exercise;
+        expect(ex.explanation.length, `${ex.id} sem explanation`).toBeGreaterThan(0);
+        if (ex.type === 'block-builder') {
+          const blockIds = new Set(ex.availableBlocks.map((b) => b.id));
+          expectUnique(ex.availableBlocks.map((b) => b.id), `blocos de ${ex.id}`);
+          for (const id of ex.correctOrderIds) {
+            expect(blockIds.has(id), `${ex.id} ordem cita bloco inexistente ${id}`).toBe(true);
+          }
+          expect(ex.correctOrderIds.length).toBeGreaterThanOrEqual(2);
+        } else {
+          const correct = ex.options.filter((o) => o.isCorrect);
+          expect(correct, `${ex.id} deve ter 1 opção correta`).toHaveLength(1);
+          expect(ex.options.length).toBeGreaterThanOrEqual(3);
+          for (const opt of ex.options) {
+            expect(opt.feedback.length, `${ex.id}/${opt.id} sem feedback`).toBeGreaterThan(0);
+          }
+          if (ex.type === 'audio-listen') {
+            expect(ex.audioText.length).toBeGreaterThan(0);
+          }
+        }
+      }
+    }
+  });
+
+  it('cada troca de diálogo tem exatamente 1 resposta correta com feedback', () => {
+    for (const mod of MODULES_LIST) {
+      for (const exchange of mod.miniDialogue.exchanges) {
+        const correct = exchange.choices.filter((c) => c.isCorrect);
+        expect(correct, `${exchange.id} deve ter 1 escolha correta`).toHaveLength(1);
+        expect(exchange.choices.length).toBeGreaterThanOrEqual(2);
+        for (const choice of exchange.choices) {
+          expect(choice.feedback.length).toBeGreaterThan(0);
+          expect(choice.jp.length).toBeGreaterThan(0);
+          expect(choice.romaji.length).toBeGreaterThan(0);
+        }
+      }
+    }
+  });
+
+  it('cada lição tem pelo menos 2 exercícios', () => {
+    for (const lesson of ALL_LESSONS) {
+      const exercises = lesson.steps.filter((s) => s.type === 'exercise');
+      expect(exercises.length, `${lesson.id} com poucos exercícios`).toBeGreaterThanOrEqual(2);
+    }
+  });
+});

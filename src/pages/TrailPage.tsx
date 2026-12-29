@@ -250,7 +250,7 @@ export const TrailPage: React.FC = () => {
     progress.completedLessons.includes(l.id)
   ).length;
 
-  // Trilha agrupada por unidade: N5 (33 módulos) e N4 (numeração recomeça
+  // Trilha agrupada por unidade: N5 (36 módulos) e N4 (numeração recomeça
   // do 1). Unidade vazia (N4 antes da integração do conteúdo) não aparece.
   const units = [
     {
@@ -687,7 +687,7 @@ export const TrailPage: React.FC = () => {
                   {mod.lessons.map((lesson, idx) => {
                     const isDone = progress.completedLessons.includes(lesson.id);
                     const isNext = nextLesson.id === lesson.id && !isDone;
-                    // Número da lição dentro da unidade (N5: 1–99; N4 recomeça do 1).
+                    // Número da lição dentro da unidade (N5: 1–108; N4 recomeça do 1).
                     const unitLessonNumber =
                       fullUnit.modules
                         .slice(0, fullUnit.modules.findIndex((m) => m.id === mod.id))

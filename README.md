@@ -4,14 +4,16 @@ Aplicação web **100% estática, gratuita e sem backend** para ensinar Japonês
 
 ## ✨ Funcionalidades Principais
 
-- **Trilha Guiada em 6 Módulos (18 Lições Completas + 6 Mini-Diálogos):**
+- **Trilha Guiada em 8 Módulos (24 Lições Completas + 8 Mini-Diálogos):**
   1. *Boas-vindas ao Japonês & Primeiros Sons* (Hiragana/Katakana/Kanji em 1 min, Vogais, Linha K e cumprimentos).
   2. *Quem Sou Eu & Peças de Lego* (Novos Hiraganas, `Watashi wa ... desu`, partículas `は` e `か`).
   3. *Katakana Descomplicado & Pedidos* (Palavras estrangeiras como `コーヒー`, `ゲーム`, `テレビ`, `ホテル`, `これ/それ` e `... ください`).
   4. *Primeiras Ações & Números* (Números 1–10, verbos `-masu` sem conjugação por pessoa e partícula `を`).
   5. *Lugares, Direção & Transporte* (partículas `に`/`へ` de destino, `どこ/ここ/そこ/あそこ`, `で` de transporte e de local da ação).
   6. *Tempo, Adjetivos & Passado* (horas e dias da semana, adjetivos `い`/`な`, passado educado `-ました`).
-- **96 palavras de vocabulário** desbloqueadas ao longo da trilha, com notas em português.
+  7. *Casa, Família & Onde as Coisas Estão* (existência `あります`/`います`, posições `うえ`/`した`/`まえ`/`うしろ` com `の`, família e `これ`/`それ`/`あれ` completo).
+  8. *Pedidos, Permissão & Vontades* (forma `て` + `ください`, permissão `〜てもいいですか`, contadores `ひとつ`〜`よっつ`, vontade `〜たい` e negação `〜ません`).
+- **135 palavras de vocabulário** desbloqueadas ao longo da trilha, com notas em português.
 - **Apoio Inteligente de Romaji:** Alterne globalmente entre *"Mostrar Romaji sempre"* e *"Esconder Romaji dos Kanas que já aprendi"*.
 - **Áudio Nativo Gratuito (`ja-JP`):** Áudios pré-gerados + Web Speech API com reprodução em velocidade normal (`1.0x`) e lenta (`0.65x`), mais aviso amigável de fallback. Conteúdo sem arquivo de áudio usa a voz do navegador automaticamente.
 - **Tabela Kana Completa:** 92 caracteres básicos (46 Hiragana + 46 Katakana) com som, mnemônicos visuais em português e palavra de exemplo — **mais o kana avançado**: dakuten/handakuten (`が ざ だ ば ぱ...`), combinações yōon (`きゃ しゃ ちゃ...`) e os sons especiais `っ`, `ー` e vogais longas.
@@ -36,7 +38,7 @@ npm run validate  # só a validação de conteúdo (ids referenciados, exercíci
 npm run build     # type-check + build de produção
 ```
 
-A validação de conteúdo garante que lições, kana, vocabulário, exercícios e diálogos não tenham referências quebradas nem opções corretas duplicadas — rode antes de adicionar conteúdo novo. O CI (GitHub Actions) executa validação, testes e build a cada push/PR.
+A validação de conteúdo garante que lições, kana, vocabulário, exercícios e diálogos não tenham referências quebradas nem opções corretas duplicadas — e que a **progressão pedagógica** se sustente: todo kana desbloqueado foi apresentado em `kana-intro` na mesma lição ou antes (sem desbloqueios fantasma ou duplicados), os 92 kana básicos são apresentados até o fim da trilha e cada palavra é desbloqueada exatamente na lição declarada. Rode antes de adicionar conteúdo novo. O CI (GitHub Actions) executa validação, testes e build a cada push/PR.
 
 ## ☁️ Deploy no Cloudflare Pages
 

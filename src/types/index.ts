@@ -24,7 +24,7 @@ export interface VocabularyItem {
   jp: string;
   romaji: string;
   pt: string;
-  category: 'cumprimento' | 'pronome' | 'particula' | 'katakana' | 'numero' | 'verbo' | 'substantivo' | 'expressao' | 'lugar' | 'transporte' | 'adjetivo' | 'tempo';
+  category: 'cumprimento' | 'pronome' | 'particula' | 'katakana' | 'numero' | 'verbo' | 'substantivo' | 'expressao' | 'lugar' | 'transporte' | 'adjetivo' | 'tempo' | 'posicao' | 'familia';
   moduleId: string;
   lessonId: string;
   note?: string;
@@ -163,8 +163,8 @@ export interface Module {
   title: string;
   subtitle: string;
   description: string;
-  iconName: 'Sparkles' | 'Puzzle' | 'Coffee' | 'Compass' | 'MapPin' | 'Clock';
-  accentColor: 'sakura' | 'indigo' | 'amber' | 'emerald' | 'sky' | 'violet';
+  iconName: 'Sparkles' | 'Puzzle' | 'Coffee' | 'Compass' | 'MapPin' | 'Clock' | 'Home' | 'Hand';
+  accentColor: 'sakura' | 'indigo' | 'amber' | 'emerald' | 'sky' | 'violet' | 'teal' | 'rose';
   lessons: Lesson[];
   miniDialogue: MiniDialogue;
 }

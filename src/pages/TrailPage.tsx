@@ -10,6 +10,8 @@ import {
   Play,
   MessageCircle,
   Clock,
+  Home,
+  Hand,
   Zap,
   BookOpen,
   Languages,
@@ -26,6 +28,8 @@ const MODULE_ICONS = {
   Compass,
   MapPin,
   Clock,
+  Home,
+  Hand,
 };
 
 const ACCENT_STYLES: Record<
@@ -79,6 +83,20 @@ const ACCENT_STYLES: Record<
     headerBg: 'bg-gradient-to-r from-violet-50/90 to-purple-50/30 dark:from-slate-900 dark:to-slate-900',
     iconBg: 'bg-violet-600 text-white',
     btn: 'bg-violet-600 hover:bg-violet-700 text-white',
+  },
+  teal: {
+    badge: 'bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-200 border border-teal-200 dark:border-teal-800',
+    border: 'border-slate-200 dark:border-slate-800',
+    headerBg: 'bg-gradient-to-r from-teal-50/90 to-emerald-50/30 dark:from-slate-900 dark:to-slate-900',
+    iconBg: 'bg-teal-600 text-white',
+    btn: 'bg-teal-600 hover:bg-teal-700 text-white',
+  },
+  rose: {
+    badge: 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-200 border border-rose-200 dark:border-rose-800',
+    border: 'border-slate-200 dark:border-slate-800',
+    headerBg: 'bg-gradient-to-r from-rose-50/90 to-pink-50/30 dark:from-slate-900 dark:to-slate-900',
+    iconBg: 'bg-rose-600 text-white',
+    btn: 'bg-rose-600 hover:bg-rose-700 text-white',
   },
 };
 

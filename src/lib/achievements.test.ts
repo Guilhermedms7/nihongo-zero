@@ -20,7 +20,7 @@ describe('computeAchievements', () => {
     const byId = Object.fromEntries(computeAchievements(progress).map((a) => [a.id, a]));
     expect(byId['primeira-licao'].unlocked).toBe(true);
     expect(byId['doze-licoes'].unlocked).toBe(true);
-    expect(byId['dezoito-licoes'].unlocked).toBe(false);
+    expect(byId['vinte-quatro-licoes'].unlocked).toBe(false);
     expect(byId['streak-7'].unlocked).toBe(true);
     expect(byId['xp-1000'].unlocked).toBe(true);
     expect(byId['revisoes-50'].unlocked).toBe(true);

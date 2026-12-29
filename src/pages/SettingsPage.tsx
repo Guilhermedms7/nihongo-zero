@@ -14,6 +14,7 @@ import {
 import { useProgress } from '../context/ProgressContext';
 import { ttsService, TTSStatus } from '../services/ttsService';
 import { VoiceGuideModal } from '../components/VoiceGuideModal';
+import { computeAchievements } from '../lib/achievements';
 
 export const SettingsPage: React.FC = () => {
   const {
@@ -23,7 +24,10 @@ export const SettingsPage: React.FC = () => {
     exportBackupJson,
     importBackupJson,
     resetProgress,
+    setDailyReviewGoal,
   } = useProgress();
+  const achievements = computeAchievements(progress);
+  const unlockedCount = achievements.filter((a) => a.unlocked).length;
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [feedbackMsg, setFeedbackMsg] = useState<{
@@ -214,6 +218,59 @@ export const SettingsPage: React.FC = () => {
             >
               Testar Áudio
             </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Meta diária e conquistas */}
+      <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-base font-bold text-slate-900 dark:text-white">
+            Meta Diária de Revisões
+          </h2>
+          <div className="inline-flex rounded-xl p-1 bg-slate-100 dark:bg-slate-800">
+            {[5, 10, 20, 30].map((goal) => (
+              <button
+                key={goal}
+                type="button"
+                onClick={() => setDailyReviewGoal(goal)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold ${
+                  progress.dailyReviewGoal === goal
+                    ? 'bg-white dark:bg-slate-900 text-sakura-600 shadow-sm'
+                    : 'text-slate-600 dark:text-slate-400'
+                }`}
+              >
+                {goal}/dia
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-3">
+          <h2 className="text-base font-bold text-slate-900 dark:text-white">
+            Conquistas ({unlockedCount}/{achievements.length})
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            {achievements.map((a) => (
+              <div
+                key={a.id}
+                className={`flex items-center gap-3 rounded-2xl border px-3.5 py-3 ${
+                  a.unlocked
+                    ? 'border-amber-200 bg-amber-50/70 dark:border-amber-800/60 dark:bg-amber-950/30'
+                    : 'border-slate-100 bg-slate-50/60 dark:border-slate-800 dark:bg-slate-800/40 opacity-70'
+                }`}
+              >
+                <span className="text-2xl shrink-0" aria-hidden="true">
+                  {a.emoji}
+                </span>
+                <div className="min-w-0">
+                  <p className="text-sm font-bold text-slate-900 dark:text-white">{a.title}</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    {a.description} • {Math.min(a.current, a.target)}/{a.target}
+                  </p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

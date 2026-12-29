@@ -192,3 +192,57 @@ describe('progressão pedagógica (pré-requisitos)', () => {
     expectUnique(ALL_LESSONS.flatMap((l) => l.steps.map((s) => s.id)), 'steps');
   });
 });
+
+describe('áudio sem kanji (TTS sem voz japonesa não lê kanji)', () => {
+  // Sem voz ja-JP instalada, a Web Speech API fica em silêncio diante de
+  // kanji; kana ela pelo menos tenta ler. Todo texto que vai para o áudio
+  // (speak/AudioButtons) precisa ser só kana/pontuação.
+  const CJK = /[㐀-鿿]/;
+  const KANA_ONLY = /^[぀-ヿー・！？。、\s]+$/;
+
+  it('todo exampleWord de kanji tem leitura em kana, só kana', () => {
+    for (const kanji of KANJI_LIST) {
+      expect(kanji.exampleWord.kana.length, `${kanji.id} sem leitura em kana`).toBeGreaterThan(0);
+      expect(
+        KANA_ONLY.test(kanji.exampleWord.kana),
+        `${kanji.id} leitura "${kanji.exampleWord.kana}" não é só kana`
+      ).toBe(true);
+    }
+  });
+
+  it('nenhum texto de áudio da trilha contém kanji', () => {
+    const audioTexts: [string, string][] = [];
+    for (const vocab of VOCABULARY_LIST) audioTexts.push([vocab.id, vocab.jp]);
+    for (const kana of [...ALL_KANA, ...ADVANCED_KANA_LIST]) {
+      audioTexts.push([kana.id, kana.char]);
+      audioTexts.push([`${kana.id}/exemplo`, kana.exampleWord.jp]);
+    }
+    for (const mod of MODULES_LIST) {
+      for (const exchange of mod.miniDialogue.exchanges) {
+        audioTexts.push([exchange.id, exchange.npcJp]);
+        exchange.choices.forEach((c) => audioTexts.push([c.id, c.jp]));
+      }
+      for (const lesson of mod.lessons) {
+        for (const step of lesson.steps) {
+          if (step.type === 'theory') {
+            step.examples?.forEach((ex) => audioTexts.push([step.id, ex.jp]));
+          }
+          if (step.type !== 'exercise') continue;
+          const ex = step.exercise;
+          if (ex.type === 'block-builder') {
+            audioTexts.push([ex.id, ex.fullJp]);
+            ex.availableBlocks.forEach((b) => audioTexts.push([b.id, b.jp]));
+          } else {
+            if (ex.audioText) audioTexts.push([ex.id, ex.audioText]);
+            ex.options.forEach((o) => {
+              if (o.jp) audioTexts.push([o.id, o.jp]);
+            });
+          }
+        }
+      }
+    }
+    for (const [id, text] of audioTexts) {
+      expect(CJK.test(text), `${id} manda kanji para o áudio: "${text}"`).toBe(false);
+    }
+  });
+});

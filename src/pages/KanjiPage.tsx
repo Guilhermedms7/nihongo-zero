@@ -20,7 +20,7 @@ export const KanjiPage: React.FC = () => {
     category === 'all' ? KANJI_LIST : KANJI_LIST.filter((k) => k.category === category);
 
   const handleSelect = (kanji: KanjiCharacter) => {
-    ttsService.speak(kanji.exampleWord.jp, 1.0);
+    ttsService.speak(kanji.exampleWord.kana, 1.0);
     setSelected(kanji);
   };
 
@@ -95,13 +95,16 @@ export const KanjiPage: React.FC = () => {
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="font-bold text-slate-700 dark:text-slate-200">Exemplo:</span>
                 <span className="font-jp text-lg font-bold">{selected.exampleWord.jp}</span>
+                <span className="font-jp text-sm text-slate-500 dark:text-slate-400">
+                  ({selected.exampleWord.kana})
+                </span>
                 <span className="text-sakura-600 dark:text-sakura-400 font-bold">
                   {selected.exampleWord.romaji}
                 </span>
                 <span className="text-slate-600 dark:text-slate-300">
                   — {selected.exampleWord.pt}
                 </span>
-                <AudioButtons text={selected.exampleWord.jp} size="sm" />
+                <AudioButtons text={selected.exampleWord.kana} size="sm" />
               </div>
               <p className="text-slate-600 dark:text-slate-300">💡 {selected.mnemonic}</p>
             </div>

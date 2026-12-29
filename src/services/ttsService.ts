@@ -5,12 +5,14 @@ export type SpeechSpeed = 1.0 | 0.65;
 export interface TTSStatus {
   supported: boolean;
   hasJapaneseVoice: boolean;
+  voicesLoaded: boolean;
   voiceName: string | null;
   bundledAudioCount: number;
 }
 
 class TTSService {
   private japaneseVoice: SpeechSynthesisVoice | null = null;
+  private voicesLoaded = false;
   private currentAudio: HTMLAudioElement | null = null;
   private currentUtterance: SpeechSynthesisUtterance | null = null;
   private requestId = 0;
@@ -19,9 +21,20 @@ class TTSService {
   constructor() {
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       this.loadVoices();
-      window.speechSynthesis.onvoiceschanged = () => {
+      // addEventListener (não onvoiceschanged) para não sobrescrever
+      // handlers de outros códigos que usem a Web Speech API.
+      window.speechSynthesis.addEventListener('voiceschanged', () => {
         this.loadVoices();
-      };
+      });
+      // Alguns navegadores nunca disparam voiceschanged; depois de um
+      // respiro, considera a lista definitiva para fins de aviso na UI.
+      window.setTimeout(() => {
+        this.loadVoices();
+        if (!this.voicesLoaded) {
+          this.voicesLoaded = true;
+          this.notifyListeners();
+        }
+      }, 1500);
     }
   }
 
@@ -29,12 +42,17 @@ class TTSService {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
     const voices = window.speechSynthesis.getVoices();
     if (voices.length === 0) return;
+    this.voicesLoaded = true;
 
+    // Nomes das vozes japonesas do Windows (Haruka, Ayumi, Ichiro) e do
+    // Edge/Chrome (Nanami, Keita, Sayaka), para o caso de lang vir vazio.
+    const jaVoiceNames = ['haruka', 'ayumi', 'ichiro', 'nanami', 'keita', 'sayaka'];
     const jaVoices = voices.filter(
       (v) =>
         v.lang.toLowerCase().startsWith('ja') ||
         v.name.toLowerCase().includes('japanese') ||
-        v.name.toLowerCase().includes('日本語')
+        v.name.toLowerCase().includes('日本語') ||
+        jaVoiceNames.some((name) => v.name.toLowerCase().includes(name))
     );
 
     this.japaneseVoice = jaVoices[0] || null;
@@ -46,6 +64,7 @@ class TTSService {
     return {
       supported,
       hasJapaneseVoice: Boolean(this.japaneseVoice),
+      voicesLoaded: this.voicesLoaded,
       voiceName: this.japaneseVoice?.name ?? 'Pacote de Áudio Nativo Integrado (MP3)',
       bundledAudioCount: Object.keys(AUDIO_MANIFEST).length,
     };
@@ -103,6 +122,15 @@ class TTSService {
     }
   }
 
+  /**
+   * Cadeia de reprodução, da mais confiável para a última alternativa:
+   * 1. MP3 embutido no projeto (manifesto) — offline, sempre funciona.
+   * 2. Voz japonesa do aparelho (Web Speech API), se instalada.
+   * 3. Áudio online da mesma fonte que gerou os MP3 embutidos — cobre
+   *    kana avançado, kanji (leitura em kana) e módulos novos em aparelhos
+   *    sem voz ja-JP, onde o TTS local ficaria em silêncio.
+   * 4. TTS local mesmo sem voz japonesa (último recurso).
+   */
   private playOne(
     cleanText: string,
     rate: SpeechSpeed,
@@ -110,65 +138,115 @@ class TTSService {
   ): Promise<void> {
     const localAudioPath = AUDIO_MANIFEST[cleanText];
     if (localAudioPath) {
-      try {
-        const audio = new Audio(localAudioPath);
-        audio.playbackRate = rate;
-        this.currentAudio = audio;
-
-        return new Promise((resolve) => {
-          let settled = false;
-          const finish = () => {
-            if (settled) return;
-            settled = true;
-            if (this.currentAudio === audio) this.currentAudio = null;
-            resolve();
-          };
-
-          audio.addEventListener('ended', finish, { once: true });
-          audio.addEventListener('pause', finish, { once: true });
-          audio.addEventListener('error', () => {
-            if (settled) return;
-            settled = true;
-            if (this.currentAudio === audio) this.currentAudio = null;
-            console.warn('Falha no playback de áudio local, tentando SpeechSynthesis');
-            void this.playSpeechSynthesis(cleanText, rate, requestId).finally(resolve);
-          }, { once: true });
-
-          const playPromise = audio.play();
-          if (playPromise !== undefined) {
-            playPromise.catch((err) => {
-              if (settled) return;
-              if (requestId !== this.requestId || this.currentAudio !== audio) {
-                finish();
-                return;
-              }
-              settled = true;
-              this.currentAudio = null;
-              console.warn('Falha no playback de áudio local, tentando SpeechSynthesis:', err);
-              void this.playSpeechSynthesis(cleanText, rate, requestId).finally(resolve);
-            });
-          }
-        });
-      } catch (err) {
-        console.warn('Erro ao instanciar Audio:', err);
-      }
+      return this.playAudioUrl(localAudioPath, rate, requestId, () =>
+        this.playWithoutBundledAudio(cleanText, rate, requestId)
+      );
     }
+    return this.playWithoutBundledAudio(cleanText, rate, requestId);
+  }
 
-    return this.playSpeechSynthesis(cleanText, rate, requestId);
+  private playWithoutBundledAudio(
+    cleanText: string,
+    rate: SpeechSpeed,
+    requestId: number
+  ): Promise<void> {
+    if (!this.japaneseVoice) this.loadVoices();
+
+    if (this.japaneseVoice) {
+      return this.playSpeechSynthesis(cleanText, rate, requestId, () =>
+        this.playOnlineAudio(cleanText, rate, requestId)
+      );
+    }
+    return this.playOnlineAudio(cleanText, rate, requestId, () =>
+      this.playSpeechSynthesis(cleanText, rate, requestId)
+    );
+  }
+
+  private playOnlineAudio(
+    cleanText: string,
+    rate: SpeechSpeed,
+    requestId: number,
+    onFailure?: () => Promise<void>
+  ): Promise<void> {
+    const url =
+      'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ja&q=' +
+      encodeURIComponent(cleanText);
+    return this.playAudioUrl(url, rate, requestId, onFailure);
+  }
+
+  private playAudioUrl(
+    url: string,
+    rate: SpeechSpeed,
+    requestId: number,
+    onFailure?: () => Promise<void>
+  ): Promise<void> {
+    let audio: HTMLAudioElement;
+    try {
+      audio = new Audio(url);
+    } catch (err) {
+      console.warn('Erro ao instanciar Audio:', err);
+      return onFailure ? onFailure() : Promise.resolve();
+    }
+    audio.playbackRate = rate;
+    this.currentAudio = audio;
+
+    return new Promise((resolve) => {
+      let settled = false;
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        if (this.currentAudio === audio) this.currentAudio = null;
+        resolve();
+      };
+      const fail = () => {
+        if (settled) return;
+        settled = true;
+        if (this.currentAudio === audio) this.currentAudio = null;
+        if (requestId !== this.requestId) {
+          resolve();
+          return;
+        }
+        if (onFailure) {
+          void onFailure().finally(resolve);
+        } else {
+          resolve();
+        }
+      };
+
+      audio.addEventListener('ended', finish, { once: true });
+      audio.addEventListener('pause', finish, { once: true });
+      audio.addEventListener('error', fail, { once: true });
+
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise.catch((err) => {
+          if (requestId !== this.requestId || this.currentAudio !== audio) {
+            finish();
+            return;
+          }
+          console.warn('Falha no playback de áudio, tentando alternativa:', err);
+          fail();
+        });
+      }
+    });
   }
 
   private playSpeechSynthesis(
     cleanText: string,
     rate: SpeechSpeed,
-    requestId: number
+    requestId: number,
+    onFailure?: () => Promise<void>
   ): Promise<void> {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-      return Promise.resolve();
+      return onFailure ? onFailure() : Promise.resolve();
     }
+
+    // getVoices() costuma vir vazio na primeira chamada e só popular
+    // depois; tenta de novo na hora de falar para não perder a voz ja-JP.
+    if (!this.japaneseVoice) this.loadVoices();
 
     return new Promise((resolve) => {
       try {
-        window.speechSynthesis.cancel();
         const utterance = new SpeechSynthesisUtterance(cleanText);
         utterance.lang = 'ja-JP';
         utterance.rate = rate;
@@ -183,16 +261,48 @@ class TTSService {
           if (this.currentUtterance === utterance) this.currentUtterance = null;
           resolve();
         };
+        const fail = () => {
+          if (settled) return;
+          settled = true;
+          if (this.currentUtterance === utterance) this.currentUtterance = null;
+          if (onFailure && requestId === this.requestId) {
+            void onFailure().finally(resolve);
+          } else {
+            resolve();
+          }
+        };
         utterance.onend = finish;
-        utterance.onerror = finish;
+        utterance.onerror = (event) => {
+          // 'interrupted'/'canceled' = clique novo cancelou esta fala;
+          // não é falha de voz, não dispara o fallback.
+          if (event.error === 'interrupted' || event.error === 'canceled') {
+            finish();
+          } else {
+            fail();
+          }
+        };
 
         if (requestId !== this.requestId) {
           finish();
           return;
         }
-        window.speechSynthesis.speak(utterance);
+        // cancel() + speak() no mesmo tick faz o Chrome engolir a fala
+        // (silêncio) em cliques repetidos; um respiro curto resolve.
+        window.speechSynthesis.cancel();
+        window.setTimeout(() => {
+          if (requestId !== this.requestId) {
+            finish();
+            return;
+          }
+          window.speechSynthesis.resume();
+          window.speechSynthesis.speak(utterance);
+        }, 50);
       } catch {
-        resolve();
+        if (onFailure) {
+          void onFailure().finally(resolve);
+        } else {
+          resolve();
+        }
       }
     });
   }

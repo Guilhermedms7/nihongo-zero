@@ -12,20 +12,28 @@ if (!fs.existsSync(audioDir)) {
 }
 
 // 1. Coleta todos os textos
-const kanaContent = fs.readFileSync(path.join(__dirname, '..', 'src', 'data', 'kanaData.ts'), 'utf8');
-const vocabContent = fs.readFileSync(path.join(__dirname, '..', 'src', 'data', 'vocabularyData.ts'), 'utf8');
-const m1 = fs.readFileSync(path.join(__dirname, '..', 'src', 'data', 'modules', 'module1.ts'), 'utf8');
-const m2 = fs.readFileSync(path.join(__dirname, '..', 'src', 'data', 'modules', 'module2.ts'), 'utf8');
-const m3 = fs.readFileSync(path.join(__dirname, '..', 'src', 'data', 'modules', 'module3.ts'), 'utf8');
-const m4 = fs.readFileSync(path.join(__dirname, '..', 'src', 'data', 'modules', 'module4.ts'), 'utf8');
+const dataDir = path.join(__dirname, '..', 'src', 'data');
+const readData = (file) => fs.readFileSync(path.join(dataDir, file), 'utf8');
+const kanaContent = readData('kanaData.ts');
+const advancedContent = readData('kanaAdvanced.ts');
+const kanjiContent = readData('kanjiData.ts');
+const vocabContent = readData('vocabularyData.ts');
+const modules = fs
+  .readdirSync(path.join(dataDir, 'modules'))
+  .filter((file) => file.endsWith('.ts'))
+  .map((file) => readData(path.join('modules', file)));
 
 const allTexts = new Set();
 
-for (const m of kanaContent.matchAll(/char:\s*'([^']+)'/g)) allTexts.add(m[1].trim());
-for (const m of kanaContent.matchAll(/jp:\s*'([^']+)'/g)) allTexts.add(m[1].trim());
+for (const content of [kanaContent, advancedContent]) {
+  for (const m of content.matchAll(/char:\s*'([^']+)'/g)) allTexts.add(m[1].trim());
+  for (const m of content.matchAll(/jp:\s*'([^']+)'/g)) allTexts.add(m[1].trim());
+}
+// Kanji: o áudio fala a leitura em kana (kana:), nunca o kanji em si.
+for (const m of kanjiContent.matchAll(/kana:\s*'([^']+)'/g)) allTexts.add(m[1].trim());
 for (const m of vocabContent.matchAll(/jp:\s*'([^']+)'/g)) allTexts.add(m[1].trim());
 
-for (const mod of [m1, m2, m3, m4]) {
+for (const mod of modules) {
   for (const m of mod.matchAll(/audioText:\s*'([^']+)'/g)) allTexts.add(m[1].trim());
   for (const m of mod.matchAll(/fullJp:\s*'([^']+)'/g)) allTexts.add(m[1].trim());
   for (const m of mod.matchAll(/npcJp:\s*'([^']+)'/g)) allTexts.add(m[1].trim());

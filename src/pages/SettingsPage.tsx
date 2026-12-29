@@ -196,7 +196,7 @@ export const SettingsPage: React.FC = () => {
                 </span>
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Todos os 92 Kanas, palavras e diálogos dos 4 módulos já estão baixados e embutidos diretamente no projeto. Zero dependência externa, funciona 100% no celular e no computador!
+                Os sons principais já estão embutidos no projeto e tocam offline. Kana avançado, kanji e módulos mais novos usam a voz japonesa do aparelho — ou, sem ela, áudio carregado da internet ao clicar.
               </p>
             </div>
           </div>

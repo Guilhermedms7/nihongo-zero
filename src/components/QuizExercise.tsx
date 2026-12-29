@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { CheckCircle2, XCircle, Headphones } from 'lucide-react';
-import { ChoiceOption, FuriganaSegment } from '../types';
-import { FuriganaText } from './FuriganaText';
+import { ChoiceOption } from '../types';
 import { AudioButtons } from './AudioButtons';
 import { useProgress } from '../context/ProgressContext';
 import { shouldDisplayRomaji } from '../utils/romajiHelper';
@@ -18,11 +17,6 @@ interface QuizExerciseProps {
   options: ChoiceOption[];
   explanation: string;
   onSolved: (mistakes: number) => void;
-  readingSegments?: FuriganaSegment[];
-  readingTranslationPt?: string;
-  timeLimitSec?: number;
-  audioOnce?: boolean;
-  examSection?: string;
 }
 
 export const QuizExercise: React.FC<QuizExerciseProps> = ({
@@ -35,11 +29,6 @@ export const QuizExercise: React.FC<QuizExerciseProps> = ({
   options,
   explanation,
   onSolved,
-  readingSegments,
-  readingTranslationPt,
-  timeLimitSec,
-  audioOnce,
-  examSection,
 }) => {
   const { progress } = useProgress();
   // Seed sorteada uma vez por entrada na lição: a ordem embaralhada fica
@@ -53,47 +42,25 @@ export const QuizExercise: React.FC<QuizExerciseProps> = ({
   const [solved, setSolved] = useState(false);
   const [wrongAttempts, setWrongAttempts] = useState(0);
   const [triedWrongIds, setTriedWrongIds] = useState<Set<string>>(new Set());
-  const [secondsLeft, setSecondsLeft] = useState<number | null>(timeLimitSec ?? null);
-  const [timedOut, setTimedOut] = useState(false);
-  const [audioPlayed, setAudioPlayed] = useState(false);
-  const [showTranslation, setShowTranslation] = useState(false);
 
   useEffect(() => {
     setSelectedOptionId(null);
     setSolved(false);
     setWrongAttempts(0);
     setTriedWrongIds(new Set());
-    setSecondsLeft(timeLimitSec ?? null);
-    setTimedOut(false);
-    setAudioPlayed(false);
-    setShowTranslation(false);
-    if (mode === 'audio-listen' && audioText && !audioOnce) {
+    if (mode === 'audio-listen' && audioText) {
       // Reproduz suavemente ao entrar no exercício de escuta
       const timer = window.setTimeout(() => {
         ttsService.speak(audioText, 1.0);
       }, 250);
       return () => window.clearTimeout(timer);
     }
-  }, [exerciseId, mode, audioText, audioOnce, timeLimitSec]);
+  }, [exerciseId, mode, audioText]);
 
   const selectedOption = options.find((o) => o.id === selectedOptionId) ?? null;
 
-  // Cronômetro de prova: ao zerar sem acerto, conta como erro, revela a
-  // explicação e libera o passo (o placar do simulado usa a 1ª tentativa).
-  useEffect(() => {
-    if (secondsLeft === null || solved || timedOut) return;
-    if (secondsLeft <= 0) {
-      setTimedOut(true);
-      onSolved(wrongAttempts + 1);
-      return;
-    }
-    const timer = window.setTimeout(() => setSecondsLeft((s) => (s === null ? s : s - 1)), 1000);
-    return () => window.clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [secondsLeft, solved, timedOut]);
-
   const handleSelect = (opt: ChoiceOption) => {
-    if (solved || timedOut) return;
+    if (solved) return;
     setSelectedOptionId(opt.id);
     if (opt.jp) {
       ttsService.speak(opt.jp, 1.0);
@@ -112,59 +79,6 @@ export const QuizExercise: React.FC<QuizExerciseProps> = ({
       <p className="text-base sm:text-lg font-semibold text-slate-900 dark:text-white leading-relaxed">
         {prompt}
       </p>
-
-      {(examSection || secondsLeft !== null) && (
-        <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-          {examSection && (
-            <span className="px-2.5 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
-              Seção: {examSection}
-            </span>
-          )}
-          {secondsLeft !== null && !solved && (
-            <span
-              className={`px-2.5 py-1 rounded-full ${
-                secondsLeft <= 10
-                  ? 'bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
-              }`}
-              aria-live="polite"
-            >
-              ⏱ {Math.floor(secondsLeft / 60)}:{String(secondsLeft % 60).padStart(2, '0')}
-            </span>
-          )}
-          {timedOut && (
-            <span className="px-2.5 py-1 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300">
-              Tempo esgotado — contou como erro
-            </span>
-          )}
-        </div>
-      )}
-
-      {readingSegments && (
-        <div className="rounded-2xl bg-amber-50/80 dark:bg-slate-800/70 border border-amber-200/80 dark:border-slate-700 p-5">
-          <FuriganaText segments={readingSegments} />
-          {audioText && !audioOnce && (
-            <div className="mt-2">
-              <AudioButtons text={audioText} size="sm" />
-            </div>
-          )}
-          {(solved || timedOut) && readingTranslationPt && (
-            showTranslation ? (
-              <p className="text-sm text-slate-600 dark:text-slate-300 border-t border-amber-200/70 dark:border-slate-700 pt-2 mt-2">
-                {readingTranslationPt}
-              </p>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setShowTranslation(true)}
-                className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 hover:underline mt-1"
-              >
-                mostrar tradução
-              </button>
-            )
-          )}
-        </div>
-      )}
 
       {/* Destaque de Caractere / Palavra Clicável */}
       {highlightJp && (
@@ -195,32 +109,10 @@ export const QuizExercise: React.FC<QuizExerciseProps> = ({
           <div className="w-12 h-12 rounded-full bg-sakura-600 text-white flex items-center justify-center shadow">
             <Headphones size={24} />
           </div>
-          {audioOnce ? (
-            <>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-                Condições de prova: o áudio toca <strong>uma única vez</strong>, sem repetir.
-                Leia as alternativas antes de ouvir.
-              </p>
-              <button
-                type="button"
-                disabled={audioPlayed}
-                onClick={() => {
-                  setAudioPlayed(true);
-                  ttsService.speak(audioText, 1.0);
-                }}
-                className="px-5 py-2.5 rounded-2xl bg-sakura-600 hover:bg-sakura-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-sm"
-              >
-                {audioPlayed ? 'Áudio já tocou' : '▶ Ouvir (uma vez)'}
-              </button>
-            </>
-          ) : (
-            <>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-                Ouça em velocidade normal (1.0x) ou lenta (0.65x):
-              </p>
-              <AudioButtons text={audioText} size="lg" />
-            </>
-          )}
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+            Ouça em velocidade normal (1.0x) ou lenta (0.65x):
+          </p>
+          <AudioButtons text={audioText} size="lg" />
         </div>
       )}
 
@@ -248,7 +140,7 @@ export const QuizExercise: React.FC<QuizExerciseProps> = ({
               key={opt.id}
               type="button"
               onClick={() => handleSelect(opt)}
-              disabled={solved || timedOut || triedWrongIds.has(opt.id)}
+              disabled={solved || triedWrongIds.has(opt.id)}
               aria-pressed={isSelected}
               aria-label={opt.label}
               className={`w-full text-left p-4 rounded-2xl border-2 transition-all flex items-center justify-between gap-3 ${cardClass}`}
@@ -274,16 +166,6 @@ export const QuizExercise: React.FC<QuizExerciseProps> = ({
           );
         })}
       </div>
-
-      {timedOut && !solved && (
-        <div className="rounded-2xl p-4 border bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-200 space-y-1.5">
-          <p className="font-bold text-sm">
-            ⏱ O tempo acabou. A resposta certa era:{' '}
-            {options.find((o) => o.isCorrect)?.label}
-          </p>
-          <p className="text-xs sm:text-sm opacity-90">{explanation}</p>
-        </div>
-      )}
 
       {/* Feedback Explicativo */}
       {selectedOption && (

@@ -680,14 +680,6 @@ export const MODULE_22: Module = {
             isCorrect: false,
             feedback: 'A finalidade está certa, mas você comprou camisa e sapatos como exemplos: シャツやくつなどをかいました, com a lista aberta do や〜など.',
           },
-          {
-            id: 'd22-e1-c3',
-            jp: 'みせ へ かいもの に いきました。ほん と てがみ を かいました。',
-            romaji: 'Mise e kaimono ni ikimashita. Hon to tegami o kaimashita.',
-            pt: 'Fui à loja fazer compras. Comprei um livro e uma carta.',
-            isCorrect: false,
-            feedback: 'A finalidade está certa, mas você comprou camisa e sapatos como exemplos: シャツやくつなどをかいました, com a lista aberta do や〜など.',
-          },
         ],
       },
       {

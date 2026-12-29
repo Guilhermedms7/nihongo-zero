@@ -7,6 +7,8 @@ import { MODULE_5 } from './modules/module5';
 import { MODULE_6 } from './modules/module6';
 import { MODULE_7 } from './modules/module7';
 import { MODULE_8 } from './modules/module8';
+import { MODULE_9 } from './modules/module9';
+import { MODULE_10 } from './modules/module10';
 
 export const MODULES_LIST: Module[] = [
   MODULE_1,
@@ -17,6 +19,8 @@ export const MODULES_LIST: Module[] = [
   MODULE_6,
   MODULE_7,
   MODULE_8,
+  MODULE_9,
+  MODULE_10,
 ];
 
 export const ALL_LESSONS: Lesson[] = MODULES_LIST.flatMap((m) => m.lessons);

@@ -12,6 +12,8 @@ import {
   Clock,
   Home,
   Hand,
+  Heart,
+  Sun,
   Zap,
   BookOpen,
   Languages,
@@ -30,6 +32,8 @@ const MODULE_ICONS = {
   Clock,
   Home,
   Hand,
+  Heart,
+  Sun,
 };
 
 const ACCENT_STYLES: Record<
@@ -97,6 +101,20 @@ const ACCENT_STYLES: Record<
     headerBg: 'bg-gradient-to-r from-rose-50/90 to-pink-50/30 dark:from-slate-900 dark:to-slate-900',
     iconBg: 'bg-rose-600 text-white',
     btn: 'bg-rose-600 hover:bg-rose-700 text-white',
+  },
+  fuchsia: {
+    badge: 'bg-fuchsia-100 text-fuchsia-800 dark:bg-fuchsia-950 dark:text-fuchsia-200 border border-fuchsia-200 dark:border-fuchsia-800',
+    border: 'border-slate-200 dark:border-slate-800',
+    headerBg: 'bg-gradient-to-r from-fuchsia-50/90 to-pink-50/30 dark:from-slate-900 dark:to-slate-900',
+    iconBg: 'bg-fuchsia-600 text-white',
+    btn: 'bg-fuchsia-600 hover:bg-fuchsia-700 text-white',
+  },
+  orange: {
+    badge: 'bg-orange-100 text-orange-800 dark:bg-orange-950 dark:text-orange-200 border border-orange-200 dark:border-orange-800',
+    border: 'border-slate-200 dark:border-slate-800',
+    headerBg: 'bg-gradient-to-r from-orange-50/90 to-amber-50/30 dark:from-slate-900 dark:to-slate-900',
+    iconBg: 'bg-orange-500 text-white',
+    btn: 'bg-orange-500 hover:bg-orange-600 text-white',
   },
 };
 

@@ -4,7 +4,7 @@ Aplicação web **100% estática, gratuita e sem backend** para ensinar Japonês
 
 ## ✨ Funcionalidades Principais
 
-- **Trilha Guiada em 8 Módulos (24 Lições Completas + 8 Mini-Diálogos):**
+- **Trilha Guiada em 10 Módulos (30 Lições Completas + 10 Mini-Diálogos):**
   1. *Boas-vindas ao Japonês & Primeiros Sons* (Hiragana/Katakana/Kanji em 1 min, Vogais, Linha K e cumprimentos).
   2. *Quem Sou Eu & Peças de Lego* (Novos Hiraganas, `Watashi wa ... desu`, partículas `は` e `か`).
   3. *Katakana Descomplicado & Pedidos* (Palavras estrangeiras como `コーヒー`, `ゲーム`, `テレビ`, `ホテル`, `これ/それ` e `... ください`).
@@ -13,7 +13,9 @@ Aplicação web **100% estática, gratuita e sem backend** para ensinar Japonês
   6. *Tempo, Adjetivos & Passado* (horas e dias da semana, adjetivos `い`/`な`, passado educado `-ました`).
   7. *Casa, Família & Onde as Coisas Estão* (existência `あります`/`います`, posições `うえ`/`した`/`まえ`/`うしろ` com `の`, família e `これ`/`それ`/`あれ` completo).
   8. *Pedidos, Permissão & Vontades* (forma `て` + `ください`, permissão `〜てもいいですか`, contadores `ひとつ`〜`よっつ`, vontade `〜たい` e negação `〜ません`).
-- **135 palavras de vocabulário** desbloqueadas ao longo da trilha, com notas em português.
+  9. *Gostos, Habilidades & Comparações* (partícula `が` com `すき`/`きらい`/`だいすき`, `じょうず`/`へた`/`できます`, comparações com `より`/`いちばん`/`どちら`).
+  10. *Rotina, Convites & Clima* (frequência `まいにち`/`いつも`/`ときどき`, convites `〜ませんか`/`〜ましょう`, tempo e estações `はる`/`なつ`/`あき`/`ふゆ`).
+- **169 palavras de vocabulário** desbloqueadas ao longo da trilha, com notas em português.
 - **Apoio Inteligente de Romaji:** Alterne globalmente entre *"Mostrar Romaji sempre"* e *"Esconder Romaji dos Kanas que já aprendi"*.
 - **Áudio Nativo Gratuito (`ja-JP`):** Áudios pré-gerados + Web Speech API com reprodução em velocidade normal (`1.0x`) e lenta (`0.65x`), mais aviso amigável de fallback. Conteúdo sem arquivo de áudio usa a voz do navegador automaticamente.
 - **Tabela Kana Completa:** 92 caracteres básicos (46 Hiragana + 46 Katakana) com som, mnemônicos visuais em português e palavra de exemplo — **mais o kana avançado**: dakuten/handakuten (`が ざ だ ば ぱ...`), combinações yōon (`きゃ しゃ ちゃ...`) e os sons especiais `っ`, `ー` e vogais longas.

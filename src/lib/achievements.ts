@@ -44,12 +44,12 @@ export function computeAchievements(progress: UserProgress): Achievement[] {
       target: 12,
     },
     {
-      id: 'vinte-quatro-licoes',
+      id: 'trinta-licoes',
       emoji: '🏯',
       title: 'Quase um sensei',
-      description: 'Complete todas as 24 lições',
+      description: 'Complete todas as 30 lições',
       current: lessons,
-      target: 24,
+      target: 30,
     },
     {
       id: 'dialogos',

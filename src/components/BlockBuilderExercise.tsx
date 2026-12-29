@@ -115,8 +115,8 @@ export const BlockBuilderExercise: React.FC<BlockBuilderExerciseProps> = ({
   return (
     <div className="space-y-5">
       {/* Frase em Português */}
-      <div className="bg-indigo-50/80 dark:bg-indigo-950/30 border border-indigo-200/80 dark:border-indigo-800/50 rounded-2xl p-4 sm:p-5">
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1.5">
+      <div className="bg-sakura-50/80 dark:bg-sakura-950/30 border border-sakura-200/80 dark:border-sakura-800/50 rounded-2xl p-4 sm:p-5">
+        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sakura-600 dark:text-sakura-400 mb-1.5">
           <Puzzle size={15} />
           <span>Monte em japonês na ordem correta</span>
         </div>
@@ -132,7 +132,7 @@ export const BlockBuilderExercise: React.FC<BlockBuilderExerciseProps> = ({
             <button
               type="button"
               onClick={() => setShowTip(true)}
-              className="inline-flex items-center gap-1.5 mt-2 px-2.5 py-1 rounded-lg bg-white/70 dark:bg-slate-800 border border-indigo-200 dark:border-indigo-800 text-[11px] font-semibold text-indigo-700 dark:text-indigo-300"
+              className="inline-flex items-center gap-1.5 mt-2 px-2.5 py-1 rounded-lg bg-white/70 dark:bg-slate-800 border border-sakura-200 dark:border-sakura-800 text-[11px] font-semibold text-sakura-700 dark:text-sakura-300"
             >
               <Lightbulb size={12} />
               <span>Ver dica</span>
@@ -182,13 +182,13 @@ export const BlockBuilderExercise: React.FC<BlockBuilderExerciseProps> = ({
                     type="button"
                     onClick={() => handleRemoveBlock(b.id)}
                     disabled={status === 'correct'}
-                    className="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border-2 border-indigo-400 dark:border-indigo-500 shadow-sm flex flex-col items-center transition-transform active:scale-95"
+                    className="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border-2 border-sakura-400 dark:border-sakura-500 shadow-sm flex flex-col items-center transition-transform active:scale-95"
                   >
                     <span className="font-jp font-bold text-lg text-slate-900 dark:text-white">
                       {b.jp}
                     </span>
                     {showRomaji && (
-                      <span className="text-[11px] font-medium text-indigo-600 dark:text-indigo-300">
+                      <span className="text-[11px] font-medium text-sakura-600 dark:text-sakura-300">
                         {b.romaji}
                       </span>
                     )}

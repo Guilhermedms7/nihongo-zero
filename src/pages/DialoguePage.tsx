@@ -15,6 +15,7 @@ import { useProgress } from '../context/ProgressContext';
 import { AudioButtons } from '../components/AudioButtons';
 import { JapaneseText } from '../components/JapaneseText';
 import { ttsService } from '../services/ttsService';
+import { createSessionSeed, seededShuffle } from '../lib/shuffle';
 
 interface CompletedTurn {
   exchangeId: string;
@@ -31,13 +32,19 @@ export const DialoguePage: React.FC = () => {
   const [turnIndex, setTurnIndex] = useState(0);
   const [history, setHistory] = useState<CompletedTurn[]>([]);
   const [selectedWrongChoice, setSelectedWrongChoice] = useState<DialogueChoice | null>(null);
-  const [showTranslations, setShowTranslations] = useState(true);
+  // Tradução nasce OCULTA: primeiro tente entender em japonês; o botão
+  // "Mostrar Tradução no Chat" revela quando o aluno quiser conferir.
+  const [showTranslations, setShowTranslations] = useState(false);
+  // Seed por entrada no diálogo: ordem das respostas estável ao errar,
+  // diferente numa próxima visita (a correta nem sempre é a 1ª).
+  const [sessionSeed] = useState(createSessionSeed);
   const [xpEarned, setXpEarned] = useState<number | null>(null);
 
   useEffect(() => {
     setTurnIndex(0);
     setHistory([]);
     setSelectedWrongChoice(null);
+    setShowTranslations(false);
     setXpEarned(null);
     if (dialogue?.exchanges[0]) {
       const timer = window.setTimeout(() => {
@@ -157,13 +164,13 @@ export const DialoguePage: React.FC = () => {
                     </span>
                     <CheckCircle2 size={15} className="text-emerald-300" />
                   </div>
-                  <p className="font-jp font-bold text-lg">{turn.chosen.jp}</p>
-                  <p className="text-xs text-rose-100">{turn.chosen.romaji}</p>
-                  {showTranslations && (
-                    <p className="text-xs text-white/90 pt-1 border-t border-white/20">
-                      {turn.chosen.pt}
-                    </p>
-                  )}
+                  <JapaneseText
+                    jp={turn.chosen.jp}
+                    romaji={turn.chosen.romaji}
+                    pt={showTranslations ? turn.chosen.pt : undefined}
+                    size="md"
+                    tone="inverted"
+                  />
                 </div>
                 <span className="text-xs text-emerald-600 dark:text-emerald-400 font-medium mt-1.5 px-1">
                   ✨ {turn.chosen.feedback}
@@ -204,21 +211,32 @@ export const DialoguePage: React.FC = () => {
               </p>
 
               <div className="grid grid-cols-1 gap-3">
-                {currentExchange.choices.map((choice) => {
+                {seededShuffle(
+                  currentExchange.choices,
+                  `${sessionSeed}:${currentExchange.id}`
+                ).map((choice) => {
                   const isWrongSelected = selectedWrongChoice?.id === choice.id;
                   return (
-                    <button
+                    <div
                       key={choice.id}
-                      type="button"
+                      role="button"
+                      tabIndex={0}
+                      aria-label={choice.jp}
                       onClick={() => handleChoose(choice)}
-                      className={`text-left p-4 rounded-2xl border-2 transition-all ${
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          handleChoose(choice);
+                        }
+                      }}
+                      className={`cursor-pointer text-left p-4 rounded-2xl border-2 transition-all ${
                         isWrongSelected
                           ? 'border-rose-400 bg-rose-50 dark:bg-rose-950/30'
                           : 'border-slate-200 dark:border-slate-700 hover:border-sakura-400 dark:hover:border-sakura-500 bg-slate-50/60 dark:bg-slate-800/50'
                       }`}
                     >
                       <JapaneseText jp={choice.jp} romaji={choice.romaji} size="md" />
-                    </button>
+                    </div>
                   );
                 })}
               </div>

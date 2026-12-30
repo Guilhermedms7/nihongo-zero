@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { CheckCircle2, Volume2, X, Sparkles } from 'lucide-react';
 import {
   HIRAGANA_LIST,
@@ -31,6 +31,20 @@ export const KanaChartPage: React.FC = () => {
   const advancedMastered = advancedList.filter((k) =>
     progress.masteredKana.includes(k.char)
   ).length;
+
+  // Pré-carrega os sons da aba em idle: tocar num kana responde na hora,
+  // sem esperar o download do MP3 no clique.
+  useEffect(() => {
+    const texts = [...currentList, ...advancedList].map((k) => k.char);
+    const idle = window.requestIdleCallback?.bind(window);
+    if (idle) {
+      const handle = idle(() => ttsService.preloadAudio(texts));
+      return () => window.cancelIdleCallback?.(handle);
+    }
+    const timer = window.setTimeout(() => ttsService.preloadAudio(texts), 300);
+    return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeTab]);
 
   const renderRow = (rowMeta: { key: string; label: string; description: string }, chars: KanaCharacter[]) => (
     <div
@@ -85,6 +99,8 @@ export const KanaChartPage: React.FC = () => {
 
   const handleSelectChar = (kana: KanaCharacter) => {
     ttsService.speak(kana.char, 1.0);
+    // O cartão do mnemônico mostra a palavra de exemplo: deixa o som pronto.
+    ttsService.preloadAudio([kana.exampleWord.jp]);
     setSelectedKana(kana);
   };
 

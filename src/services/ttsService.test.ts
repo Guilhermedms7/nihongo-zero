@@ -10,10 +10,12 @@ class FakeAudio {
   static instances: FakeAudio[] = [];
   playbackRate = 1;
   currentTime = 0;
+  preload = '';
   constructor(public src: string) {
     FakeAudio.instances.push(this);
   }
   addEventListener() {}
+  removeEventListener() {}
   play() {
     return Promise.resolve();
   }
@@ -77,5 +79,32 @@ describe('ttsService sem voz japonesa', () => {
     await vi.waitFor(() =>
       expect(FakeAudio.instances[0]?.src).toMatch(/^\/audio\/[a-f0-9]+\.mp3$/)
     );
+  });
+
+  it('preloadAudio cria os elementos dos kana e o clique reaproveita', async () => {
+    vi.stubGlobal('Audio', FakeAudio);
+    stubSpeechSynthesis([]);
+
+    const { ttsService } = await import('./ttsService');
+    ttsService.preloadAudio(['あ', 'い', 'texto fora do manifesto xyz']);
+    await vi.waitFor(() => expect(FakeAudio.instances).toHaveLength(2));
+    expect(FakeAudio.instances[0].preload).toBe('auto');
+    expect(FakeAudio.instances[0].src).toMatch(/^\/audio\/[a-f0-9]+\.mp3$/);
+
+    // Tocar um kana pré-carregado não cria elemento novo (sem novo download).
+    ttsService.speak('あ', 1.0);
+    await vi.waitFor(() => expect(FakeAudio.instances).toHaveLength(2));
+  });
+
+  it('cliques repetidos no mesmo texto reaproveitam o elemento', async () => {
+    vi.stubGlobal('Audio', FakeAudio);
+    stubSpeechSynthesis([]);
+
+    const { ttsService } = await import('./ttsService');
+    ttsService.speak('か', 1.0);
+    await vi.waitFor(() => expect(FakeAudio.instances).toHaveLength(1));
+    ttsService.speak('か', 1.0);
+    ttsService.speak('き', 1.0);
+    await vi.waitFor(() => expect(FakeAudio.instances).toHaveLength(2));
   });
 });

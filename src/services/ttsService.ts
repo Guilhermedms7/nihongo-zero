@@ -36,6 +36,10 @@ class TTSService {
   private japaneseVoice: SpeechSynthesisVoice | null = null;
   private voicesLoaded = false;
   private currentAudio: HTMLAudioElement | null = null;
+  // Elementos reaproveitados por URL: sem isto, cada clique criava um
+  // Audio novo e pagava o download do MP3 de novo (delay perceptível no
+  // celular, sobretudo nos kana tocados em sequência).
+  private audioCache = new Map<string, HTMLAudioElement>();
   private currentUtterance: SpeechSynthesisUtterance | null = null;
   private requestId = 0;
   private listeners: Set<(status: TTSStatus) => void> = new Set();
@@ -126,6 +130,43 @@ class TTSService {
     return true;
   }
 
+  /**
+   * Pré-carrega os MP3 embutidos dos textos (ex.: os kana da tabela) para
+   * o clique tocar na hora. Textos fora do manifesto são ignorados — o
+   * fallback online/TTS continua valendo na hora de falar.
+   */
+  public preloadAudio(texts: string[]): void {
+    if (typeof window === 'undefined') return;
+    const cleanTexts = texts.map((text) => text.trim()).filter(Boolean);
+    if (cleanTexts.length === 0) return;
+    void loadManifest().then((manifest) => {
+      for (const text of cleanTexts) {
+        const path = manifest[text];
+        if (path) this.getAudioElement(path);
+      }
+    });
+  }
+
+  private getAudioElement(url: string): HTMLAudioElement {
+    const cached = this.audioCache.get(url);
+    if (cached) {
+      // Renova a posição no cache (evicção dos menos recentes).
+      this.audioCache.delete(url);
+      this.audioCache.set(url, cached);
+      return cached;
+    }
+    const audio = new Audio(url);
+    audio.preload = 'auto';
+    this.audioCache.set(url, audio);
+    // Teto para não segurar milhares de elementos numa sessão longa.
+    while (this.audioCache.size > 160) {
+      const oldest = this.audioCache.keys().next().value as string;
+      if (this.audioCache.get(oldest) === this.currentAudio) break;
+      this.audioCache.delete(oldest);
+    }
+    return audio;
+  }
+
   public playSequence(texts: string[], rate: SpeechSpeed = 1.0): boolean {
     if (typeof window === 'undefined') return false;
 
@@ -211,25 +252,37 @@ class TTSService {
   ): Promise<void> {
     let audio: HTMLAudioElement;
     try {
-      audio = new Audio(url);
+      audio = this.getAudioElement(url);
     } catch (err) {
       console.warn('Erro ao instanciar Audio:', err);
       return onFailure ? onFailure() : Promise.resolve();
     }
     audio.playbackRate = rate;
+    try {
+      audio.currentTime = 0;
+    } catch {
+      // Elemento ainda sem metadados: o play() começa do início mesmo assim.
+    }
     this.currentAudio = audio;
 
     return new Promise((resolve) => {
       let settled = false;
+      const cleanup = () => {
+        audio.removeEventListener('ended', finish);
+        audio.removeEventListener('pause', finish);
+        audio.removeEventListener('error', fail);
+      };
       const finish = () => {
         if (settled) return;
         settled = true;
+        cleanup();
         if (this.currentAudio === audio) this.currentAudio = null;
         resolve();
       };
       const fail = () => {
         if (settled) return;
         settled = true;
+        cleanup();
         if (this.currentAudio === audio) this.currentAudio = null;
         if (requestId !== this.requestId) {
           resolve();
@@ -242,9 +295,9 @@ class TTSService {
         }
       };
 
-      audio.addEventListener('ended', finish, { once: true });
-      audio.addEventListener('pause', finish, { once: true });
-      audio.addEventListener('error', fail, { once: true });
+      audio.addEventListener('ended', finish);
+      audio.addEventListener('pause', finish);
+      audio.addEventListener('error', fail);
 
       const playPromise = audio.play();
       if (playPromise !== undefined) {

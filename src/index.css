@@ -131,6 +131,11 @@
   background: var(--nz-card);
   font-size: 12px; font-weight: 700; color: var(--nz-text);
   white-space: nowrap;
+  /* Nunca esmagar: sem isto o flex do topo sobrepunha as pílulas no celular. */
+  flex-shrink: 0;
+}
+@media (max-width: 639px) {
+  .nz-pill { padding: 6px 9px; gap: 4px; }
 }
 
 /* Suporte de perspectiva 3D para os Flashcards Frente/Verso */

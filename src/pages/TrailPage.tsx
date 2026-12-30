@@ -366,7 +366,7 @@ const TrailHero: React.FC<{ state: TrailState }> = ({ state }) => {
     currentModule,
   } = state;
   return (
-    <section className="nz-hero p-6 sm:p-7 relative overflow-hidden">
+    <section className="nz-hero p-5 sm:p-7 relative overflow-hidden">
       <div
         className="absolute -right-4 -bottom-10 font-jp text-[130px] font-extrabold text-sakura-500/10 select-none pointer-events-none leading-none"
         aria-hidden
@@ -386,9 +386,9 @@ const TrailHero: React.FC<{ state: TrailState }> = ({ state }) => {
         </p>
 
         <div className="mt-5">
-          <div className="flex items-center justify-between text-xs font-bold">
-            <span className="nz-text-2">Progresso geral do curso</span>
-            <span>
+          <div className="flex items-center justify-between gap-3 text-xs font-bold">
+            <span className="nz-text-2 shrink-0">Progresso geral do curso</span>
+            <span className="text-right">
               {completedSteps} / {totalSteps} passos concluídos (lições + diálogos)
             </span>
           </div>

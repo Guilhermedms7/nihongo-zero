@@ -44,7 +44,11 @@ export const AudioButtons: React.FC<AudioButtonsProps> = ({
   const iconSize = size === 'sm' ? 14 : size === 'lg' ? 18 : 15;
 
   return (
-    <div className={`inline-flex items-center gap-2 ${className}`}>
+    <div
+      className={`inline-flex items-center gap-2 ${className}`}
+      onPointerEnter={() => ttsService.preloadAudio([text])}
+      onFocus={() => ttsService.preloadAudio([text])}
+    >
       <button
         type="button"
         onClick={(e) => handlePlay(e, 1.0)}

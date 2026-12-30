@@ -1,0 +1,8 @@
+# MP3 embutidos têm nome por hash do conteúdo e os assets do Vite também:
+# podem ficar em cache por 1 ano sem risco de servir versão velha. Sem isto,
+# o celular revalidava/baixava o áudio a cada visita (delay ao tocar).
+/audio/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
